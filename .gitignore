@@ -1,0 +1,30 @@
+# Environment & Secrets
+.env
+.env.*
+*.env
+backend/.env
+backend/.env.*
+
+# Firebase & Service Account Credentials
+*firebase*.json
+*service_account*.json
+*service-account*.json
+*credentials*.json
+serviceAccountKey.json
+backend/serviceAccountKey.json
+backend/*firebase*.json
+
+# Local data / notes
+backend/messages.json
+res/.idea.docx
+res/chibi_jane/.data.txt
+
+# Build / Dependencies / Cache
+node_modules/
+dist/
+build/
+.next/
+.vercel/
+__pycache__/
+*.pyc
+.DS_Store
