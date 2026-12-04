@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mithun — Software, Security &amp; Embedded Systems</title>
+    <meta name="description" content="Engineering portfolio of S. T. Mithun — Computer Science & Engineering student building across backend systems, network security, and embedded IoT hardware.">
+
+    <!-- Prevent theme flash before first paint -->
+    <script>
+        (function () {
+            try {
+                var q = new URLSearchParams(window.location.search).get('theme');
+                var saved = (q === 'dark' || q === 'light') ? q : localStorage.getItem('portfolio_theme_2027');
+                var theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
+                if (q === 'dark' || q === 'light') localStorage.setItem('portfolio_theme_2027', theme);
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Preload critical character illustrations -->
+    <link rel="preload" as="image" href="res/chibi_jane/walking.webp" type="image/webp">
+    <link rel="preload" as="image" href="res/chibi_jane/work.png">
+
+    <!-- Typography: Inter, Instrument Serif, IBM Plex Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+    <!-- =====================================================================
+         FAST ONCE-PER-SESSION ARCHITECTURAL PRELOADER
+         ===================================================================== -->
+    <div id="preloader-curtain" class="preloader-curtain" aria-label="Loading portfolio">
+        <div class="preloader-box">
+            <div class="preloader-top-meta">
+                <span>MITHUN // EDITION 2027</span>
+                <button type="button" id="preloader-skip" class="preloader-skip-btn">SKIP</button>
+            </div>
+            <div class="preloader-stage specimen-plate">
+                <picture id="preloader-picture">
+                    <source srcset="res/chibi_jane/walking.webp" type="image/webp">
+                    <img id="preloader-sprite" src="res/chibi_jane/walking.gif" alt="Loading illustration">
+                </picture>
+            </div>
+            <div class="preloader-status-row">
+                <span id="preloader-label">Preparing engineering dossier</span>
+                <span id="preloader-pct">0%</span>
+            </div>
+            <div class="preloader-bar-track">
+                <div id="preloader-bar" class="preloader-bar-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         SIDE MARGIN COMPANIONS (BIKE SURVEY TRACK & PLUMB SCROLLBAR)
+         ===================================================================== -->
+    <div class="bike-margin-rail" id="bike-lane" aria-hidden="true">
+        <div class="bike-survey-line"></div>
+        <div class="bike-runner-unit" id="bike-runner">
+            <div class="bike-badge-frame">
+                <img id="jane-bike" src="res/chibi_jane/bike_front/1.png" alt="">
+            </div>
+            <span class="bike-depth-readout" id="bike-depth">00%</span>
+        </div>
+    </div>
+
+    <div class="hanging-margin-rail" id="hanging-track" title="Drag or click to navigate page">
+        <div class="hanging-plumb-line"></div>
+        <div class="hanging-carriage" id="clinging-carriage">
+            <img id="jane-clinging" src="res/chibi_jane/clinging/1.png" alt="Scroll position handle">
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         STICKY TOP INSTRUMENT BAR
+         ===================================================================== -->
+    <header class="site-header" id="site-header">
+        <div class="header-frame">
+            <a href="#overview" class="brand-cluster">
+                <div class="brand-stamp">
+                    <img src="res/chibi_jane/header.png" alt="Mithun mark">
+                </div>
+                <div class="brand-text-col">
+                    <span class="brand-name">S. T. Mithun</span>
+                    <span class="brand-sub">SOFTWARE · SECURITY · EMBEDDED</span>
+                </div>
+            </a>
+
+            <nav class="primary-nav" aria-label="Primary sections">
+                <a href="#overview" class="nav-item active" data-section="overview">Overview</a>
+                <a href="#work" class="nav-item" data-section="work">Selected Work</a>
+                <a href="projects.html" class="nav-item">Media Vault</a>
+                <a href="#capabilities" class="nav-item" data-section="capabilities">Capabilities</a>
+                <a href="#academics" class="nav-item" data-section="academics">Background</a>
+                <a href="#credentials" class="nav-item" data-section="credentials">CV &amp; Contact</a>
+            </nav>
+
+            <div class="header-controls">
+                <button type="button" class="relay-pill-btn open-chat-trigger">
+                    <span class="live-led" aria-hidden="true"></span>
+                    <span>Direct Relay</span>
+                </button>
+
+                <button type="button" id="theme-toggle-btn" class="theme-switch-btn" aria-label="Switch color theme">
+                    <img src="res/chibi_jane/day.png" alt="" id="theme-jane" class="theme-jane-thumb">
+                    <span class="theme-mode-label" id="theme-mode-label">Paper</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         ARCHITECTURAL BLUEPRINT SHELL
+         ===================================================================== -->
+    <main class="blueprint-shell" id="main-content">
+
+        <!-- =================================================================
+             00 / HERO MONOGRAPH
+             ================================================================= -->
+        <section id="overview" class="arch-section">
+            <div class="hero-grid">
+                <div class="hero-narrative-col">
+                    <div>
+                        <div class="hero-eyebrow-row">
+                            <span class="availability-tag">
+                                <span class="live-led" aria-hidden="true"></span>
+                                Open for 2027 Internships &amp; Engineering Roles
+                            </span>
+                            <span class="location-tag">Chennai, IN</span>
+                        </div>
+
+                        <h1 class="hero-headline">
+                            Engineering software systems that meet the <span class="serif-italic">physical world</span>.
+                        </h1>
+
+                        <p class="hero-bio">
+                            I’m Mithun — a Computer Science &amp; Engineering student focused on backend architecture, network security, and embedded hardware. I build systems end-to-end: from packet-level telemetry pipelines and WebSocket APIs down to custom ESP32 firmware, sensor conditioning, and power electronics.
+                        </p>
+                        <p class="hero-bio">
+                            Driven by curiosity and hands-on experimentation, I learn fastest by taking ideas all the way from schematic and prototype to live software deployment.
+                        </p>
+                    </div>
+
+                    <div class="hero-cta-bar">
+                        <button type="button" class="btn btn-primary open-chat-trigger">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            Message Mithun
+                        </button>
+                        <a href="projects.html" class="btn btn-secondary">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                            Media Vault (26)
+                        </a>
+                        <a href="https://github.com/sangrechy" target="_blank" rel="noopener" class="btn btn-ghost">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                            GitHub
+                        </a>
+                        <a href="https://linkedin.com/in/stmithun" target="_blank" rel="noopener" class="btn btn-ghost">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                            LinkedIn
+                        </a>
+                        <a href="#credentials" class="btn btn-ghost">Resume</a>
+                    </div>
+                </div>
+
+                <aside class="hero-specimen-col">
+                    <div class="specimen-plate hero-portrait-plate">
+                        <div class="hero-portrait-stage">
+                            <img src="res/chibi_jane/work.png" alt="Focus and engineering execution illustration">
+                        </div>
+                        <div class="specimen-plate-caption">
+                            <span>FIG. 01 — STUDIO BENCH</span>
+                            <span>FOCUS &amp; EXECUTION</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-dossier-card">
+                        <div class="dossier-row">
+                            <span class="dossier-key">Degree</span>
+                            <span class="dossier-val">B.E. Computer Science &amp; Eng.</span>
+                        </div>
+                        <div class="dossier-row">
+                            <span class="dossier-key">Institute</span>
+                            <span class="dossier-val">Chennai Institute of Technology</span>
+                        </div>
+                        <div class="dossier-row">
+                            <span class="dossier-key">Domains</span>
+                            <span class="dossier-val">Backend, Security &amp; Embedded IoT</span>
+                        </div>
+                        <div class="dossier-row">
+                            <span class="dossier-key">Direct Mail</span>
+                            <span class="dossier-val"><a href="mailto:stmithun.cse2024@citchennai.net">stmithun.cse2024@citchennai.net</a></span>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- 4-Cell Engineering Telemetry Strip -->
+            <div class="metrics-strip">
+                <div class="metric-cell">
+                    <span class="metric-figure">680+</span>
+                    <span class="metric-caption">Data Structures &amp; Algorithms problems solved on LeetCode</span>
+                </div>
+                <div class="metric-cell">
+                    <span class="metric-figure">Finalist</span>
+                    <span class="metric-caption">IITDHackLoon national competitive hackathon</span>
+                </div>
+                <div class="metric-cell">
+                    <span class="metric-figure">05</span>
+                    <span class="metric-caption">End-to-end hardware, firmware &amp; software builds</span>
+                </div>
+                <div class="metric-cell">
+                    <span class="metric-figure">50 &amp; 100d</span>
+                    <span class="metric-caption">LeetCode consecutive problem-solving streak badges</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             01 / SELECTED ENGINEERING SYSTEMS
+             ================================================================= -->
+        <section id="work" class="arch-section">
+            <div class="section-index-bar">
+                <div class="index-left">
+                    <span class="index-num">01</span>
+                    <span class="index-divider"></span>
+                    <span class="index-label">Selected Engineering Systems</span>
+                </div>
+                <a href="projects.html" class="index-right" style="text-decoration: underline;">Browse Full 26-Item Hardware &amp; Media Vault &rarr;</a>
+            </div>
+
+            <!-- CASE STUDY 01: NETVISION -->
+            <article class="case-study-row" id="project-1">
+                <div class="case-spec-col">
+                    <div>
+                        <div class="case-meta-top">
+                            <span class="case-id">SYS — 01</span>
+                            <span class="case-domain-tag">Network Security &amp; Telemetry</span>
+                        </div>
+                        <h2 class="case-title">
+                            <a href="projects.html#netvision">NetVision — Real-Time Network Traffic &amp; Intelligence Dashboard</a>
+                        </h2>
+                        <p class="case-summary">
+                            A live packet-inspection and network intelligence platform powered by TShark. Discovers active LAN hosts, classifies transport protocols, extracts domain identities via DNS and TLS SNI inspection, and streams sub-second telemetry over Socket.IO to an interactive analytical console.
+                        </p>
+                        <div class="spec-chip-list">
+                            <span class="spec-chip">React</span>
+                            <span class="spec-chip">Vite</span>
+                            <span class="spec-chip">Tailwind CSS</span>
+                            <span class="spec-chip">Node.js</span>
+                            <span class="spec-chip">Express</span>
+                            <span class="spec-chip">Socket.IO</span>
+                            <span class="spec-chip">TShark</span>
+                            <span class="spec-chip">Python</span>
+                        </div>
+                    </div>
+
+                    <div class="case-actions">
+                        <a href="https://github.com/sangrechy/project_netvision" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                            Source Repository
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                        </a>
+                        <a href="projects.html#netvision" class="btn btn-secondary btn-sm">Inspect in Vault</a>
+                        <button type="button" class="btn btn-ghost btn-sm open-chat-trigger">Inquire</button>
+                    </div>
+                </div>
+
+                <div class="case-stage-col">
+                    <div class="stage-toolbar">
+                        <div class="stage-view-tabs">
+                            <button type="button" class="stage-tab active" data-target="stage-img-1" data-caption="stage-cap-1" data-src="res/project_images/nv.png" data-fit="cover" data-label="Live packet stream, protocol distribution &amp; TLS SNI host resolution">01 · Telemetry Console</button>
+                        </div>
+                        <a href="projects.html#netvision" class="stage-vault-link">Open Vault &nearr;</a>
+                    </div>
+                    <div class="stage-viewport quick-zoom-trigger" data-title="NetVision — Real-Time Network Intelligence Console">
+                        <img id="stage-img-1" src="res/project_images/nv.png" alt="NetVision Live Dashboard" loading="lazy">
+                    </div>
+                    <div class="stage-caption-strip">
+                        <span id="stage-cap-1">Live packet stream, protocol distribution &amp; TLS SNI host resolution</span>
+                        <span>Click plate to enlarge</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CASE STUDY 02: VITAL MONITORING SYSTEM -->
+            <article class="case-study-row" id="project-2">
+                <div class="case-spec-col">
+                    <div>
+                        <div class="case-meta-top">
+                            <span class="case-id">SYS — 02</span>
+                            <span class="case-domain-tag">Embedded Biomedical &amp; TinyML</span>
+                        </div>
+                        <h2 class="case-title">
+                            <a href="projects.html#vital-monitoring">Edge AI Wearable Health Monitor</a>
+                        </h2>
+                        <p class="case-summary">
+                            An ESP32-S3 biomedical sensing rig capturing ECG waveforms, optical pulse oximetry, skin temperature, and motion. Executes on-device TinyML inference for cardiac arrhythmia and stress classification, broadcasting live vitals over BLE GATT to a FastAPI WebSocket dashboard and companion mobile UI.
+                        </p>
+                        <div class="spec-chip-list">
+                            <span class="spec-chip">ESP32-S3</span>
+                            <span class="spec-chip">TinyML / Edge AI</span>
+                            <span class="spec-chip">BLE GATT</span>
+                            <span class="spec-chip">FastAPI</span>
+                            <span class="spec-chip">WebSockets</span>
+                            <span class="spec-chip">React</span>
+                            <span class="spec-chip">Embedded C++</span>
+                        </div>
+                    </div>
+
+                    <div class="case-actions">
+                        <a href="https://github.com/sangrechy/college_coe_project_vital_monitoring_system" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                            Source Repository
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                        </a>
+                        <a href="projects.html#vital-monitoring" class="btn btn-secondary btn-sm">All 8 Plates in Vault</a>
+                        <button type="button" class="btn btn-ghost btn-sm open-chat-trigger">Inquire</button>
+                    </div>
+                </div>
+
+                <div class="case-stage-col">
+                    <div class="stage-toolbar">
+                        <div class="stage-view-tabs">
+                            <button type="button" class="stage-tab active" data-target="stage-img-2" data-caption="stage-cap-2" data-src="res/project_images/vm/s1.jpeg" data-fit="cover" data-label="FastAPI WebSocket dashboard streaming heart rate, SpO2 &amp; arrhythmia inference">Web Console</button>
+                            <button type="button" class="stage-tab" data-target="stage-img-2" data-caption="stage-cap-2" data-src="res/project_images/vm/i1.jpg" data-fit="contain" data-label="ESP32-S3 wearable prototype with optical pulse &amp; ECG analog front-ends">ESP32-S3 Rig</button>
+                            <button type="button" class="stage-tab" data-target="stage-img-2" data-caption="stage-cap-2" data-src="res/project_images/vm/i2.jpg" data-fit="contain" data-label="Biomedical differential ECG electrode harness &amp; bench test rig">Sensor Harness</button>
+                            <button type="button" class="stage-tab" data-target="stage-img-2" data-caption="stage-cap-2" data-src="res/project_images/vm/u1.jpeg" data-fit="contain" data-label="Mobile telemetry screen rendering live millivolt ECG waveform">ECG App</button>
+                        </div>
+                        <a href="projects.html#vital-monitoring" class="stage-vault-link">8 Plates &nearr;</a>
+                    </div>
+                    <div class="stage-viewport quick-zoom-trigger" data-title="Edge AI Wearable Health Monitor">
+                        <img id="stage-img-2" src="res/project_images/vm/s1.jpeg" alt="Vital Monitoring System" loading="lazy">
+                    </div>
+                    <div class="stage-caption-strip">
+                        <span id="stage-cap-2">FastAPI WebSocket dashboard streaming heart rate, SpO2 &amp; arrhythmia inference</span>
+                        <span>Click plate to enlarge</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CASE STUDY 03: CHARGELINK -->
+            <article class="case-study-row" id="project-3">
+                <div class="case-spec-col">
+                    <div>
+                        <div class="case-meta-top">
+                            <span class="case-id">SYS — 03</span>
+                            <span class="case-domain-tag">Power Electronics &amp; BLE Mobile</span>
+                        </div>
+                        <h2 class="case-title">
+                            <a href="projects.html#chargelink">ChargeLink — Smart Bypass Charger &amp; Hardware Telemetry Station</a>
+                        </h2>
+                        <p class="case-summary">
+                            An inline smart power management unit built around ESP32, INA219 high-side shunt sensors, and optocoupled relay stages. Profiles CC/CV charging curves, enforces thermal and state-of-charge relay cutoffs to prevent battery degradation, and streams real-time wattage telemetry to a custom Flutter app over BLE GATT.
+                        </p>
+                        <div class="spec-chip-list">
+                            <span class="spec-chip">ESP32</span>
+                            <span class="spec-chip">Flutter</span>
+                            <span class="spec-chip">Dart</span>
+                            <span class="spec-chip">BLE GATT</span>
+                            <span class="spec-chip">INA219 Shunt</span>
+                            <span class="spec-chip">Power Electronics</span>
+                            <span class="spec-chip">C++</span>
+                        </div>
+                    </div>
+
+                    <div class="case-actions">
+                        <a href="https://github.com/sangrechy/college_project_charge_link" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                            Source Repository
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                        </a>
+                        <a href="projects.html#chargelink" class="btn btn-secondary btn-sm">All 9 Plates in Vault</a>
+                        <button type="button" class="btn btn-ghost btn-sm open-chat-trigger">Inquire</button>
+                    </div>
+                </div>
+
+                <div class="case-stage-col">
+                    <div class="stage-toolbar">
+                        <div class="stage-view-tabs">
+                            <button type="button" class="stage-tab active" data-target="stage-img-3" data-caption="stage-cap-3" data-src="res/project_images/cl/i1.jpg" data-fit="cover" data-label="Custom ChargeLink enclosure housing ESP32, OLED readout &amp; bypass relays">Enclosure</button>
+                            <button type="button" class="stage-tab" data-target="stage-img-3" data-caption="stage-cap-3" data-src="res/project_images/cl/i2.jpg" data-fit="contain" data-label="Internal high-current bus routing, snubbers &amp; optocoupled relay stage">Internal PCB</button>
+                            <button type="button" class="stage-tab" data-target="stage-img-3" data-caption="stage-cap-3" data-src="res/project_images/cl/u1.jpg" data-fit="contain" data-label="Flutter BLE telemetry dashboard monitoring live wattage, voltage &amp; current">Flutter App</button>
+                            <button type="button" class="stage-tab" data-target="stage-img-3" data-caption="stage-cap-3" data-src="res/project_images/cl/u2.jpg" data-fit="contain" data-label="Constant-Current to Constant-Voltage (CC/CV) charging curve analytics">CC/CV Curves</button>
+                        </div>
+                        <a href="projects.html#chargelink" class="stage-vault-link">9 Plates &nearr;</a>
+                    </div>
+                    <div class="stage-viewport quick-zoom-trigger" data-title="ChargeLink — Smart Bypass Charger">
+                        <img id="stage-img-3" src="res/project_images/cl/i1.jpg" alt="ChargeLink Smart Bypass Charger" loading="lazy">
+                    </div>
+                    <div class="stage-caption-strip">
+                        <span id="stage-cap-3">Custom ChargeLink enclosure housing ESP32, OLED readout &amp; bypass relays</span>
+                        <span>Click plate to enlarge</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- FIELD LAB SUB-GRID: SYSTEMS 04 & 05 -->
+            <div class="field-lab-header">
+                <span class="field-lab-title">Field Lab — Autonomous Sensor Networks &amp; Companion Robotics</span>
+                <span class="mono" style="font-size: 0.72rem; color: var(--ink-muted);">SYS 04 — SYS 05 · LIVE VIDEO DEMOS</span>
+            </div>
+
+            <div class="field-lab-grid">
+                <!-- SYS 04: Flood Prediction -->
+                <article class="lab-card" id="project-4">
+                    <div>
+                        <div class="case-meta-top">
+                            <span class="case-id">SYS — 04</span>
+                            <span class="case-domain-tag">IoT Sensors &amp; ML Forecasting</span>
+                        </div>
+                        <h3 class="case-title" style="font-size: 1.2rem;">
+                            <a href="projects.html#flood-prediction">Road-Mounted IoT Flood Monitoring &amp; Prediction System</a>
+                        </h3>
+                        <p class="case-summary">
+                            Roadside ESP32 telemetry enclosure pairing ultrasonic water-depth transducers and rain gauges with Scikit-Learn forecasting models to classify flood severity and dispatch real-time web alerts.
+                        </p>
+                        <div class="spec-chip-list">
+                            <span class="spec-chip">ESP32</span>
+                            <span class="spec-chip">Scikit-Learn</span>
+                            <span class="spec-chip">Python</span>
+                            <span class="spec-chip">Node.js</span>
+                            <span class="spec-chip">Ultrasonic &amp; Rain</span>
+                        </div>
+                    </div>
+
+                    <div class="lab-media-frame">
+                        <video controls preload="metadata" playsinline poster="res/project_images/fp/i1.jpg">
+                            <source src="res/project_images/fp/v1.mp4" type="video/mp4">
+                        </video>
+                    </div>
+
+                    <div class="case-actions">
+                        <a href="https://github.com/sangrechy/college_project_road_mounted_flood_prediction_system" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Repository &nearr;</a>
+                        <a href="projects.html#flood-prediction" class="btn btn-ghost btn-sm">Vault Media (3)</a>
+                    </div>
+                </article>
+
+                <!-- SYS 05: PetLink Rover -->
+                <article class="lab-card" id="project-5">
+                    <div>
+                        <div class="case-meta-top">
+                            <span class="case-id">SYS — 05</span>
+                            <span class="case-domain-tag">Robotics &amp; Computer Vision</span>
+                        </div>
+                        <h3 class="case-title" style="font-size: 1.2rem;">
+                            <a href="projects.html#petlink">PetLink — Dual-ESP32 Vision Companion Rover</a>
+                        </h3>
+                        <p class="case-summary">
+                            Autonomous 4WD robotic platform integrating dual ESP32 microcontrollers, a 2-axis servo pan/tilt camera gimbal, and a Python OpenCV tracking stream for interactive target following.
+                        </p>
+                        <div class="spec-chip-list">
+                            <span class="spec-chip">Dual ESP32</span>
+                            <span class="spec-chip">4WD Chassis</span>
+                            <span class="spec-chip">Pan/Tilt Gimbal</span>
+                            <span class="spec-chip">Python</span>
+                            <span class="spec-chip">OpenCV</span>
+                        </div>
+                    </div>
+
+                    <div class="lab-media-frame">
+                        <video controls preload="metadata" playsinline poster="res/project_images/pl/i1.jpg">
+                            <source src="res/project_images/pl/v1.mp4" type="video/mp4">
+                        </video>
+                    </div>
+
+                    <div class="case-actions">
+                        <a href="https://github.com/sangrechy/project_pet_link" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Repository &nearr;</a>
+                        <a href="projects.html#petlink" class="btn btn-ghost btn-sm">Vault Media (4)</a>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Full Archive Banner -->
+            <div class="vault-callout-bar">
+                <div class="vault-callout-copy">
+                    <h3>Inspect all 26 hardware schematics, bench rigs, mobile screens &amp; video runs</h3>
+                    <p>Filterable engineering catalog with high-resolution lightbox inspection.</p>
+                </div>
+                <a href="projects.html" class="btn btn-accent">
+                    Open Engineering Vault
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             02 / TECHNICAL SPECIFICATION MATRIX
+             ================================================================= -->
+        <section id="capabilities" class="arch-section">
+            <div class="section-index-bar">
+                <div class="index-left">
+                    <span class="index-num">02</span>
+                    <span class="index-divider"></span>
+                    <span class="index-label">Technical Specification Matrix</span>
+                </div>
+                <span class="index-right">07 CORE DISCIPLINES</span>
+            </div>
+
+            <div class="skills-matrix-layout">
+                <aside class="skills-sidebar">
+                    <div class="specimen-plate">
+                        <div class="skills-plate-stage">
+                            <img src="res/chibi_jane/skill.png" alt="Technical toolkit illustration">
+                        </div>
+                        <div class="specimen-plate-caption">
+                            <span>FIG. 02 — TOOLKIT</span>
+                            <span>STACK &amp; SILICON</span>
+                        </div>
+                    </div>
+                    <p>
+                        Comfortable moving vertically across abstraction layers — writing memory-conscious C++ on microcontrollers, designing low-latency Python/FastAPI backends, and building clean reactive web &amp; mobile interfaces.
+                    </p>
+                </aside>
+
+                <div class="spec-table">
+                    <div class="spec-row">
+                        <div class="spec-domain-name">Languages</div>
+                        <div class="spec-items-wrap">
+                            <span class="skill-token">Python</span>
+                            <span class="skill-token">C / C++</span>
+                            <span class="skill-token">Java</span>
+                            <span class="skill-token">JavaScript</span>
+                            <span class="skill-token">Dart</span>
+                            <span class="skill-token">SQL</span>
+                            <span class="skill-token">HTML5 &amp; CSS3</span>
+                        </div>
+                    </div>
+
+                    <div class="spec-row">
+                        <div class="spec-domain-name">Frameworks &amp; UI</div>
+                        <div class="spec-items-wrap">
+                            <span class="skill-token">FastAPI</span>
+                            <span class="skill-token">Flask</span>
+                            <span class="skill-token">Django</span>
+                            <span class="skill-token">React.js</span>
+                            <span class="skill-token">Flutter</span>
+                            <span class="skill-token">Node.js &amp; Express</span>
+                            <span class="skill-token">Java Servlets</span>
+                        </div>
+                    </div>
+
+                    <div class="spec-row">
+                        <div class="spec-domain-name">Data &amp; Realtime</div>
+                        <div class="spec-items-wrap">
+                            <span class="skill-token">PostgreSQL</span>
+                            <span class="skill-token">MySQL</span>
+                            <span class="skill-token">MongoDB</span>
+                            <span class="skill-token">Firebase / Firestore</span>
+                            <span class="skill-token">REST APIs</span>
+                            <span class="skill-token">WebSockets &amp; Socket.IO</span>
+                            <span class="skill-token">Apache Tomcat</span>
+                        </div>
+                    </div>
+
+                    <div class="spec-row">
+                        <div class="spec-domain-name">Embedded &amp; Hardware</div>
+                        <div class="spec-items-wrap">
+                            <span class="skill-token">ESP32 / ESP32-S3</span>
+                            <span class="skill-token">BLE GATT</span>
+                            <span class="skill-token">Embedded Systems &amp; IoT</span>
+                            <span class="skill-token">KiCad PCB Design</span>
+                            <span class="skill-token">PCB Assembly &amp; Soldering</span>
+                            <span class="skill-token">Tinkercad</span>
+                            <span class="skill-token">Blender 3D Enclosures</span>
+                        </div>
+                    </div>
+
+                    <div class="spec-row">
+                        <div class="spec-domain-name">AI, ML &amp; Vision</div>
+                        <div class="spec-items-wrap">
+                            <span class="skill-token">TinyML / Edge Inference</span>
+                            <span class="skill-token">TensorFlow</span>
+                            <span class="skill-token">Scikit-learn</span>
+                            <span class="skill-token">OpenCV</span>
+                            <span class="skill-token">Pandas</span>
+                            <span class="skill-token">Random Forest</span>
+                            <span class="skill-token">RNN &amp; LSTM</span>
+                        </div>
+                    </div>
+
+                    <div class="spec-row">
+                        <div class="spec-domain-name">Algorithms &amp; DSA</div>
+                        <div class="spec-items-wrap">
+                            <span class="skill-token">Dynamic Programming</span>
+                            <span class="skill-token">Graph Algorithms</span>
+                            <span class="skill-token">Trees &amp; Tries</span>
+                            <span class="skill-token">Backtracking</span>
+                            <span class="skill-token">Sorting &amp; Heaps</span>
+                        </div>
+                    </div>
+
+                    <div class="spec-row">
+                        <div class="spec-domain-name">Systems &amp; Tooling</div>
+                        <div class="spec-items-wrap">
+                            <span class="skill-token">Linux (Fedora)</span>
+                            <span class="skill-token">Git &amp; GitHub</span>
+                            <span class="skill-token">Docker</span>
+                            <span class="skill-token">TShark / Packet Analysis</span>
+                            <span class="skill-token">Android Development</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             03 / ACADEMIC RECORD & COMPETITIVE MILESTONES
+             ================================================================= -->
+        <section id="academics" class="arch-section">
+            <div class="section-index-bar">
+                <div class="index-left">
+                    <span class="index-num">03</span>
+                    <span class="index-divider"></span>
+                    <span class="index-label">Academic Record &amp; Competitive Milestones</span>
+                </div>
+                <span class="index-right">2024 — PRESENT</span>
+            </div>
+
+            <div class="dual-arch-grid">
+                <!-- Left: Education -->
+                <div class="arch-col">
+                    <div class="col-header-with-stamp">
+                        <div>
+                            <div class="col-kicker">Academic Foundation</div>
+                            <h2 class="col-heading">Education</h2>
+                        </div>
+                        <div class="specimen-plate mini-specimen-stamp">
+                            <img src="res/chibi_jane/edu.png" alt="Education illustration">
+                        </div>
+                    </div>
+
+                    <div class="edu-record">
+                        <span class="edu-period">SEP 2024 — PRESENT · CHENNAI, INDIA</span>
+                        <h3 class="edu-degree">Bachelor of Engineering in Computer Science &amp; Engineering</h3>
+                        <p class="edu-school">Chennai Institute of Technology</p>
+                        <p class="edu-notes">
+                            Pursuing core computer science fundamentals with concentrated work in data structures, operating systems, relational databases, network protocols, backend engineering, and applied embedded laboratory systems.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right: Milestones -->
+                <div class="arch-col">
+                    <div class="col-header-with-stamp">
+                        <div>
+                            <div class="col-kicker">Track Record</div>
+                            <h2 class="col-heading">Milestones &amp; Recognition</h2>
+                        </div>
+                        <div class="specimen-plate mini-specimen-stamp">
+                            <img src="res/chibi_jane/trophy.png" alt="Achievements illustration">
+                        </div>
+                    </div>
+
+                    <div class="milestone-list">
+                        <div class="milestone-item">
+                            <span class="milestone-stat">680+</span>
+                            <div class="milestone-body">
+                                <h4>LeetCode Algorithmic Problem Solving</h4>
+                                <p>Solved over 680 problems spanning dynamic programming, graph theory, trees, and algorithmic optimization.</p>
+                            </div>
+                        </div>
+
+                        <div class="milestone-item">
+                            <span class="milestone-stat">FINALIST</span>
+                            <div class="milestone-body">
+                                <h4>IITDHackLoon Hackathon</h4>
+                                <p>Advanced to the finalist stage by architecting and demonstrating a working engineering prototype under competitive deadlines.</p>
+                            </div>
+                        </div>
+
+                        <div class="milestone-item">
+                            <span class="milestone-stat">50 &amp; 100d</span>
+                            <div class="milestone-body">
+                                <h4>LeetCode Consistency Badges</h4>
+                                <p>Awarded both the 50-Day and 100-Day active problem-solving badges through sustained daily practice.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             04 / CREDENTIALS (CV) & DIRECT RELAY
+             ================================================================= -->
+        <section id="credentials" class="arch-section">
+            <div class="section-index-bar">
+                <div class="index-left">
+                    <span class="index-num">04</span>
+                    <span class="index-divider"></span>
+                    <span class="index-label">Credentials &amp; Direct Communication</span>
+                </div>
+                <span class="index-right">VERIFIED CV &amp; LIVE RELAY</span>
+            </div>
+
+            <div class="dual-arch-grid">
+                <!-- Left: Curriculum Vitae -->
+                <div class="arch-col">
+                    <div class="col-header-with-stamp">
+                        <div>
+                            <div class="col-kicker">Documentation</div>
+                            <h2 class="col-heading">Curriculum Vitae</h2>
+                        </div>
+                        <div class="specimen-plate mini-specimen-stamp">
+                            <img src="res/chibi_jane/cv.png" alt="Curriculum Vitae illustration">
+                        </div>
+                    </div>
+
+                    <div class="cv-sheet-card">
+                        <div class="cv-sheet-top">
+                            <div>
+                                <h4>S. T. MITHUN</h4>
+                                <p>B.E. Computer Science &amp; Engineering · Chennai Institute of Technology</p>
+                            </div>
+                            <span class="cv-verified-tag">PDF · UPDATED</span>
+                        </div>
+                        <div class="cv-compact-rows">
+                            <p><strong>Core Stack:</strong> Python, C/C++, Java, JavaScript, FastAPI, React, Flutter, SQL, Firebase</p>
+                            <p><strong>Hardware &amp; Edge:</strong> ESP32-S3, BLE GATT, KiCad PCB, INA219 Power Sensing, TinyML</p>
+                            <p><strong>Highlights:</strong> 680+ LeetCode Problems · IITDHackLoon Finalist · 5 Full Systems</p>
+                        </div>
+                        <div class="cv-action-row">
+                            <a href="https://drive.google.com/file/d/17pGFRAbgS75rW1y90xsjfFgbKRknFMIg/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-primary btn-sm" id="download-resume-btn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                Download Resume
+                            </a>
+                            <a href="https://drive.google.com/file/d/17pGFRAbgS75rW1y90xsjfFgbKRknFMIg/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" id="view-resume-btn">
+                                Open Full PDF &nearr;
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Contact & Live Relay -->
+                <div class="arch-col">
+                    <div class="col-header-with-stamp">
+                        <div>
+                            <div class="col-kicker">Get in Touch</div>
+                            <h2 class="col-heading">Direct Channels</h2>
+                        </div>
+                        <div class="specimen-plate mini-specimen-stamp">
+                            <img src="res/chibi_jane/chat.png" alt="Direct chat illustration">
+                        </div>
+                    </div>
+
+                    <p style="font-size: 0.9rem; color: var(--ink-secondary);">
+                        Actively seeking software, backend, security, and embedded engineering internships &amp; collaborations. Open the live relay below to message my Telegram directly from this page.
+                    </p>
+
+                    <div class="contact-channels-list">
+                        <button type="button" class="channel-row open-chat-trigger" style="width: 100%; text-align: left; background: none; border-left: none; border-right: none; border-top: none; cursor: pointer;">
+                            <span class="channel-label">Instant Relay</span>
+                            <span class="channel-val" style="color: var(--accent);">
+                                <span class="live-led"></span>
+                                Open Verified Live Chat &rarr;
+                            </span>
+                        </button>
+                        <a href="mailto:stmithun.cse2024@citchennai.net" class="channel-row">
+                            <span class="channel-label">Email</span>
+                            <span class="channel-val">stmithun.cse2024@citchennai.net &nearr;</span>
+                        </a>
+                        <a href="https://github.com/sangrechy" target="_blank" rel="noopener" class="channel-row">
+                            <span class="channel-label">GitHub</span>
+                            <span class="channel-val">github.com/sangrechy &nearr;</span>
+                        </a>
+                        <a href="https://linkedin.com/in/stmithun" target="_blank" rel="noopener" class="channel-row">
+                            <span class="channel-label">LinkedIn</span>
+                            <span class="channel-val">linkedin.com/in/stmithun &nearr;</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         COLOPHON FOOTER & BYE VIGNETTE
+         ===================================================================== -->
+    <footer class="site-footer" id="site-footer">
+        <div class="footer-upper">
+            <div class="farewell-cluster">
+                <div class="specimen-plate bye-plate">
+                    <img id="jane-bye" src="res/chibi_jane/bye/1.png" alt="Farewell illustration">
+                </div>
+                <div class="farewell-copy">
+                    <h4>Thanks for reviewing the work.</h4>
+                    <p>Engineered in Chennai, India &middot; Local time <span id="ist-clock" class="mono">--:-- IST</span></p>
+                </div>
+            </div>
+
+            <div class="footer-links-cluster">
+                <a href="#overview">Top</a>
+                <a href="projects.html">Media Vault</a>
+                <a href="https://github.com/sangrechy" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://linkedin.com/in/stmithun" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://drive.google.com/file/d/17pGFRAbgS75rW1y90xsjfFgbKRknFMIg/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+                <button type="button" class="footer-link-btn open-chat-trigger">Live Chat</button>
+            </div>
+        </div>
+
+        <div class="footer-colophon">
+            <span>&copy; 2027 S. T. Mithun. All rights reserved.</span>
+            <button type="button" id="footer-admin-btn" class="admin-console-trigger">Console</button>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         HOME QUICK PLATE LIGHTBOX
+         ===================================================================== -->
+    <div id="home-lightbox" class="modal-backdrop hidden" aria-hidden="true">
+        <div class="quick-lightbox-box">
+            <div class="quick-lightbox-bar">
+                <span id="home-lightbox-title" class="mono" style="font-size: 0.78rem; font-weight: 500;">System Preview</span>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <a href="projects.html" class="text-action-btn">Open Full Vault &nearr;</a>
+                    <button type="button" id="home-lightbox-close" class="icon-close-btn" aria-label="Close preview">&times;</button>
+                </div>
+            </div>
+            <div class="quick-lightbox-stage">
+                <img id="home-lightbox-img" src="" alt="Enlarged project preview">
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         DIRECT CHAT RELAY MODAL (EMAIL OTP + REALTIME TELEGRAM BRIDGE)
+         ===================================================================== -->
+    <div id="chat-modal-overlay" class="modal-backdrop hidden" aria-hidden="true">
+        <div class="chat-dialog" role="dialog" aria-labelledby="chat-dialog-title">
+            <div class="dialog-header">
+                <div class="dialog-identity">
+                    <div class="avatar-frame">
+                        <img src="res/chibi_jane/dp.png" alt="Mithun avatar">
+                        <span class="avatar-led"></span>
+                    </div>
+                    <div>
+                        <div class="dialog-title" id="chat-dialog-title">Direct Relay — Mithun</div>
+                        <div class="dialog-subtitle">VERIFIED TELEGRAM BRIDGE</div>
+                    </div>
+                </div>
+                <div class="dialog-actions">
+                    <button type="button" id="chat-logout-btn" class="text-action-btn hidden">Disconnect</button>
+                    <button type="button" id="chat-close-btn" class="icon-close-btn" aria-label="Close chat">&times;</button>
+                </div>
+            </div>
+
+            <!-- STEP 1: Email Onboarding & OTP Verification -->
+            <div id="chat-step-intro" class="chat-body-pane">
+                <div class="chat-intro-banner">
+                    <div class="specimen-plate chat-intro-thumb">
+                        <img src="res/chibi_jane/chat.png" alt="">
+                    </div>
+                    <div>
+                        <h4>Start a direct conversation</h4>
+                        <p>Verify your email once to open a live two-way thread routed straight to Mithun.</p>
+                    </div>
+                </div>
+
+                <!-- 1A: Name & Email -->
+                <form id="chat-onboarding-form" class="field-stack">
+                    <div class="field-group">
+                        <label for="chat-input-name">Your Name</label>
+                        <input type="text" id="chat-input-name" class="input-control" required placeholder="Alex Rivera">
+                    </div>
+                    <div class="field-group">
+                        <label for="chat-input-email">Email Address</label>
+                        <input type="email" id="chat-input-email" class="input-control" required placeholder="alex@company.com">
+                    </div>
+                    <button type="submit" id="start-chat-btn" class="btn btn-primary btn-block">Send Verification Code</button>
+                </form>
+
+                <!-- 1B: 6-Digit OTP -->
+                <form id="chat-otp-form" class="field-stack hidden">
+                    <div class="otp-sent-banner">
+                        <span>6-digit verification code dispatched to</span>
+                        <strong id="otp-target-email-display">user@example.com</strong>
+                    </div>
+                    <div class="field-group">
+                        <label for="chat-input-otp">Verification Code</label>
+                        <input type="text" id="chat-input-otp" class="input-control otp-input-code" required maxlength="6" pattern="[0-9]{6}" placeholder="000000" autocomplete="one-time-code" inputmode="numeric">
+                    </div>
+                    <div id="otp-error-msg" class="form-error-banner hidden">Invalid verification code.</div>
+                    <button type="submit" id="verify-otp-btn" class="btn btn-primary btn-block">Verify &amp; Connect</button>
+                    <div class="otp-links-bar">
+                        <button type="button" id="resend-otp-btn" class="inline-link-btn">Resend code</button>
+                        <span style="color: var(--ink-muted);">&middot;</span>
+                        <button type="button" id="change-email-btn" class="inline-link-btn">Change email</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- STEP 2: Live Conversation -->
+            <div id="chat-step-convo" class="chat-convo-pane hidden">
+                <div id="chat-stream" class="chat-stream-box"></div>
+                <form id="chat-send-form" class="chat-composer-bar">
+                    <input type="text" id="chat-composer-input" class="input-control" placeholder="Write a message..." required autocomplete="off">
+                    <button type="submit" id="send-msg-btn" class="btn btn-primary">Send</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         ADMIN AUTHENTICATION & TELEMETRY WORKSTATION
+         ===================================================================== -->
+    <div id="admin-login-modal" class="modal-backdrop hidden" aria-hidden="true">
+        <div class="admin-auth-card">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+                <div>
+                    <div class="mono" style="font-size: 0.68rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em;">Restricted Console</div>
+                    <h3 style="font-size: 1.08rem; font-weight: 600; margin-top: 2px;">Administrator Sign-In</h3>
+                </div>
+                <button type="button" id="admin-login-close-btn" class="icon-close-btn" aria-label="Close">&times;</button>
+            </div>
+            <form id="admin-login-form" class="field-stack">
+                <div class="field-group">
+                    <label for="admin-password-input">Security Key</label>
+                    <input type="password" id="admin-password-input" class="input-control" placeholder="Enter administrator key" required autocomplete="current-password">
+                </div>
+                <div id="admin-login-error" class="form-error-banner hidden">Invalid credentials.</div>
+                <button type="submit" id="admin-submit-login-btn" class="btn btn-primary btn-block">Authenticate</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="admin-dashboard-overlay" class="admin-workstation-overlay hidden" aria-hidden="true">
+        <header class="admin-topbar">
+            <div class="admin-brand-row">
+                <div class="brand-stamp">
+                    <img src="res/chibi_jane/header.png" alt="">
+                </div>
+                <div>
+                    <div style="font-size: 0.88rem; font-weight: 600;">Mithun // Telemetry Console</div>
+                    <div class="mono" style="font-size: 0.66rem; color: var(--status-ok);">FIRESTORE &amp; TELEGRAM SYNC ACTIVE</div>
+                </div>
+            </div>
+
+            <nav class="admin-tabs">
+                <button type="button" class="admin-tab-btn active" id="tab-btn-chats" data-tab="chat">Conversations</button>
+                <button type="button" class="admin-tab-btn" id="tab-btn-logs" data-tab="logs">Event Logs</button>
+            </nav>
+
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <button type="button" id="admin-logout-trigger" class="text-action-btn">Sign Out</button>
+                <button type="button" id="admin-portal-close-btn" class="icon-close-btn" title="Exit Console">&times;</button>
+            </div>
+        </header>
+
+        <div class="admin-workspace-body">
+            <!-- Tab 1: Conversations -->
+            <section id="admin-chat-panel" class="admin-panel-tab">
+                <div class="admin-chat-workstation">
+                    <aside class="admin-convos-sidebar">
+                        <div class="convos-toolbar">
+                            <div class="convos-toolbar-top">
+                                <span>THREADS</span>
+                                <button type="button" id="admin-refresh-convos" class="text-action-btn">Refresh</button>
+                            </div>
+                            <input type="text" id="admin-search-visitors" class="input-control" style="padding: 7px 10px; font-size: 0.8rem;" placeholder="Filter by name, email, location...">
+                        </div>
+                        <div id="admin-convos-list" class="convos-list-scroll">
+                            <div class="admin-loading-indicator">Loading threads...</div>
+                        </div>
+                    </aside>
+
+                    <main class="admin-thread-stage">
+                        <div id="admin-no-convo-placeholder" class="admin-empty-thread">
+                            <h3 style="font-size: 0.96rem; color: var(--ink-primary); margin-bottom: 6px;">No conversation selected</h3>
+                            <p style="font-size: 0.82rem;">Select a thread from the sidebar to inspect visitor metadata and send a real-time reply.</p>
+                        </div>
+
+                        <div id="admin-active-thread-view" class="admin-active-thread hidden">
+                            <div class="admin-thread-header">
+                                <button type="button" id="admin-back-to-list-btn" class="text-action-btn admin-mobile-back-btn">&larr; Threads</button>
+                                <div>
+                                    <div class="visitor-name-line">
+                                        <h3 id="active-visitor-name">Visitor</h3>
+                                        <span id="active-visitor-status-badge" class="visitor-status-badge">OFFLINE</span>
+                                    </div>
+                                    <div class="visitor-meta-line">
+                                        <span id="active-visitor-email">email@example.com</span> &middot;
+                                        <span id="active-visitor-location">Location</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="admin-messages-timeline" class="admin-messages-timeline"></div>
+
+                            <form id="admin-reply-form" class="admin-reply-composer">
+                                <input type="text" id="admin-reply-text" class="input-control" placeholder="Reply to visitor..." required autocomplete="off">
+                                <button type="submit" id="admin-reply-send-btn" class="btn btn-primary">Send Reply</button>
+                            </form>
+                        </div>
+                    </main>
+                </div>
+            </section>
+
+            <!-- Tab 2: Firestore Event Logs -->
+            <section id="admin-logs-panel" class="admin-panel-tab hidden">
+                <div class="admin-logs-workstation">
+                    <div class="admin-logs-toolbar">
+                        <select id="admin-log-filter-select" class="input-control" style="width: auto; padding: 7px 12px; font-size: 0.8rem;">
+                            <option value="ALL">All Events</option>
+                            <option value="visited">Visited</option>
+                            <option value="login">Chat Verified</option>
+                            <option value="logout">Chat Logout</option>
+                            <option value="resume_download">Resume Viewed</option>
+                            <option value="exit">Page Exit</option>
+                        </select>
+                        <input type="text" id="admin-log-search-input" class="input-control" style="max-width: 340px; padding: 7px 12px; font-size: 0.8rem;" placeholder="Search IP, city, ISP, email, path...">
+                        <button type="button" id="admin-refresh-logs-btn" class="btn btn-secondary btn-sm">Refresh Logs</button>
+                    </div>
+                    <div id="admin-logs-scroll-area" class="admin-logs-scroll-area">
+                        <div class="admin-loading-indicator">Loading telemetry logs...</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

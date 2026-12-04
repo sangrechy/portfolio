@@ -1,0 +1,115 @@
+/* ==========================================================================
+   DESIGN TOKENS — MITHUN PORTFOLIO (2027 EDITION)
+   Aesthetic: Swiss Industrial Monograph / Warm Architectural Drafting
+   Zero Neon · Zero Blur Orbs · Precision Typography & Tactile Surfaces
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+    /* Surface Hierarchy — Warm Archival Cotton & Drafting Stock */
+    --bg-canvas: #F4F2EC;
+    --bg-surface: #FBF9F5;
+    --bg-elevated: #FFFFFF;
+    --bg-subtle: #EAE6DC;
+    --bg-mat: #EFECE3;
+    --bg-header: rgba(244, 242, 236, 0.88);
+    --bg-backdrop: rgba(20, 20, 18, 0.52);
+
+    /* Ink Hierarchy — Carbon & Warm Graphite */
+    --ink-primary: #151513;
+    --ink-secondary: #4A4842;
+    --ink-muted: #7C786F;
+    --ink-on-accent: #FFFFFF;
+
+    /* Structural Hairlines — Crisp 1px Architectural Grid */
+    --line: #DBD6CA;
+    --line-strong: #BDB7A8;
+    --line-subtle: #E6E2D8;
+
+    /* Signature Industrial Accent — Braun Vermilion */
+    --accent: #D4431D;
+    --accent-hover: #B63614;
+    --accent-Wash: rgba(212, 67, 29, 0.08);
+    --accent-border: rgba(212, 67, 29, 0.28);
+
+    /* Semantic Hardware Telemetry Indicators */
+    --status-ok: #1E6B47;
+    --status-ok-bg: rgba(30, 107, 71, 0.09);
+    --status-ok-border: rgba(30, 107, 71, 0.25);
+    --status-err: #C42B1C;
+    --status-err-bg: rgba(196, 43, 28, 0.08);
+
+    /* Studio Mat Dot Pattern */
+    --dot-color: rgba(21, 21, 19, 0.09);
+
+    /* Precision Elevation (Tactile, Never Muddy) */
+    --shadow-sm: 0 1px 2px rgba(21, 21, 19, 0.04);
+    --shadow-md: 0 8px 24px -6px rgba(21, 21, 19, 0.08), 0 2px 6px -1px rgba(21, 21, 19, 0.04);
+    --shadow-modal: 0 24px 60px -12px rgba(21, 21, 19, 0.24), 0 0 0 1px var(--line-strong);
+
+    /* Illustration Filter Adaptation */
+    --sticker-mat-bg: #EFECE3;
+    --sticker-mat-border: #DDD8CC;
+}
+
+[data-theme="dark"] {
+    /* Surface Hierarchy — Matte Anodized Carbon (Zero Blue/Purple Cast) */
+    --bg-canvas: #111110;
+    --bg-surface: #171715;
+    --bg-elevated: #1F1E1C;
+    --bg-subtle: #23221F;
+    --bg-mat: #201F1C;
+    --bg-header: rgba(17, 17, 16, 0.88);
+    --bg-backdrop: rgba(5, 5, 4, 0.76);
+
+    /* Ink Hierarchy — Warm Chalk & Pewter */
+    --ink-primary: #EFECE5;
+    --ink-secondary: #A4A096;
+    --ink-muted: #6E6B63;
+    --ink-on-accent: #FFFFFF;
+
+    /* Structural Hairlines */
+    --line: #282724;
+    --line-strong: #3C3A35;
+    --line-subtle: #201F1C;
+
+    /* Signature Industrial Accent — Signal Vermilion */
+    --accent: #E65630;
+    --accent-hover: #F06843;
+    --accent-Wash: rgba(230, 86, 48, 0.13);
+    --accent-border: rgba(230, 86, 48, 0.36);
+
+    /* Semantic Hardware Telemetry Indicators */
+    --status-ok: #3EB47A;
+    --status-ok-bg: rgba(62, 180, 122, 0.12);
+    --status-ok-border: rgba(62, 180, 122, 0.3);
+    --status-err: #EF5344;
+    --status-err-bg: rgba(239, 83, 68, 0.12);
+
+    /* Studio Mat Dot Pattern */
+    --dot-color: rgba(239, 236, 229, 0.08);
+
+    /* Precision Elevation */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 10px 28px -8px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.3);
+    --shadow-modal: 0 28px 70px -12px rgba(0, 0, 0, 0.78), 0 0 0 1px var(--line-strong);
+
+    /* Warm Pedestal Mat so dark-ink stickers remain crisp in Dark Mode */
+    --sticker-mat-bg: #DFDBD0;
+    --sticker-mat-border: #383631;
+}
+
+/* Typography & Layout Scale Tokens */
+:root {
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-serif: 'Instrument Serif', Georgia, serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --frame-max: 1180px;
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

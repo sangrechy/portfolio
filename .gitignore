@@ -20,6 +20,8 @@ res/.idea.docx
 res/chibi_jane/.data.txt
 
 # Build / Dependencies / Cache
+.venv/
+venv/
 node_modules/
 dist/
 build/

@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineering Vault &amp; Hardware Catalog — S. T. Mithun</title>
+    <meta name="description" content="Complete engineering media catalog of hardware prototypes, PCB layouts, embedded IoT telemetry, mobile screens, and live video runs by S. T. Mithun.">
+
+    <script>
+        (function () {
+            try {
+                var q = new URLSearchParams(window.location.search).get('theme');
+                var saved = (q === 'dark' || q === 'light') ? q : localStorage.getItem('portfolio_theme_2027');
+                var theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
+                if (q === 'dark' || q === 'light') localStorage.setItem('portfolio_theme_2027', theme);
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) {}
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/projects.css">
+</head>
+<body>
+
+    <!-- =====================================================================
+         STICKY VAULT INSTRUMENT HEADER
+         ===================================================================== -->
+    <header class="vault-header">
+        <div class="vault-header-inner">
+            <div class="vault-back-cluster">
+                <a href="index.html#work" class="back-link-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    <span>Return to Portfolio</span>
+                </a>
+                <span class="vault-crumb">S. T. MITHUN // ENGINEERING VAULT</span>
+            </div>
+
+            <button type="button" id="vault-theme-toggle" class="theme-switch-btn" aria-label="Switch color theme">
+                <img src="res/chibi_jane/day.png" alt="" id="vault-theme-jane" class="theme-jane-thumb">
+                <span class="theme-mode-label" id="vault-theme-label">Paper</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         MAIN ARCHITECTURAL VAULT SHELL
+         ===================================================================== -->
+    <main class="vault-shell">
+
+        <!-- Hero Section -->
+        <section class="vault-hero">
+            <div class="vault-eyebrow">ARCHIVE &amp; TECHNICAL DOCUMENTATION</div>
+            <h1 class="vault-title">
+                Hardware prototypes, firmware rigs &amp; <span class="serif-italic">software interfaces</span>.
+            </h1>
+            <p class="vault-subtitle">
+                Complete visual documentation of physical IoT assemblies, PCB power stages, biomedical sensor harnesses, real-time telemetry dashboards, and live hardware test runs.
+            </p>
+        </section>
+
+        <div class="vault-metrics-row">
+            <div class="vault-metric">
+                <strong>05</strong>
+                <span>Engineered Systems</span>
+            </div>
+            <div class="vault-metric">
+                <strong>26</strong>
+                <span>Hardware &amp; Software Plates</span>
+            </div>
+            <div class="vault-metric">
+                <strong>04</strong>
+                <span>Live Videos &amp; Motion Runs</span>
+            </div>
+            <div class="vault-metric">
+                <strong>100%</strong>
+                <span>Open-Source Repositories</span>
+            </div>
+        </div>
+
+        <!-- Sticky Dual Filter Bar -->
+        <nav class="vault-filter-bar" aria-label="Filter engineering vault">
+            <div class="filter-pill-group">
+                <button type="button" class="filter-pill active" data-system="all">All Systems</button>
+                <button type="button" class="filter-pill" data-system="netvision">01 · NetVision</button>
+                <button type="button" class="filter-pill" data-system="vital-monitoring">02 · Vital Monitor</button>
+                <button type="button" class="filter-pill" data-system="chargelink">03 · ChargeLink</button>
+                <button type="button" class="filter-pill" data-system="flood-prediction">04 · Flood Prediction</button>
+                <button type="button" class="filter-pill" data-system="petlink">05 · PetLink Rover</button>
+            </div>
+
+            <div class="type-filter-group" aria-label="Filter by artifact kind">
+                <button type="button" class="type-btn active" data-kind="all">All</button>
+                <button type="button" class="type-btn" data-kind="hardware">Hardware</button>
+                <button type="button" class="type-btn" data-kind="ui">Software UI</button>
+                <button type="button" class="type-btn" data-kind="motion">Video &amp; Motion</button>
+            </div>
+        </nav>
+
+        <!-- =================================================================
+             SYS 01: NETVISION
+             ================================================================= -->
+        <section class="vault-project-block" id="netvision" data-system-id="netvision">
+            <div class="vault-proj-head">
+                <div>
+                    <div class="proj-kicker-row">
+                        <span class="proj-num">SYS — 01</span>
+                        <span class="proj-cat">Network Security &amp; Telemetry</span>
+                    </div>
+                    <h2 class="vault-proj-title">NetVision — Real-Time Network Traffic &amp; Intelligence Dashboard</h2>
+                    <p class="vault-proj-desc">
+                        Captures live packet streams via TShark, discovers LAN devices, classifies transport protocols, and resolves host domains using DNS and TLS SNI inspection with sub-second Socket.IO streaming.
+                    </p>
+                    <div class="vault-chip-row">
+                        <span class="vault-chip">React</span>
+                        <span class="vault-chip">Vite</span>
+                        <span class="vault-chip">Tailwind CSS</span>
+                        <span class="vault-chip">Node.js</span>
+                        <span class="vault-chip">Express</span>
+                        <span class="vault-chip">Socket.IO</span>
+                        <span class="vault-chip">TShark</span>
+                        <span class="vault-chip">Python</span>
+                    </div>
+                </div>
+                <div class="vault-proj-links">
+                    <a href="https://github.com/sangrechy/project_netvision" target="_blank" rel="noopener" class="vault-btn primary">Source Repository &nearr;</a>
+                </div>
+            </div>
+
+            <div class="plate-grid">
+                <article class="media-plate" data-kind="ui" data-media-type="image" data-src="res/project_images/nv.png" data-title="NetVision Live Traffic Console" data-desc="Real-time network traffic streaming interface displaying protocol distribution, active host discovery, and bandwidth telemetry.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/nv.png" alt="NetVision Live Dashboard" loading="lazy">
+                        <span class="plate-kind-tag">Dashboard</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Live Traffic &amp; Intelligence Console</div>
+                        <div class="plate-caption">Real-time packet visualization, TLS SNI host resolution, and protocol breakdown.</div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SYS 02: VITAL MONITORING SYSTEM
+             ================================================================= -->
+        <section class="vault-project-block" id="vital-monitoring" data-system-id="vital-monitoring">
+            <div class="vault-proj-head">
+                <div>
+                    <div class="proj-kicker-row">
+                        <span class="proj-num">SYS — 02</span>
+                        <span class="proj-cat">Embedded Biomedical &amp; TinyML</span>
+                    </div>
+                    <h2 class="vault-proj-title">Edge AI Wearable Health Monitor</h2>
+                    <p class="vault-proj-desc">
+                        ESP32-S3 wearable biomedical unit capturing optical pulse, differential ECG waveforms, skin temperature, and motion. Runs on-edge TinyML cardiac arrhythmia inference and streams live vitals over BLE GATT to a FastAPI WebSocket dashboard.
+                    </p>
+                    <div class="vault-chip-row">
+                        <span class="vault-chip">ESP32-S3</span>
+                        <span class="vault-chip">TinyML / Edge AI</span>
+                        <span class="vault-chip">BLE GATT</span>
+                        <span class="vault-chip">FastAPI</span>
+                        <span class="vault-chip">WebSockets</span>
+                        <span class="vault-chip">React</span>
+                        <span class="vault-chip">Embedded C++</span>
+                    </div>
+                </div>
+                <div class="vault-proj-links">
+                    <a href="https://github.com/sangrechy/college_coe_project_vital_monitoring_system" target="_blank" rel="noopener" class="vault-btn primary">Source Repository &nearr;</a>
+                </div>
+            </div>
+
+            <div class="plate-grid">
+                <article class="media-plate" data-kind="ui" data-media-type="image" data-src="res/project_images/vm/s1.jpeg" data-title="Vital Monitoring Web Dashboard" data-desc="FastAPI WebSocket dashboard rendering real-time heart rate, SpO2, skin temperature, and TinyML arrhythmia risk scoring.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/vm/s1.jpeg" alt="Vital Monitoring Web Dashboard" loading="lazy">
+                        <span class="plate-kind-tag">Web Console</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Web Telemetry Console</div>
+                        <div class="plate-caption">Live physiological waveforms, anomaly alerts, and WebSocket streams.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="hardware" data-media-type="image" data-src="res/project_images/vm/i1.jpg" data-title="ESP32-S3 Wearable Sensor Prototype" data-desc="Breadboard and custom protoboard assembly integrating ESP32-S3 with optical pulse and ECG analog front-end modules.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/vm/i1.jpg" alt="Wearable Sensor Prototype" class="contain-fit" loading="lazy">
+                        <span class="plate-kind-tag">Hardware</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">ESP32-S3 Wearable Prototype</div>
+                        <div class="plate-caption">Microcontroller core, biomedical sensor breakouts, and power rail filtering.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="hardware" data-media-type="image" data-src="res/project_images/vm/i2.jpg" data-title="Biomedical Electrode &amp; Sensor Rig" data-desc="Bench testing harness with three-lead ECG differential capture and skin temperature sensing.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/vm/i2.jpg" alt="Biomedical Sensor Rig" class="contain-fit" loading="lazy">
+                        <span class="plate-kind-tag">Hardware</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Biomedical Electrode Harness</div>
+                        <div class="plate-caption">Differential ECG lead harness and analog signal conditioning stage.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="hardware" data-media-type="image" data-src="res/project_images/vm/i3.jpg" data-title="Microcontroller Circuit Detail" data-desc="Close-up inspection of power decoupling, I2C sensor bus routing, and BLE antenna clearance.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/vm/i3.jpg" alt="Circuitry Close-up" class="contain-fit" loading="lazy">
+                        <span class="plate-kind-tag">Circuitry</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Bus Routing &amp; Decoupling Detail</div>
+                        <div class="plate-caption">I2C sensor bus layout and analog signal trace isolation.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="ui" data-media-type="image" data-src="res/project_images/vm/u1.jpeg" data-title="ECG &amp; Heart Rate Telemetry UI" data-desc="Mobile screen rendering real-time millivolt ECG waveform and beat-to-beat pulse intervals.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/vm/u1.jpeg" alt="ECG Mobile Screen" loading="lazy">
+                        <span class="plate-kind-tag">Mobile UI</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Live ECG &amp; Pulse Screen</div>
+                        <div class="plate-caption">Real-time beat-to-beat waveform plotting and signal fidelity metrics.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="ui" data-media-type="image" data-src="res/project_images/vm/u2.jpeg" data-title="Physiological Trend Analytics" data-desc="Rolling physiological trend averages and TinyML anomaly flags.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/vm/u2.jpeg" alt="Trend Analytics UI" loading="lazy">
+                        <span class="plate-kind-tag">Mobile UI</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Trend Analytics &amp; Classification</div>
+                        <div class="plate-caption">Historical vitals patterns and on-edge TinyML inference summaries.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="ui" data-media-type="image" data-src="res/project_images/vm/u3.jpeg" data-title="Episodic Health Telemetry Logs" data-desc="Timestamped arrhythmia classification events with model confidence scores.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/vm/u3.jpeg" alt="Health Logs UI" loading="lazy">
+                        <span class="plate-kind-tag">Mobile UI</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Episodic Event Stream</div>
+                        <div class="plate-caption">Audit log of abnormal cardiac events and confidence thresholds.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="ui" data-media-type="image" data-src="res/project_images/vm/u4.jpeg" data-title="BLE GATT Link &amp; Sensor Config" data-desc="Hardware control panel managing BLE pairing, ADC sampling rates, and battery health.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/vm/u4.jpeg" alt="BLE Settings UI" loading="lazy">
+                        <span class="plate-kind-tag">Mobile UI</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">BLE GATT Link &amp; Sampling Config</div>
+                        <div class="plate-caption">Peripheral pairing controls, sampling frequency, and battery telemetry.</div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SYS 03: CHARGELINK
+             ================================================================= -->
+        <section class="vault-project-block" id="chargelink" data-system-id="chargelink">
+            <div class="vault-proj-head">
+                <div>
+                    <div class="proj-kicker-row">
+                        <span class="proj-num">SYS — 03</span>
+                        <span class="proj-cat">Power Electronics &amp; BLE Mobile</span>
+                    </div>
+                    <h2 class="vault-proj-title">ChargeLink — Smart Bypass Charger &amp; Hardware Telemetry Station</h2>
+                    <p class="vault-proj-desc">
+                        Inline smart power box built around ESP32 and INA219 current/voltage shunt sensors to analyze charging curves, enforce relay cutoff thresholds for battery longevity, and stream live wattage telemetry to a custom Flutter app over BLE GATT.
+                    </p>
+                    <div class="vault-chip-row">
+                        <span class="vault-chip">ESP32</span>
+                        <span class="vault-chip">Flutter</span>
+                        <span class="vault-chip">Dart</span>
+                        <span class="vault-chip">BLE GATT</span>
+                        <span class="vault-chip">INA219 Shunt</span>
+                        <span class="vault-chip">Power Electronics</span>
+                        <span class="vault-chip">C++</span>
+                    </div>
+                </div>
+                <div class="vault-proj-links">
+                    <a href="https://github.com/sangrechy/college_project_charge_link" target="_blank" rel="noopener" class="vault-btn primary">Source Repository &nearr;</a>
+                </div>
+            </div>
+
+            <div class="plate-grid">
+                <article class="media-plate" data-kind="hardware" data-media-type="image" data-src="res/project_images/cl/i1.jpg" data-title="ChargeLink Hardware Enclosure" data-desc="Complete custom enclosure housing ESP32, INA219 power shunt, OLED status readout, and high-current bypass relays.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/cl/i1.jpg" alt="ChargeLink Hardware Unit" loading="lazy">
+                        <span class="plate-kind-tag">Hardware</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">ChargeLink Hardware Enclosure</div>
+                        <div class="plate-caption">Inline smart power box with OLED display and bypass switching stage.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="hardware" data-media-type="image" data-src="res/project_images/cl/i2.jpg" data-title="Internal Power Stage &amp; Wiring" data-desc="Internal architecture showing high-current bus routing, snubbers, optocoupled relay triggers, and logic regulation.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/cl/i2.jpg" alt="Internal Circuitry" class="contain-fit" loading="lazy">
+                        <span class="plate-kind-tag">Circuitry</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Internal Power Stage &amp; Routing</div>
+                        <div class="plate-caption">High-current traces, optocoupled isolation, and ESP32 controller.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="hardware" data-media-type="image" data-src="res/project_images/cl/i3.jpg" data-title="Dual Bypass Relay Array" data-desc="Dual relay switching bank managing overcharge cutoff and direct bypass power delivery.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/cl/i3.jpg" alt="Relay Bank" class="contain-fit" loading="lazy">
+                        <span class="plate-kind-tag">Hardware</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Dual Bypass Relay Bank</div>
+                        <div class="plate-caption">Isolated switching stage preventing reverse current flow.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="hardware" data-media-type="image" data-src="res/project_images/cl/i4.jpg" data-title="Bench Calibration &amp; Multimeter Rig" data-desc="Instrumentation setup calibrating INA219 ADC shunt readings against reference multimeters under DC load.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/cl/i4.jpg" alt="Bench Calibration" class="contain-fit" loading="lazy">
+                        <span class="plate-kind-tag">Testbench</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Bench ADC Calibration Rig</div>
+                        <div class="plate-caption">INA219 current/voltage calibration and thermal dissipation verification.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="hardware" data-media-type="image" data-src="res/project_images/cl/i5.jpg" data-title="Active Device Load Stress Test" data-desc="Live device charging verification testing automated relay cutoff at target state-of-charge thresholds.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/cl/i5.jpg" alt="Active Load Test" class="contain-fit" loading="lazy">
+                        <span class="plate-kind-tag">Testing</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Live Load Cutoff Verification</div>
+                        <div class="plate-caption">Stress testing automated relay disconnect under variable current draw.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="ui" data-media-type="image" data-src="res/project_images/cl/u1.jpg" data-title="ChargeLink Flutter Telemetry Screen" data-desc="Real-time Flutter mobile dashboard showing instantaneous wattage, bus voltage, current, and battery state.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/cl/u1.jpg" alt="Flutter Telemetry App" class="contain-fit" loading="lazy">
+                        <span class="plate-kind-tag">Flutter App</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Real-Time BLE Power Telemetry</div>
+                        <div class="plate-caption">Live wattage, bus voltage, and current draw over BLE GATT.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="ui" data-media-type="image" data-src="res/project_images/cl/u2.jpg" data-title="CC/CV Charging Curve Analytics" data-desc="Dynamic curve plotting Constant-Current (CC) to Constant-Voltage (CV) phase transitions.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/cl/u2.jpg" alt="Charging Curves" class="contain-fit" loading="lazy">
+                        <span class="plate-kind-tag">Flutter App</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">CC/CV Charging Curve Profiler</div>
+                        <div class="plate-caption">Multi-stage power delivery profiling and battery wear modeling.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="ui" data-media-type="image" data-src="res/project_images/cl/u3.jpg" data-title="Thermal &amp; Overvoltage Safeguards" data-desc="Configurable thermal limits, overvoltage lockouts, and emergency relay cutoff controls.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/cl/u3.jpg" alt="Thermal Safeguards" class="contain-fit" loading="lazy">
+                        <span class="plate-kind-tag">Flutter App</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Thermal &amp; Cutoff Safeguards</div>
+                        <div class="plate-caption">Configurable temperature lockouts and state-of-charge relay limits.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="ui" data-media-type="image" data-src="res/project_images/cl/u4.jpg" data-title="Charging Session Audit Logs" data-desc="Historical charge cycles, cumulative watt-hours delivered, and session efficiency metrics.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/cl/u4.jpg" alt="Session Logs" class="contain-fit" loading="lazy">
+                        <span class="plate-kind-tag">Flutter App</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Session History &amp; Energy Logs</div>
+                        <div class="plate-caption">Audit trail of completed charge cycles and cumulative energy throughput.</div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SYS 04: FLOOD PREDICTION SYSTEM
+             ================================================================= -->
+        <section class="vault-project-block" id="flood-prediction" data-system-id="flood-prediction">
+            <div class="vault-proj-head">
+                <div>
+                    <div class="proj-kicker-row">
+                        <span class="proj-num">SYS — 04</span>
+                        <span class="proj-cat">IoT Sensors &amp; Machine Learning</span>
+                    </div>
+                    <h2 class="vault-proj-title">Road-Mounted IoT Flood Monitoring &amp; Prediction System</h2>
+                    <p class="vault-proj-desc">
+                        Roadside ESP32 sensor station monitoring rainfall and rising water levels via ultrasonic transducers, feeding Scikit-Learn forecasting models for real-time flood severity classification and automated alerts.
+                    </p>
+                    <div class="vault-chip-row">
+                        <span class="vault-chip">ESP32</span>
+                        <span class="vault-chip">Scikit-Learn</span>
+                        <span class="vault-chip">Python</span>
+                        <span class="vault-chip">Node.js</span>
+                        <span class="vault-chip">Express</span>
+                        <span class="vault-chip">Ultrasonic &amp; Rain Sensors</span>
+                    </div>
+                </div>
+                <div class="vault-proj-links">
+                    <a href="https://github.com/sangrechy/college_project_road_mounted_flood_prediction_system" target="_blank" rel="noopener" class="vault-btn primary">Source Repository &nearr;</a>
+                </div>
+            </div>
+
+            <div class="plate-grid">
+                <article class="media-plate" data-kind="motion" data-media-type="video" data-src="res/project_images/fp/v1.mp4" data-title="Flood Prediction Hardware Simulation Run" data-desc="Live hardware simulation demonstrating ultrasonic water-depth sensing, ML model inference, and automated alert dispatch.">
+                    <div class="plate-stage">
+                        <video muted preload="metadata" playsinline poster="res/project_images/fp/i1.jpg">
+                            <source src="res/project_images/fp/v1.mp4" type="video/mp4">
+                        </video>
+                        <span class="plate-kind-tag">Demo Video</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x25B6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Live Hardware Simulation Video</div>
+                        <div class="plate-caption">Click to play full walkthrough of depth sensing and ML alert triggering.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="motion" data-media-type="image" data-src="res/project_images/fp/g1.gif" data-title="Automated Telemetry &amp; Alert Loop" data-desc="Continuous sensor ingestion and threshold classification sequence.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/fp/g1.gif" alt="Flood Alert Animation" loading="lazy">
+                        <span class="plate-kind-tag">Motion Loop</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Dynamic Alert Classification Loop</div>
+                        <div class="plate-caption">Real-time telemetry ingestion and severity threshold transition.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="hardware" data-media-type="image" data-src="res/project_images/fp/i1.jpg" data-title="Roadside Weatherproof Sensor Enclosure" data-desc="Ruggedized roadside housing protecting ESP32, power regulation, ultrasonic transducer, and rain gauge.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/fp/i1.jpg" alt="Roadside Sensor Unit" loading="lazy">
+                        <span class="plate-kind-tag">Hardware</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Roadside Sensor Housing Prototype</div>
+                        <div class="plate-caption">Weather-resistant pole-mounted assembly with ultrasonic transducer.</div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SYS 05: PETLINK ROVER
+             ================================================================= -->
+        <section class="vault-project-block" id="petlink" data-system-id="petlink">
+            <div class="vault-proj-head">
+                <div>
+                    <div class="proj-kicker-row">
+                        <span class="proj-num">SYS — 05</span>
+                        <span class="proj-cat">Robotics &amp; Computer Vision</span>
+                    </div>
+                    <h2 class="vault-proj-title">PetLink — Dual-ESP32 Vision Companion Rover</h2>
+                    <p class="vault-proj-desc">
+                        Autonomous 4WD robotic rover integrating dual ESP32 microcontrollers, a 2-axis servo pan/tilt camera gimbal, and a Python OpenCV vision pipeline for real-time person tracking and wireless control.
+                    </p>
+                    <div class="vault-chip-row">
+                        <span class="vault-chip">Dual ESP32</span>
+                        <span class="vault-chip">4WD Chassis</span>
+                        <span class="vault-chip">2-Axis Gimbal</span>
+                        <span class="vault-chip">Python</span>
+                        <span class="vault-chip">OpenCV</span>
+                        <span class="vault-chip">MJPEG Stream</span>
+                    </div>
+                </div>
+                <div class="vault-proj-links">
+                    <a href="https://github.com/sangrechy/project_pet_link" target="_blank" rel="noopener" class="vault-btn primary">Source Repository &nearr;</a>
+                </div>
+            </div>
+
+            <div class="plate-grid">
+                <article class="media-plate" data-kind="motion" data-media-type="video" data-src="res/project_images/pl/v1.mp4" data-title="PetLink Rover Mobility &amp; Gimbal Test Run" data-desc="Live run demonstrating 4WD drive control and 2-axis servo pan/tilt camera tracking responsiveness.">
+                    <div class="plate-stage">
+                        <video muted preload="metadata" playsinline poster="res/project_images/pl/i1.jpg">
+                            <source src="res/project_images/pl/v1.mp4" type="video/mp4">
+                        </video>
+                        <span class="plate-kind-tag">Demo Video</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x25B6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">4WD Mobility &amp; Gimbal Video Run</div>
+                        <div class="plate-caption">Click to watch live drive test and servo gimbal tracking response.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="motion" data-media-type="image" data-src="res/project_images/pl/g1.gif" data-title="2-Axis Camera Gimbal Articulation" data-desc="Servo pan/tilt turret responding in real time to vision tracking coordinates.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/pl/g1.gif" alt="Camera Gimbal Motion" loading="lazy">
+                        <span class="plate-kind-tag">Motion Loop</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Pan/Tilt Turret Articulation</div>
+                        <div class="plate-caption">2-axis servo gimbal tracking motion driven by vision pipeline.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="hardware" data-media-type="image" data-src="res/project_images/pl/i1.jpg" data-title="4WD Rover Chassis &amp; Drive Array" data-desc="Full view of the 4WD chassis, geared DC motors, motor drivers, and onboard power distribution.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/pl/i1.jpg" alt="4WD Rover Chassis" loading="lazy">
+                        <span class="plate-kind-tag">Hardware</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">4WD Drive Platform &amp; Power Supply</div>
+                        <div class="plate-caption">High-torque geared DC motor array and chassis layout.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="hardware" data-media-type="image" data-src="res/project_images/pl/i2.jpg" data-title="Dual ESP32 &amp; Camera Turret Assembly" data-desc="Close-up of the upper pan/tilt turret housing ESP32-CAM vision module and dedicated drive controller.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/pl/i2.jpg" alt="Dual ESP32 Camera Rig" loading="lazy">
+                        <span class="plate-kind-tag">Electronics</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Dual ESP32 &amp; Vision Gimbal Rig</div>
+                        <div class="plate-caption">Dedicated vision streaming ESP32-CAM paired with motor control MCU.</div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="vault-footer">
+        <span>&copy; 2027 S. T. Mithun &middot; Engineering Vault</span>
+        <a href="index.html" style="text-decoration: underline;">&larr; Return to Main Portfolio</a>
+    </footer>
+
+    <!-- =====================================================================
+         PRECISION FULLSCREEN LIGHTBOX MODAL
+         ===================================================================== -->
+    <div id="vault-lightbox" class="lightbox-modal" aria-hidden="true" role="dialog" aria-label="Artifact Inspection">
+        <div class="lightbox-top">
+            <span id="lightbox-counter">01 / 26</span>
+            <button type="button" id="lightbox-close" class="lightbox-close-btn">CLOSE [ESC]</button>
+        </div>
+
+        <div class="lightbox-stage">
+            <button type="button" id="lightbox-prev" class="lightbox-nav-btn" aria-label="Previous artifact">&larr; <span>PREV</span></button>
+            <div id="lightbox-holder" class="lightbox-media-holder"></div>
+            <button type="button" id="lightbox-next" class="lightbox-nav-btn" aria-label="Next artifact"><span>NEXT</span> &rarr;</button>
+        </div>
+
+        <div class="lightbox-bottom">
+            <div id="lightbox-title" class="lightbox-title"></div>
+            <div id="lightbox-desc" class="lightbox-desc"></div>
+        </div>
+    </div>
+
+    <script src="js/projects.js"></script>
+</body>
+</html>
