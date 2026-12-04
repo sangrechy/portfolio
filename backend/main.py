@@ -18,8 +18,13 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel
 import httpx
 from dotenv import load_dotenv
-import firebase_admin
-from firebase_admin import credentials, firestore
+try:
+    import firebase_admin
+    from firebase_admin import credentials, firestore
+except ImportError:
+    firebase_admin = None
+    credentials = None
+    firestore = None
 
 # Load environment variables
 load_dotenv()
