@@ -211,110 +211,15 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   2. ONCE-PER-SESSION PRELOADER
-   ========================================================================== */
-.preloader-curtain {
-    position: fixed;
-    inset: 0;
-    z-index: 9500;
-    background: var(--bg-canvas);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    transition: opacity 0.28s var(--ease-smooth), visibility 0.28s;
-}
-
-.preloader-curtain.is-leaving {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
-.preloader-box {
-    width: 100%;
-    max-width: 390px;
-    background: var(--bg-surface);
-    border-radius: var(--radius-lg);
-    padding: 30px;
-    box-shadow: var(--shadow-card);
-    text-align: center;
-}
-
-.preloader-top-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--blue-bright);
-    letter-spacing: 0.06em;
-}
-
-.preloader-skip-btn {
-    background: var(--bg-surface-2);
-    border: 1px solid var(--border-subtle);
-    border-radius: 6px;
-    padding: 3px 10px;
-    font-size: 0.72rem;
-    color: var(--text-secondary);
-    cursor: pointer;
-}
-.preloader-skip-btn:hover {
-    color: var(--text-white);
-    border-color: var(--blue-bright);
-}
-
-.preloader-stage {
-    width: 136px;
-    height: 136px;
-    margin: 20px auto;
-    border-radius: 50%;
-    background: radial-gradient(circle, var(--blue-soft) 0%, var(--bg-surface-2) 72%);
-    padding: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.preloader-stage img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.preloader-status-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.82rem;
-    color: var(--text-secondary);
-    margin-bottom: 8px;
-}
-
-.preloader-bar-track {
-    height: 4px;
-    background: var(--bg-surface-2);
-    border-radius: 4px;
-    overflow: hidden;
-}
-
-.preloader-bar-fill {
-    height: 100%;
-    width: 0%;
-    background: var(--blue-bright);
-    transition: width 0.08s linear;
-}
-
-/* ==========================================================================
-   3. SUBTLE SIDE COMPANIONS (BIKE PROGRESS & HANGING SCROLLBAR)
+   2. SIDE COMPANIONS (BIKE PROGRESS & HANGING SCROLLBAR)
    ========================================================================== */
 .bike-margin-rail {
     position: fixed;
-    left: 16px;
-    top: 104px;
-    bottom: 52px;
+    left: 10px;
+    top: 100px;
+    bottom: 44px;
     width: 48px;
-    z-index: 40;
+    z-index: 55;
     pointer-events: none;
 }
 
@@ -343,7 +248,7 @@ button, input, select, textarea {
     flex-direction: column;
     align-items: center;
     gap: 4px;
-    transition: top 0.08s linear;
+    transition: top 0.06s linear;
 }
 
 .bike-badge-frame {
@@ -376,11 +281,11 @@ button, input, select, textarea {
 
 .hanging-margin-rail {
     position: fixed;
-    right: 16px;
-    top: 104px;
-    bottom: 52px;
+    right: 10px;
+    top: 100px;
+    bottom: 44px;
     width: 48px;
-    z-index: 45;
+    z-index: 60;
     cursor: pointer;
 }
 
@@ -425,7 +330,7 @@ button, input, select, textarea {
     pointer-events: none;
 }
 
-@media (max-width: 1380px) {
+@media (max-width: 960px) {
     .bike-margin-rail,
     .hanging-margin-rail {
         display: none;

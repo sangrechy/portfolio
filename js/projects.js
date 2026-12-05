@@ -44,32 +44,18 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 2. Dual Filtering (System + Artifact Kind)
+    // 2. System Filtering
     const systemPills = document.querySelectorAll('.filter-pill[data-system]');
-    const kindBtns = document.querySelectorAll('.type-btn[data-kind]');
     const projectBlocks = document.querySelectorAll('.vault-project-block');
     const allPlates = Array.from(document.querySelectorAll('.media-plate'));
 
     let activeSystem = 'all';
-    let activeKind = 'all';
 
     function applyVaultFilters() {
         projectBlocks.forEach(block => {
             const sysId = block.getAttribute('data-system-id');
             const matchesSystem = activeSystem === 'all' || sysId === activeSystem;
-
-            const platesInBlock = block.querySelectorAll('.media-plate');
-            let visibleCount = 0;
-
-            platesInBlock.forEach(plate => {
-                const kind = plate.getAttribute('data-kind') || 'all';
-                const matchesKind = activeKind === 'all' || kind === activeKind;
-                const show = matchesSystem && matchesKind;
-                plate.classList.toggle('hidden', !show);
-                if (show) visibleCount++;
-            });
-
-            block.classList.toggle('hidden', !matchesSystem || visibleCount === 0);
+            block.classList.toggle('hidden', !matchesSystem);
         });
     }
 
@@ -78,15 +64,6 @@ document.addEventListener('DOMContentLoaded', () => {
             systemPills.forEach(p => p.classList.remove('active'));
             pill.classList.add('active');
             activeSystem = pill.getAttribute('data-system') || 'all';
-            applyVaultFilters();
-        });
-    });
-
-    kindBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            kindBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            activeKind = btn.getAttribute('data-kind') || 'all';
             applyVaultFilters();
         });
     });
@@ -196,16 +173,4 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'ArrowRight') renderLightboxSlide(currentIndex + 1);
     });
 
-    // 5. Vault Visit Telemetry
-    try {
-        const origin = window.location.origin || '';
-        const base = (origin.startsWith('http') && (origin.includes(':8000') || (!origin.includes(':5500') && !origin.includes(':3000'))))
-            ? ''
-            : 'http://127.0.0.1:8000';
-        fetch(`${base}/api/telemetry/visit`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ page: '/projects.html' })
-        }).catch(() => {});
-    } catch (e) {}
 });

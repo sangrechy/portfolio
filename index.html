@@ -18,7 +18,6 @@
         })();
     </script>
 
-    <link rel="preload" as="image" href="res/chibi_jane/walking.webp" type="image/webp">
     <link rel="preload" as="image" href="res/chibi_jane/work.png">
 
     <!-- Fonts: Lato (Reference UI Font) + IBM Plex Mono -->
@@ -30,31 +29,6 @@
     <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-
-    <!-- =====================================================================
-         FAST ONCE-PER-SESSION PRELOADER
-         ===================================================================== -->
-    <div id="preloader-curtain" class="preloader-curtain" aria-label="Loading portfolio">
-        <div class="preloader-box">
-            <div class="preloader-top-meta">
-                <span>MITHUN PORTFOLIO</span>
-                <button type="button" id="preloader-skip" class="preloader-skip-btn">Skip</button>
-            </div>
-            <div class="preloader-stage">
-                <picture id="preloader-picture">
-                    <source srcset="res/chibi_jane/walking.webp" type="image/webp">
-                    <img src="res/chibi_jane/walking.gif" alt="Loading" class="sticker-render">
-                </picture>
-            </div>
-            <div class="preloader-status-row">
-                <span id="preloader-label">Loading portfolio...</span>
-                <span id="preloader-pct">0%</span>
-            </div>
-            <div class="preloader-bar-track">
-                <div id="preloader-bar" class="preloader-bar-fill"></div>
-            </div>
-        </div>
-    </div>
 
     <!-- =====================================================================
          SIDE COMPANIONS (BIKE SCROLL TRACK & HANGING SCROLLBAR)
@@ -92,14 +66,13 @@
                 <a href="#about" class="nav-item" data-section="about">About me</a>
                 <a href="#portfolio" class="nav-item" data-section="portfolio">Portfolio</a>
                 <a href="projects.html" class="nav-item">Media Vault</a>
-                <a href="#contact" class="nav-item" data-section="contact">Contact me</a>
             </nav>
 
             <div class="header-actions">
                 <button type="button" id="theme-toggle-btn" class="theme-icon-btn" title="Switch theme" aria-label="Switch theme">
                     <img src="res/chibi_jane/night.png" alt="" id="theme-jane">
                 </button>
-                <button type="button" class="btn btn-blue btn-sm open-chat-trigger">Hire Me</button>
+                <a href="mailto:stmithun.cse2024@citchennai.net" class="btn btn-blue btn-sm">Hire Me</a>
             </div>
         </div>
     </header>
@@ -132,14 +105,11 @@
                             <a href="mailto:stmithun.cse2024@citchennai.net" class="social-circle-btn" aria-label="Email" title="Email Mithun">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                             </a>
-                            <button type="button" class="social-circle-btn open-chat-trigger" aria-label="Live Chat Relay" title="Live Telegram Relay">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                            </button>
                         </div>
 
                         <!-- Primary & Outline CTAs -->
                         <div class="hero-cta-row">
-                            <button type="button" class="btn btn-blue open-chat-trigger">Hire Me</button>
+                            <a href="mailto:stmithun.cse2024@citchennai.net" class="btn btn-blue">Hire Me</a>
                             <a href="https://drive.google.com/file/d/17pGFRAbgS75rW1y90xsjfFgbKRknFMIg/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-outline" id="download-resume-btn">Download CV</a>
                         </div>
 
@@ -306,69 +276,6 @@
                     </div>
                 </div>
 
-                <!-- 5 Signature Circular Skill Progress Rings -->
-                <div class="skill-rings-grid">
-                    <div class="ring-item">
-                        <div class="ring-graphic">
-                            <svg class="ring-svg" viewBox="0 0 124 124">
-                                <circle class="ring-bg" cx="62" cy="62" r="52"/>
-                                <circle class="ring-progress" cx="62" cy="62" r="52" stroke-dasharray="326.73" stroke-dashoffset="16.3"/>
-                            </svg>
-                            <div class="ring-center-icon">Py</div>
-                        </div>
-                        <div class="ring-pct">95%</div>
-                        <div class="ring-label">Python &amp; FastAPI</div>
-                    </div>
-
-                    <div class="ring-item">
-                        <div class="ring-graphic">
-                            <svg class="ring-svg" viewBox="0 0 124 124">
-                                <circle class="ring-bg" cx="62" cy="62" r="52"/>
-                                <circle class="ring-progress" cx="62" cy="62" r="52" stroke-dasharray="326.73" stroke-dashoffset="26.1"/>
-                            </svg>
-                            <div class="ring-center-icon">DSA</div>
-                        </div>
-                        <div class="ring-pct">92%</div>
-                        <div class="ring-label">Algorithms &amp; DSA</div>
-                    </div>
-
-                    <div class="ring-item">
-                        <div class="ring-graphic">
-                            <svg class="ring-svg" viewBox="0 0 124 124">
-                                <circle class="ring-bg" cx="62" cy="62" r="52"/>
-                                <circle class="ring-progress" cx="62" cy="62" r="52" stroke-dasharray="326.73" stroke-dashoffset="32.7"/>
-                            </svg>
-                            <div class="ring-center-icon">C++</div>
-                        </div>
-                        <div class="ring-pct">90%</div>
-                        <div class="ring-label">Embedded &amp; ESP32</div>
-                    </div>
-
-                    <div class="ring-item">
-                        <div class="ring-graphic">
-                            <svg class="ring-svg" viewBox="0 0 124 124">
-                                <circle class="ring-bg" cx="62" cy="62" r="52"/>
-                                <circle class="ring-progress" cx="62" cy="62" r="52" stroke-dasharray="326.73" stroke-dashoffset="39.2"/>
-                            </svg>
-                            <div class="ring-center-icon">SQL</div>
-                        </div>
-                        <div class="ring-pct">88%</div>
-                        <div class="ring-label">Databases &amp; Linux</div>
-                    </div>
-
-                    <div class="ring-item">
-                        <div class="ring-graphic">
-                            <svg class="ring-svg" viewBox="0 0 124 124">
-                                <circle class="ring-bg" cx="62" cy="62" r="52"/>
-                                <circle class="ring-progress" cx="62" cy="62" r="52" stroke-dasharray="326.73" stroke-dashoffset="49.0"/>
-                            </svg>
-                            <div class="ring-center-icon">UI</div>
-                        </div>
-                        <div class="ring-pct">85%</div>
-                        <div class="ring-label">React &amp; Flutter</div>
-                    </div>
-                </div>
-
                 <!-- Full Technical Toolkit Strip -->
                 <div class="toolkit-strip">
                     <span class="toolkit-pill">Java</span>
@@ -499,51 +406,10 @@
             </div>
         </section>
 
-        <!-- =================================================================
-             6. CONTACT ME SECTION (2-Column Dark Form — s6.png)
-             ================================================================= -->
-        <section id="contact" class="section-block">
-            <div class="container">
-                <div class="section-heading-wrap">
-                    <h2 class="section-heading">Contact me</h2>
-                    <p class="section-subheading">Open for 2027 engineering internships, full-time roles, and technical collaborations</p>
-                </div>
-
-                <form id="page-contact-form" class="contact-form-wrap">
-                    <div class="contact-grid">
-                        <div class="contact-col">
-                            <input type="text" id="contact-name" class="dark-field" placeholder="Name" required>
-                            <input type="text" id="contact-org" class="dark-field" placeholder="Company / Organization (Optional)">
-                            <select id="contact-timeline" class="dark-field" aria-label="Timeline or context">
-                                <option value="2027 Internship / Hiring">2027 Internship / Hiring</option>
-                                <option value="Technical Collaboration">Technical Collaboration</option>
-                                <option value="Project / Hardware Inquiry">Project / Hardware Inquiry</option>
-                                <option value="General Connection">General Connection</option>
-                            </select>
-                        </div>
-
-                        <div class="contact-col">
-                            <input type="email" id="contact-email" class="dark-field" placeholder="Email" required>
-                            <textarea id="contact-details" class="dark-field" placeholder="Project or Message Details..." required></textarea>
-                        </div>
-                    </div>
-
-                    <div class="contact-submit-row">
-                        <button type="button" class="live-relay-hint open-chat-trigger">
-                            <span class="status-dot-green"></span>
-                            <span>Or open two-way <strong>Live Telegram Relay</strong> directly &rarr;</span>
-                        </button>
-
-                        <button type="submit" class="btn btn-outline" style="min-width: 140px;">Send</button>
-                    </div>
-                </form>
-            </div>
-        </section>
-
     </main>
 
     <!-- =====================================================================
-         7. CENTERED FOOTER BAND (Matched 1:1 to s6.png)
+         6. CENTERED FOOTER BAND
          ===================================================================== -->
     <footer class="site-footer" id="site-footer">
         <div class="footer-inner">
@@ -560,7 +426,6 @@
                 <a href="#about">About me</a>
                 <a href="#portfolio">Portfolio</a>
                 <a href="projects.html">Media Vault</a>
-                <button type="button" class="footer-link-btn open-chat-trigger">Live Chat</button>
             </nav>
 
             <div class="social-circles">
@@ -573,9 +438,6 @@
                 <a href="https://drive.google.com/file/d/17pGFRAbgS75rW1y90xsjfFgbKRknFMIg/view?usp=sharing" target="_blank" rel="noopener" class="social-circle-btn" aria-label="Resume PDF">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                 </a>
-                <button type="button" class="social-circle-btn open-chat-trigger" aria-label="Live Chat">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                </button>
             </div>
 
             <div class="footer-contact-meta">
@@ -587,13 +449,6 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                     <span id="ist-clock" class="mono">Chennai, IN &middot; IST</span>
                 </span>
-            </div>
-
-            <div class="footer-divider"></div>
-
-            <div class="footer-bottom-row">
-                <span>Engineered by @sangrechy &middot; S. T. Mithun (2027)</span>
-                <button type="button" id="footer-admin-btn" class="admin-console-trigger">Admin</button>
             </div>
         </div>
     </footer>
@@ -614,199 +469,8 @@
                 <div class="proj-modal-actions">
                     <a id="proj-modal-repo" href="#" target="_blank" rel="noopener" class="btn btn-blue btn-sm">View GitHub Repo &nearr;</a>
                     <a id="proj-modal-vault" href="projects.html" class="btn btn-outline btn-sm">Open Full Gallery &nearr;</a>
-                    <button type="button" class="btn btn-outline btn-sm open-chat-trigger" id="proj-modal-inquire">Ask About Project</button>
                 </div>
             </div>
-        </div>
-    </div>
-
-    <!-- =====================================================================
-         DIRECT CHAT RELAY MODAL (EMAIL OTP + REALTIME TELEGRAM BRIDGE)
-         ===================================================================== -->
-    <div id="chat-modal-overlay" class="modal-backdrop hidden" aria-hidden="true">
-        <div class="chat-dialog" role="dialog" aria-labelledby="chat-dialog-title">
-            <div class="dialog-header">
-                <div class="dialog-identity">
-                    <div class="avatar-frame">
-                        <img src="res/chibi_jane/dp.png" alt="Mithun">
-                        <span class="avatar-led"></span>
-                    </div>
-                    <div>
-                        <div class="dialog-title" id="chat-dialog-title">Chat with Mithun</div>
-                        <div class="dialog-subtitle">Instant Telegram Relay</div>
-                    </div>
-                </div>
-                <div class="dialog-actions">
-                    <button type="button" id="chat-logout-btn" class="text-action-btn hidden">Disconnect</button>
-                    <button type="button" id="chat-close-btn" class="icon-close-btn" aria-label="Close">&times;</button>
-                </div>
-            </div>
-
-            <!-- STEP 1: Email Onboarding & OTP -->
-            <div id="chat-step-intro" class="chat-body-pane">
-                <div class="chat-intro-banner">
-                    <div class="chat-intro-thumb">
-                        <img src="res/chibi_jane/chat.png" alt="" class="sticker-render">
-                    </div>
-                    <div>
-                        <h4>Direct Two-Way Relay</h4>
-                        <p>Verify your email once to open a live chat routed straight to Mithun’s Telegram.</p>
-                    </div>
-                </div>
-
-                <form id="chat-onboarding-form" class="field-stack">
-                    <div class="field-group">
-                        <label for="chat-input-name">Your Name</label>
-                        <input type="text" id="chat-input-name" class="input-control" required placeholder="Alex Rivera">
-                    </div>
-                    <div class="field-group">
-                        <label for="chat-input-email">Email Address</label>
-                        <input type="email" id="chat-input-email" class="input-control" required placeholder="alex@company.com">
-                    </div>
-                    <button type="submit" id="start-chat-btn" class="btn btn-blue btn-block">Send Verification Code</button>
-                </form>
-
-                <form id="chat-otp-form" class="field-stack hidden">
-                    <div class="otp-sent-banner">
-                        <span>6-digit verification code sent to:</span>
-                        <strong id="otp-target-email-display">user@example.com</strong>
-                    </div>
-                    <div class="field-group">
-                        <label for="chat-input-otp">Verification Code</label>
-                        <input type="text" id="chat-input-otp" class="input-control otp-input-code" required maxlength="6" pattern="[0-9]{6}" placeholder="000000" autocomplete="one-time-code" inputmode="numeric">
-                    </div>
-                    <div id="otp-error-msg" class="form-error-banner hidden">Invalid verification code.</div>
-                    <button type="submit" id="verify-otp-btn" class="btn btn-blue btn-block">Verify &amp; Start Chat</button>
-                    <div class="otp-links-bar">
-                        <button type="button" id="resend-otp-btn" class="inline-link-btn">Resend code</button>
-                        <span style="color: var(--text-muted);">&bull;</span>
-                        <button type="button" id="change-email-btn" class="inline-link-btn">Change email</button>
-                    </div>
-                </form>
-            </div>
-
-            <!-- STEP 2: Live Conversation -->
-            <div id="chat-step-convo" class="chat-convo-pane hidden">
-                <div id="chat-stream" class="chat-stream-box"></div>
-                <form id="chat-send-form" class="chat-composer-bar">
-                    <input type="text" id="chat-composer-input" class="input-control" placeholder="Write a message..." required autocomplete="off">
-                    <button type="submit" id="send-msg-btn" class="btn btn-blue btn-sm">Send</button>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- =====================================================================
-         ADMIN AUTHENTICATION & TELEMETRY WORKSTATION
-         ===================================================================== -->
-    <div id="admin-login-modal" class="modal-backdrop hidden" aria-hidden="true">
-        <div class="admin-auth-card">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
-                <div>
-                    <div style="font-size: 0.74rem; font-weight: 700; color: var(--blue-bright); text-transform: uppercase;">Restricted Console</div>
-                    <h3 style="font-size: 1.15rem; font-weight: 900; color: var(--text-white); margin-top: 2px;">Administrator Sign-In</h3>
-                </div>
-                <button type="button" id="admin-login-close-btn" class="icon-close-btn" aria-label="Close">&times;</button>
-            </div>
-            <form id="admin-login-form" class="field-stack">
-                <div class="field-group">
-                    <label for="admin-password-input">Security Key</label>
-                    <input type="password" id="admin-password-input" class="input-control" placeholder="Enter administrator key" required autocomplete="current-password">
-                </div>
-                <div id="admin-login-error" class="form-error-banner hidden">Invalid credentials.</div>
-                <button type="submit" id="admin-submit-login-btn" class="btn btn-blue btn-block">Authenticate</button>
-            </form>
-        </div>
-    </div>
-
-    <div id="admin-dashboard-overlay" class="admin-workstation-overlay hidden" aria-hidden="true">
-        <header class="admin-topbar">
-            <div class="admin-brand-row">
-                <img src="res/chibi_jane/header.png" alt="" class="brand-logo-img">
-                <div>
-                    <div style="font-size: 0.94rem; font-weight: 900; color: var(--text-white);">MITHUN // ADMIN CONSOLE</div>
-                    <div style="font-size: 0.7rem; color: var(--status-ok); font-weight: 700;">LIVE TELEMETRY &amp; RELAY</div>
-                </div>
-            </div>
-
-            <nav class="admin-tabs">
-                <button type="button" class="admin-tab-btn active" id="tab-btn-chats" data-tab="chat">Chats</button>
-                <button type="button" class="admin-tab-btn" id="tab-btn-logs" data-tab="logs">Logs</button>
-            </nav>
-
-            <div style="display: flex; align-items: center; gap: 8px;">
-                <button type="button" id="admin-logout-trigger" class="text-action-btn">Sign Out</button>
-                <button type="button" id="admin-portal-close-btn" class="icon-close-btn" title="Exit Console">&times;</button>
-            </div>
-        </header>
-
-        <div class="admin-workspace-body">
-            <section id="admin-chat-panel" class="admin-panel-tab">
-                <div class="admin-chat-workstation">
-                    <aside class="admin-convos-sidebar">
-                        <div class="convos-toolbar">
-                            <div class="convos-toolbar-top">
-                                <span>CONVERSATIONS</span>
-                                <button type="button" id="admin-refresh-convos" class="text-action-btn">Refresh</button>
-                            </div>
-                            <input type="text" id="admin-search-visitors" class="input-control" style="padding: 8px 12px; font-size: 0.82rem;" placeholder="Search visitors...">
-                        </div>
-                        <div id="admin-convos-list" class="convos-list-scroll">
-                            <div class="admin-loading-indicator">Loading conversations...</div>
-                        </div>
-                    </aside>
-
-                    <main class="admin-thread-stage">
-                        <div id="admin-no-convo-placeholder" class="admin-empty-thread">
-                            <h3 style="font-size: 1rem; color: var(--text-white); margin-bottom: 6px;">Select a conversation</h3>
-                            <p style="font-size: 0.86rem;">Choose a visitor thread on the left to inspect history and send a live reply.</p>
-                        </div>
-
-                        <div id="admin-active-thread-view" class="admin-active-thread hidden">
-                            <div class="admin-thread-header">
-                                <button type="button" id="admin-back-to-list-btn" class="text-action-btn admin-mobile-back-btn">&larr; Back</button>
-                                <div>
-                                    <div class="visitor-name-line">
-                                        <h3 id="active-visitor-name">Visitor</h3>
-                                        <span id="active-visitor-status-badge" class="visitor-status-badge">OFFLINE</span>
-                                    </div>
-                                    <div class="visitor-meta-line">
-                                        <span id="active-visitor-email">email@example.com</span> &middot;
-                                        <span id="active-visitor-location">Location</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div id="admin-messages-timeline" class="admin-messages-timeline"></div>
-
-                            <form id="admin-reply-form" class="admin-reply-composer">
-                                <input type="text" id="admin-reply-text" class="input-control" placeholder="Reply to visitor..." required autocomplete="off">
-                                <button type="submit" id="admin-reply-send-btn" class="btn btn-blue btn-sm">Reply</button>
-                            </form>
-                        </div>
-                    </main>
-                </div>
-            </section>
-
-            <section id="admin-logs-panel" class="admin-panel-tab hidden">
-                <div class="admin-logs-workstation">
-                    <div class="admin-logs-toolbar">
-                        <select id="admin-log-filter-select" class="input-control" style="width: auto; padding: 8px 12px; font-size: 0.84rem;">
-                            <option value="ALL">All Events</option>
-                            <option value="visited">Visited</option>
-                            <option value="login">Chat Login</option>
-                            <option value="logout">Chat Logout</option>
-                            <option value="resume_download">Resume Viewed</option>
-                            <option value="exit">Exit</option>
-                        </select>
-                        <input type="text" id="admin-log-search-input" class="input-control" style="max-width: 340px; padding: 8px 12px; font-size: 0.84rem;" placeholder="Search IP, location, email, path...">
-                        <button type="button" id="admin-refresh-logs-btn" class="btn btn-outline btn-sm">Refresh</button>
-                    </div>
-                    <div id="admin-logs-scroll-area" class="admin-logs-scroll-area">
-                        <div class="admin-loading-indicator">Loading telemetry logs...</div>
-                    </div>
-                </div>
-            </section>
         </div>
     </div>
 
