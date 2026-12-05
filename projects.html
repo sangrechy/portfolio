@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,9 +10,9 @@
         (function () {
             try {
                 var q = new URLSearchParams(window.location.search).get('theme');
-                var saved = (q === 'dark' || q === 'light') ? q : localStorage.getItem('portfolio_theme_2027');
-                var theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
-                if (q === 'dark' || q === 'light') localStorage.setItem('portfolio_theme_2027', theme);
+                var saved = (q === 'dark' || q === 'light') ? q : localStorage.getItem('portfolio_theme_blue');
+                var theme = (saved === 'dark' || saved === 'light') ? saved : 'dark';
+                if (q === 'dark' || q === 'light') localStorage.setItem('portfolio_theme_blue', theme);
                 document.documentElement.setAttribute('data-theme', theme);
             } catch (e) {}
         })();
@@ -20,7 +20,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/tokens.css">
     <link rel="stylesheet" href="css/projects.css">
@@ -33,16 +33,16 @@
     <header class="vault-header">
         <div class="vault-header-inner">
             <div class="vault-back-cluster">
-                <a href="index.html#work" class="back-link-btn">
+                <a href="index.html#portfolio" class="back-link-btn">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-                    <span>Return to Portfolio</span>
+                    <span>Back to Portfolio</span>
                 </a>
-                <span class="vault-crumb">S. T. MITHUN // ENGINEERING VAULT</span>
+                <span class="vault-crumb">MITHUN // MEDIA VAULT</span>
             </div>
 
             <button type="button" id="vault-theme-toggle" class="theme-switch-btn" aria-label="Switch color theme">
-                <img src="res/chibi_jane/day.png" alt="" id="vault-theme-jane" class="theme-jane-thumb">
-                <span class="theme-mode-label" id="vault-theme-label">Paper</span>
+                <img src="res/chibi_jane/night.png" alt="" id="vault-theme-jane" class="theme-jane-thumb">
+                <span class="theme-mode-label" id="vault-theme-label">Dark</span>
             </button>
         </div>
     </header>

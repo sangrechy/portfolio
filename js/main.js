@@ -1,8 +1,8 @@
 /**
  * ============================================================================
  * MAIN APPLICATION CONTROLLER — MITHUN PORTFOLIO (2027 EDITION)
- * Theme Sync · Snappy Session Preloader · Scroll Companions · Case Study Tabs
- * Live IST Clock · Email OTP Telegram Relay · Admin Telemetry Workstation
+ * Charcoal + Royal Blue Theme · Portfolio Filters & Detail Modal
+ * Contact Form -> OTP Telegram Bridge · Scroll Companions · Admin Console
  * ============================================================================
  */
 
@@ -14,31 +14,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const htmlEl = document.documentElement;
-    const THEME_STORAGE_KEY = 'portfolio_theme_2027';
+    const THEME_STORAGE_KEY = 'portfolio_theme_blue';
 
     // ========================================================================
-    // 1. THEME ENGINE (Warm Archival Paper <-> Matte Anodized Carbon)
+    // 1. THEME ENGINE (Defaults to Dark #121212 + Royal Blue)
     // ========================================================================
     const themeBtn = document.getElementById('theme-toggle-btn');
     const themeJane = document.getElementById('theme-jane');
-    const themeModeLabel = document.getElementById('theme-mode-label');
 
     function applyTheme(theme) {
-        const valid = theme === 'dark' ? 'dark' : 'light';
+        const valid = theme === 'light' ? 'light' : 'dark';
         htmlEl.setAttribute('data-theme', valid);
-        try {
-            localStorage.setItem(THEME_STORAGE_KEY, valid);
-        } catch (e) {}
+        try { localStorage.setItem(THEME_STORAGE_KEY, valid); } catch (e) {}
 
         if (themeJane) {
             themeJane.src = valid === 'dark' ? 'res/chibi_jane/night.png' : 'res/chibi_jane/day.png';
         }
-        if (themeModeLabel) {
-            themeModeLabel.textContent = valid === 'dark' ? 'Carbon' : 'Paper';
-        }
     }
 
-    let initialTheme = 'light';
+    let initialTheme = 'dark';
     try {
         const stored = localStorage.getItem(THEME_STORAGE_KEY);
         if (stored === 'dark' || stored === 'light') initialTheme = stored;
@@ -47,13 +41,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (themeBtn) {
         themeBtn.addEventListener('click', () => {
-            const current = htmlEl.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+            const current = htmlEl.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
             applyTheme(current === 'dark' ? 'light' : 'dark');
         });
     }
 
     // ========================================================================
-    // 2. ONCE-PER-SESSION ARCHITECTURAL PRELOADER
+    // 2. ONCE-PER-SESSION PRELOADER
     // ========================================================================
     const preloader = document.getElementById('preloader-curtain');
     const preloaderBar = document.getElementById('preloader-bar');
@@ -68,9 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (preloaderDone) return;
         preloaderDone = true;
 
-        try {
-            sessionStorage.setItem('mithun_preloader_2027', '1');
-        } catch (e) {}
+        try { sessionStorage.setItem('mithun_preloader_blue', '1'); } catch (e) {}
 
         if (window.portfolioSprites && window.portfolioSprites.clinging) {
             window.portfolioSprites.clinging.start();
@@ -95,15 +87,11 @@ document.addEventListener('DOMContentLoaded', () => {
         preloaderSkip.addEventListener('click', () => finishPreloader(false));
     }
 
-    const alreadySeenSession = (() => {
-        try {
-            return sessionStorage.getItem('mithun_preloader_2027') === '1';
-        } catch (e) {
-            return false;
-        }
+    const alreadySeen = (() => {
+        try { return sessionStorage.getItem('mithun_preloader_blue') === '1'; } catch (e) { return false; }
     })();
 
-    if (alreadySeenSession || window.location.hash) {
+    if (alreadySeen || window.location.hash) {
         finishPreloader(true);
     } else {
         const DURATION_MS = 650;
@@ -121,14 +109,14 @@ document.addEventListener('DOMContentLoaded', () => {
             if (ratio < 1) {
                 requestAnimationFrame(tickLoader);
             } else {
-                if (preloaderLabel) preloaderLabel.textContent = 'Welcome';
+                if (preloaderLabel) preloaderLabel.textContent = 'Welcome!';
                 if (preloaderPicture) {
                     preloaderPicture.innerHTML = `
                         <source srcset="res/chibi_jane/welcome.webp" type="image/webp">
-                        <img src="res/chibi_jane/welcome.gif" alt="Welcome illustration">
+                        <img src="res/chibi_jane/welcome.gif" alt="Welcome" class="sticker-render">
                     `;
                 }
-                setTimeout(() => finishPreloader(false), 380);
+                setTimeout(() => finishPreloader(false), 360);
             }
         }
         requestAnimationFrame(tickLoader);
@@ -145,19 +133,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 timeZone: 'Asia/Kolkata',
                 hour: '2-digit',
                 minute: '2-digit',
-                second: '2-digit',
-                hour12: false
+                hour12: true
             }).format(new Date());
-            istClockEl.textContent = `${formatted} IST`;
+            istClockEl.textContent = `Chennai, IN · ${formatted.toUpperCase()} IST`;
         } catch (e) {
-            istClockEl.textContent = 'IST';
+            istClockEl.textContent = 'Chennai, IN · IST';
         }
     }
     updateIstClock();
-    setInterval(updateIstClock, 1000);
+    setInterval(updateIstClock, 15000);
 
     // ========================================================================
-    // 4. SCROLL COMPANIONS (BIKE SURVEY TRACK, PLUMB SCROLLBAR & NAV SPY)
+    // 4. SCROLL COMPANIONS & NAVIGATION SCROLL-SPY
     // ========================================================================
     const bikeLane = document.getElementById('bike-lane');
     const bikeRunner = document.getElementById('bike-runner');
@@ -165,7 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const hangingTrack = document.getElementById('hanging-track');
     const clingingCarriage = document.getElementById('clinging-carriage');
     const navItems = document.querySelectorAll('.primary-nav .nav-item[data-section]');
-    const sections = ['overview', 'work', 'capabilities', 'academics', 'credentials']
+    const sections = ['home', 'services', 'about', 'portfolio', 'contact']
         .map(id => document.getElementById(id))
         .filter(Boolean);
 
@@ -179,23 +166,18 @@ document.addEventListener('DOMContentLoaded', () => {
         const ratio = Math.max(0, Math.min(1, scrollTop / maxScroll));
         const delta = scrollTop - lastScrollY;
 
-        // Left Bike Survey Track
         if (bikeLane && bikeRunner) {
             const laneH = bikeLane.clientHeight || 400;
-            const unitH = bikeRunner.offsetHeight || 68;
-            const yPos = ratio * Math.max(0, laneH - unitH);
-            bikeRunner.style.top = `${yPos}px`;
-
+            const unitH = bikeRunner.offsetHeight || 64;
+            bikeRunner.style.top = `${ratio * Math.max(0, laneH - unitH)}px`;
             if (bikeDepth) {
                 bikeDepth.textContent = `${String(Math.round(ratio * 100)).padStart(2, '0')}%`;
             }
 
             if (Math.abs(delta) > 1 && window.portfolioSprites.bike) {
-                if (delta > 0) {
-                    window.portfolioSprites.bike.setSequence('res/chibi_jane/bike_front/');
-                } else {
-                    window.portfolioSprites.bike.setSequence('res/chibi_jane/bike_back/');
-                }
+                window.portfolioSprites.bike.setSequence(
+                    delta > 0 ? 'res/chibi_jane/bike_front/' : 'res/chibi_jane/bike_back/'
+                );
                 window.portfolioSprites.bike.start();
                 if (bikeStopTimer) clearTimeout(bikeStopTimer);
                 bikeStopTimer = setTimeout(() => {
@@ -204,29 +186,21 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        // Right Plumb-Line Scrollbar
         if (!isDraggingScrollbar && hangingTrack && clingingCarriage) {
             const trackH = hangingTrack.clientHeight || 400;
-            const carriageH = clingingCarriage.offsetHeight || 76;
-            clingingCarriage.style.top = `${ratio * Math.max(0, trackH - carriageH)}px`;
+            const ch = clingingCarriage.offsetHeight || 70;
+            clingingCarriage.style.top = `${ratio * Math.max(0, trackH - ch)}px`;
         }
 
-        // Footer Bye Animation
         if (window.portfolioSprites && window.portfolioSprites.bye) {
-            if (ratio > 0.86) {
-                window.portfolioSprites.bye.start();
-            } else {
-                window.portfolioSprites.bye.stop();
-            }
+            if (ratio > 0.85) window.portfolioSprites.bye.start();
+            else window.portfolioSprites.bye.stop();
         }
 
-        // Active Section Nav Highlight
-        let currentSectionId = 'overview';
-        const triggerOffset = scrollTop + 180;
+        let currentSectionId = 'home';
+        const triggerOffset = scrollTop + 220;
         sections.forEach(sec => {
-            if (sec.offsetTop <= triggerOffset) {
-                currentSectionId = sec.id;
-            }
+            if (sec.offsetTop <= triggerOffset) currentSectionId = sec.id;
         });
         navItems.forEach(link => {
             link.classList.toggle('active', link.getAttribute('data-section') === currentSectionId);
@@ -238,13 +212,12 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', syncScrollCompanions, { passive: true });
     window.addEventListener('resize', syncScrollCompanions);
 
-    // Interactive Drag & Click on Right Plumb-Line Scrollbar
     if (hangingTrack && clingingCarriage) {
         let grabOffsetY = 0;
 
         function metrics() {
             const rect = hangingTrack.getBoundingClientRect();
-            const ch = clingingCarriage.offsetHeight || 76;
+            const ch = clingingCarriage.offsetHeight || 70;
             const maxTravel = Math.max(1, rect.height - ch);
             const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
             return { rect, ch, maxTravel, maxScroll };
@@ -291,67 +264,140 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ========================================================================
-    // 5. CASE STUDY MULTI-VIEW TABS & QUICK PLATE LIGHTBOX
+    // 5. PORTFOLIO CATEGORY FILTERS & INTERACTIVE PROJECT MODAL
     // ========================================================================
-    document.querySelectorAll('.stage-tab').forEach(tab => {
-        tab.addEventListener('click', () => {
-            const group = tab.closest('.stage-view-tabs');
-            if (group) {
-                group.querySelectorAll('.stage-tab').forEach(t => t.classList.remove('active'));
-            }
-            tab.classList.add('active');
+    const filterBtns = document.querySelectorAll('.pf-filter-btn[data-filter]');
+    const pfCards = document.querySelectorAll('.pf-card');
 
-            const imgId = tab.getAttribute('data-target');
-            const capId = tab.getAttribute('data-caption');
-            const src = tab.getAttribute('data-src');
-            const fit = tab.getAttribute('data-fit');
-            const label = tab.getAttribute('data-label');
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filter = btn.getAttribute('data-filter') || 'all';
 
-            const imgEl = document.getElementById(imgId);
-            if (imgEl && src) {
-                imgEl.src = src;
-                imgEl.classList.toggle('fit-contain', fit === 'contain');
-            }
-            const capEl = document.getElementById(capId);
-            if (capEl && label) {
-                capEl.textContent = label;
-            }
+            pfCards.forEach(card => {
+                const cats = (card.getAttribute('data-cats') || '').split(/\s+/);
+                const visible = filter === 'all' || cats.includes(filter);
+                card.classList.toggle('hidden', !visible);
+            });
         });
     });
 
-    const homeLightbox = document.getElementById('home-lightbox');
-    const homeLightboxImg = document.getElementById('home-lightbox-img');
-    const homeLightboxTitle = document.getElementById('home-lightbox-title');
-    const homeLightboxClose = document.getElementById('home-lightbox-close');
+    const PROJECT_DATA = {
+        netvision: {
+            cat: 'Network Security & Full Stack',
+            title: 'NetVision — Real-Time Network Traffic & Intelligence Dashboard',
+            desc: 'A live packet-inspection and network intelligence platform powered by TShark. Discovers active LAN devices, inspects transport protocols, and resolves host domains via DNS and TLS SNI telemetry with instant Socket.IO streaming.',
+            mediaType: 'image',
+            src: 'res/project_images/nv.png',
+            chips: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'Socket.IO', 'TShark', 'Python'],
+            repo: 'https://github.com/sangrechy/project_netvision',
+            vault: 'projects.html#netvision'
+        },
+        vital: {
+            cat: 'Embedded Biomedical & TinyML',
+            title: 'Edge AI Wearable Health Monitor (Vital Monitoring System)',
+            desc: 'An ESP32-S3 wearable biomedical rig capturing ECG waveforms, optical pulse oximetry, skin temperature, and motion. Runs on-device TinyML cardiac arrhythmia inference and streams live telemetry over BLE GATT to a FastAPI WebSocket dashboard.',
+            mediaType: 'image',
+            src: 'res/project_images/vm/s1.jpeg',
+            chips: ['ESP32-S3', 'TinyML / Edge AI', 'BLE GATT', 'FastAPI', 'WebSockets', 'React', 'Embedded C++'],
+            repo: 'https://github.com/sangrechy/college_coe_project_vital_monitoring_system',
+            vault: 'projects.html#vital-monitoring'
+        },
+        chargelink: {
+            cat: 'Power Electronics & BLE Mobile',
+            title: 'ChargeLink — Smart Bypass Charger & Hardware Telemetry Station',
+            desc: 'An inline smart power management box built around ESP32, INA219 shunt current/voltage sensors, and optocoupled relay stages. Profiles CC/CV charging curves, enforces battery-health cutoff thresholds, and streams live wattage telemetry to a custom Flutter mobile app.',
+            mediaType: 'image',
+            src: 'res/project_images/cl/i1.jpg',
+            chips: ['ESP32', 'Flutter', 'Dart', 'BLE GATT', 'INA219 Shunt', 'Power Electronics', 'C++'],
+            repo: 'https://github.com/sangrechy/college_project_charge_link',
+            vault: 'projects.html#chargelink'
+        },
+        flood: {
+            cat: 'IoT Sensors & Machine Learning',
+            title: 'Road-Mounted IoT Flood Monitoring & Prediction System',
+            desc: 'Autonomous roadside ESP32 telemetry enclosure pairing ultrasonic water-depth transducers and rain gauges with Scikit-Learn forecasting models to classify flood severity and broadcast real-time alerts.',
+            mediaType: 'video',
+            src: 'res/project_images/fp/v1.mp4',
+            poster: 'res/project_images/fp/i1.jpg',
+            chips: ['ESP32', 'Scikit-Learn', 'Python', 'Node.js', 'Express', 'Ultrasonic & Rain Sensors'],
+            repo: 'https://github.com/sangrechy/college_project_road_mounted_flood_prediction_system',
+            vault: 'projects.html#flood-prediction'
+        },
+        petlink: {
+            cat: 'Robotics & Computer Vision',
+            title: 'PetLink — Dual-ESP32 Vision Companion Rover',
+            desc: 'An autonomous 4WD companion rover integrating dual ESP32 microcontrollers, a 2-axis servo pan/tilt camera turret, and a Python OpenCV tracking pipeline for responsive real-time person following.',
+            mediaType: 'video',
+            src: 'res/project_images/pl/v1.mp4',
+            poster: 'res/project_images/pl/i1.jpg',
+            chips: ['Dual ESP32', '4WD Chassis', '2-Axis Gimbal', 'Python', 'OpenCV', 'MJPEG Stream'],
+            repo: 'https://github.com/sangrechy/project_pet_link',
+            vault: 'projects.html#petlink'
+        }
+    };
 
-    function closeHomeLightbox() {
-        if (!homeLightbox) return;
-        homeLightbox.classList.add('hidden');
-        homeLightbox.setAttribute('aria-hidden', 'true');
+    const projModal = document.getElementById('project-modal');
+    const projModalStage = document.getElementById('proj-modal-stage');
+    const projModalCat = document.getElementById('proj-modal-cat');
+    const projModalTitle = document.getElementById('proj-modal-title');
+    const projModalDesc = document.getElementById('proj-modal-desc');
+    const projModalChips = document.getElementById('proj-modal-chips');
+    const projModalRepo = document.getElementById('proj-modal-repo');
+    const projModalVault = document.getElementById('proj-modal-vault');
+    const projModalInquire = document.getElementById('proj-modal-inquire');
+
+    function closeProjectModal() {
+        if (!projModal) return;
+        projModal.classList.add('hidden');
+        projModal.setAttribute('aria-hidden', 'true');
+        if (projModalStage) {
+            const vid = projModalStage.querySelector('video');
+            if (vid) vid.pause();
+        }
     }
 
-    document.querySelectorAll('.quick-zoom-trigger').forEach(viewport => {
-        viewport.addEventListener('click', () => {
-            const img = viewport.querySelector('img');
-            if (!img || !homeLightbox || !homeLightboxImg) return;
-            homeLightboxImg.src = img.src;
-            if (homeLightboxTitle) {
-                homeLightboxTitle.textContent = viewport.getAttribute('data-title') || 'System Plate';
+    document.querySelectorAll('.pf-card[data-proj-key]').forEach(card => {
+        card.addEventListener('click', () => {
+            const key = card.getAttribute('data-proj-key');
+            const info = PROJECT_DATA[key];
+            if (!info || !projModal) return;
+
+            if (projModalStage) {
+                const mediaHtml = info.mediaType === 'video'
+                    ? `<video src="${info.src}" poster="${info.poster || ''}" controls autoplay playsinline></video>`
+                    : `<img src="${info.src}" alt="${info.title}">`;
+                projModalStage.innerHTML = `${mediaHtml}<button type="button" id="proj-modal-close-dyn" class="proj-modal-close" aria-label="Close">&times;</button>`;
+                const closeDyn = document.getElementById('proj-modal-close-dyn');
+                if (closeDyn) closeDyn.addEventListener('click', closeProjectModal);
             }
-            homeLightbox.classList.remove('hidden');
-            homeLightbox.setAttribute('aria-hidden', 'false');
+
+            if (projModalCat) projModalCat.textContent = info.cat;
+            if (projModalTitle) projModalTitle.textContent = info.title;
+            if (projModalDesc) projModalDesc.textContent = info.desc;
+            if (projModalChips) {
+                projModalChips.innerHTML = info.chips.map(c => `<span class="proj-chip">${c}</span>`).join('');
+            }
+            if (projModalRepo) projModalRepo.href = info.repo;
+            if (projModalVault) projModalVault.href = info.vault;
+
+            projModal.classList.remove('hidden');
+            projModal.setAttribute('aria-hidden', 'false');
         });
     });
 
-    if (homeLightboxClose) homeLightboxClose.addEventListener('click', closeHomeLightbox);
-    if (homeLightbox) {
-        homeLightbox.addEventListener('click', (e) => {
-            if (e.target === homeLightbox) closeHomeLightbox();
+    if (projModal) {
+        projModal.addEventListener('click', (e) => {
+            if (e.target === projModal) closeProjectModal();
         });
+    }
+    if (projModalInquire) {
+        projModalInquire.addEventListener('click', () => closeProjectModal());
     }
 
     // ========================================================================
-    // 6. BACKEND API HELPERS, TELEMETRY & DIRECT TELEGRAM CHAT RELAY
+    // 6. BACKEND API, TELEMETRY, CONTACT FORM & LIVE TELEGRAM CHAT RELAY
     // ========================================================================
     function getBackendUrl(path) {
         const origin = window.location.origin || '';
@@ -367,7 +413,6 @@ document.addEventListener('DOMContentLoaded', () => {
         return div.innerHTML;
     }
 
-    // Visitor Telemetry
     try {
         fetch(getBackendUrl('/api/telemetry/visit'), {
             method: 'POST',
@@ -391,7 +436,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (dlResumeBtn) dlResumeBtn.addEventListener('click', trackResume);
     if (vwResumeBtn) vwResumeBtn.addEventListener('click', trackResume);
 
-    // Chat Session Persistence (10-Day Cookie + LocalStorage)
     function setCookie(name, value, days = 10) {
         const expires = new Date(Date.now() + days * 864e5).toUTCString();
         document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
@@ -426,7 +470,6 @@ document.addEventListener('DOMContentLoaded', () => {
         try { localStorage.removeItem('portfolio_chat_user'); } catch (e) {}
     }
 
-    // Chat Modal Elements
     const chatOverlay = document.getElementById('chat-modal-overlay');
     const chatCloseBtn = document.getElementById('chat-close-btn');
     const chatLogoutBtn = document.getElementById('chat-logout-btn');
@@ -450,6 +493,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let chatUser = { name: '', email: '', token: '' };
     let pendingOtpUser = { name: '', email: '' };
+    let queuedContactDraft = '';
     let chatPollTimer = null;
     const seenReplyIds = new Set();
 
@@ -503,6 +547,26 @@ document.addEventListener('DOMContentLoaded', () => {
         chatStream.scrollTop = chatStream.scrollHeight;
     }
 
+    async function dispatchChatMessage(message) {
+        if (!message || !chatUser.email) return;
+        appendMessage('sent', message);
+        startChatPolling(chatUser.email);
+        try {
+            const res = await fetch(getBackendUrl('/api/chat'), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: chatUser.name,
+                    email: chatUser.email,
+                    message
+                })
+            });
+            if (res.ok) {
+                setTimeout(() => fetchReplies(chatUser.email), 600);
+            }
+        } catch (e) {}
+    }
+
     async function fetchReplies(email) {
         if (!email) return;
         try {
@@ -548,16 +612,22 @@ document.addEventListener('DOMContentLoaded', () => {
                             appendMessage(item.type, item.message);
                         });
                     } else {
-                        appendMessage('received', `Welcome back, ${chatUser.name}. Direct relay is connected — feel free to leave a message.`);
+                        appendMessage('received', `Welcome back, ${chatUser.name}! Direct Telegram relay is connected.`);
                     }
                 }
             } catch (e) {
                 chatStream.innerHTML = '';
-                appendMessage('received', `Welcome back, ${chatUser.name}. Reconnected to direct relay.`);
+                appendMessage('received', `Welcome back, ${chatUser.name}!`);
             }
         } else {
             chatStream.innerHTML = '';
-            appendMessage('received', `Hi ${chatUser.name} — your email is verified and connected directly to my Telegram. How can I help?`);
+            appendMessage('received', `Hi ${chatUser.name} — your email is verified and connected to Mithun’s Telegram!`);
+        }
+
+        if (queuedContactDraft) {
+            const draft = queuedContactDraft;
+            queuedContactDraft = '';
+            await dispatchChatMessage(draft);
         }
 
         startChatPolling(chatUser.email);
@@ -573,6 +643,55 @@ document.addEventListener('DOMContentLoaded', () => {
         enterConversationView(true);
     }
 
+    // Wire On-Page Contact Form Directly into Verified Telegram Relay
+    const pageContactForm = document.getElementById('page-contact-form');
+    if (pageContactForm) {
+        pageContactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = (document.getElementById('contact-name')?.value || '').trim();
+            const email = (document.getElementById('contact-email')?.value || '').trim();
+            const org = (document.getElementById('contact-org')?.value || '').trim();
+            const topic = (document.getElementById('contact-timeline')?.value || '').trim();
+            const details = (document.getElementById('contact-details')?.value || '').trim();
+            if (!name || !email || !details) return;
+
+            const formattedMsg = `[${topic}${org ? ' · ' + org : ''}] ${details}`;
+
+            if (chatUser.email && chatUser.email.toLowerCase() === email.toLowerCase()) {
+                openChatModal();
+                await dispatchChatMessage(formattedMsg);
+                pageContactForm.reset();
+                return;
+            }
+
+            // Otherwise verify via OTP & auto-send once verified
+            queuedContactDraft = formattedMsg;
+            pendingOtpUser = { name, email };
+            if (chatInputName) chatInputName.value = name;
+            if (chatInputEmail) chatInputEmail.value = email;
+            openChatModal();
+
+            try {
+                const resp = await fetch(getBackendUrl('/api/otp/send'), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email })
+                });
+                const data = await resp.json();
+                if (resp.ok && data.status === 'success') {
+                    chatOnboardingForm.classList.add('hidden');
+                    chatOtpForm.classList.remove('hidden');
+                    if (otpTargetEmailDisplay) otpTargetEmailDisplay.textContent = email;
+                    if (chatInputOtp) {
+                        chatInputOtp.value = '';
+                        chatInputOtp.focus();
+                    }
+                    pageContactForm.reset();
+                }
+            } catch (err) {}
+        });
+    }
+
     if (chatOnboardingForm) {
         chatOnboardingForm.addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -583,7 +702,7 @@ document.addEventListener('DOMContentLoaded', () => {
             pendingOtpUser = { name, email };
             if (startChatBtn) {
                 startChatBtn.disabled = true;
-                startChatBtn.textContent = 'Dispatching code...';
+                startChatBtn.textContent = 'Sending code...';
             }
 
             try {
@@ -603,10 +722,10 @@ document.addEventListener('DOMContentLoaded', () => {
                         chatInputOtp.focus();
                     }
                 } else {
-                    alert(data.detail || 'Could not dispatch verification code. Please try again.');
+                    alert(data.detail || 'Could not dispatch verification code.');
                 }
             } catch (err) {
-                alert('Unable to reach the verification service. Ensure the FastAPI backend is running.');
+                alert('Unable to reach verification service.');
             } finally {
                 if (startChatBtn) {
                     startChatBtn.disabled = false;
@@ -622,7 +741,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const otp = chatInputOtp ? chatInputOtp.value.trim() : '';
             if (otp.length !== 6) {
                 if (otpErrorMsg) {
-                    otpErrorMsg.textContent = 'Enter the 6-digit verification code.';
+                    otpErrorMsg.textContent = 'Enter a valid 6-digit code.';
                     otpErrorMsg.classList.remove('hidden');
                 }
                 return;
@@ -654,12 +773,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     chatOtpForm.classList.add('hidden');
                     chatOnboardingForm.classList.remove('hidden');
                     if (otpErrorMsg) otpErrorMsg.classList.add('hidden');
-                    enterConversationView(false);
-                } else {
-                    if (otpErrorMsg) {
-                        otpErrorMsg.textContent = data.detail || 'Invalid code. Please try again.';
-                        otpErrorMsg.classList.remove('hidden');
-                    }
+                    await enterConversationView(false);
+                } else if (otpErrorMsg) {
+                    otpErrorMsg.textContent = data.detail || 'Invalid code. Please try again.';
+                    otpErrorMsg.classList.remove('hidden');
                 }
             } catch (err) {
                 if (otpErrorMsg) {
@@ -669,7 +786,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } finally {
                 if (verifyOtpBtn) {
                     verifyOtpBtn.disabled = false;
-                    verifyOtpBtn.textContent = 'Verify & Connect';
+                    verifyOtpBtn.textContent = 'Verify & Start Chat';
                 }
             }
         });
@@ -686,9 +803,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(pendingOtpUser)
                 });
-                resendOtpBtn.textContent = 'Code sent';
+                resendOtpBtn.textContent = 'Sent!';
             } catch (e) {
-                resendOtpBtn.textContent = 'Retry failed';
+                resendOtpBtn.textContent = 'Failed';
             }
             setTimeout(() => {
                 resendOtpBtn.textContent = 'Resend code';
@@ -737,25 +854,8 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             const message = chatComposerInput.value.trim();
             if (!message) return;
-
-            appendMessage('sent', message);
             chatComposerInput.value = '';
-            startChatPolling(chatUser.email);
-
-            try {
-                const res = await fetch(getBackendUrl('/api/chat'), {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        name: chatUser.name,
-                        email: chatUser.email,
-                        message
-                    })
-                });
-                if (res.ok) {
-                    setTimeout(() => fetchReplies(chatUser.email), 600);
-                }
-            } catch (e) {}
+            await dispatchChatMessage(message);
         });
     }
 
@@ -862,11 +962,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (tabBtnLogs) tabBtnLogs.classList.toggle('active', !isChat);
         if (adminChatPanel) adminChatPanel.classList.toggle('hidden', !isChat);
         if (adminLogsPanel) adminLogsPanel.classList.toggle('hidden', isChat);
-        if (isChat) {
-            loadAdminConversations();
-        } else {
-            loadAdminLogs();
-        }
+        if (isChat) loadAdminConversations();
+        else loadAdminLogs();
     }
 
     function openAdminDashboard() {
@@ -1142,7 +1239,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!adminLogsScrollArea || !getAdminToken()) return;
         const action = adminLogFilterSelect ? adminLogFilterSelect.value : 'ALL';
         const search = adminLogSearchInput ? adminLogSearchInput.value.trim() : '';
-        adminLogsScrollArea.innerHTML = `<div class="admin-loading-indicator">Querying Firestore logs...</div>`;
+        adminLogsScrollArea.innerHTML = `<div class="admin-loading-indicator">Loading telemetry logs...</div>`;
 
         try {
             const params = new URLSearchParams({ action, search, limit: '80' });
@@ -1208,10 +1305,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Global Escape Key Handler for Modals
     document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;
-        closeHomeLightbox();
+        closeProjectModal();
         closeChatModal();
         closeAdminLoginModal();
     });

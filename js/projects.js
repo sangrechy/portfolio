@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'use strict';
 
     const htmlEl = document.documentElement;
-    const THEME_STORAGE_KEY = 'portfolio_theme_2027';
+    const THEME_STORAGE_KEY = 'portfolio_theme_blue';
 
     // 1. Theme Synchronization
     const themeBtn = document.getElementById('vault-theme-toggle');
@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const themeLabel = document.getElementById('vault-theme-label');
 
     function applyTheme(theme) {
-        const valid = theme === 'dark' ? 'dark' : 'light';
+        const valid = theme === 'light' ? 'light' : 'dark';
         htmlEl.setAttribute('data-theme', valid);
         try { localStorage.setItem(THEME_STORAGE_KEY, valid); } catch (e) {}
 
@@ -26,11 +26,11 @@ document.addEventListener('DOMContentLoaded', () => {
             themeJane.src = valid === 'dark' ? 'res/chibi_jane/night.png' : 'res/chibi_jane/day.png';
         }
         if (themeLabel) {
-            themeLabel.textContent = valid === 'dark' ? 'Carbon' : 'Paper';
+            themeLabel.textContent = valid === 'dark' ? 'Dark' : 'Light';
         }
     }
 
-    let initialTheme = 'light';
+    let initialTheme = 'dark';
     try {
         const stored = localStorage.getItem(THEME_STORAGE_KEY);
         if (stored === 'dark' || stored === 'light') initialTheme = stored;
@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (themeBtn) {
         themeBtn.addEventListener('click', () => {
-            const cur = htmlEl.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+            const cur = htmlEl.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
             applyTheme(cur === 'dark' ? 'light' : 'dark');
         });
     }
