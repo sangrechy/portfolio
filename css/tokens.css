@@ -6,36 +6,36 @@
 
 :root,
 [data-theme="dark"] {
-    /* Core Surfaces (Matched to Desktop - 1.png) */
-    --bg-canvas: #121212;
-    --bg-surface: #1B1B1B;
-    --bg-surface-2: #222222;
-    --bg-elevated: #252525;
-    --bg-header: rgba(18, 18, 18, 0.88);
-    --bg-footer: #1B1B1B;
-    --bg-backdrop: rgba(6, 8, 12, 0.78);
+    /* Core Surfaces (Editorial Dark Charcoal) */
+    --bg-canvas: #0B0D11;
+    --bg-surface: #12151C;
+    --bg-surface-2: #181C26;
+    --bg-elevated: #1E2330;
+    --bg-header: rgba(11, 13, 17, 0.82);
+    --bg-footer: #0F1218;
+    --bg-backdrop: rgba(5, 7, 11, 0.82);
 
     /* Typography Colors */
-    --text-white: #FEFEFE;
-    --text-primary: #DFDFDF;
-    --text-secondary: #959595;
-    --text-muted: #707070;
+    --text-white: #F8FAFC;
+    --text-primary: #E2E8F0;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
     --text-on-accent: #FFFFFF;
 
     /* Borders & Dividers */
-    --border-subtle: rgba(255, 255, 255, 0.07);
-    --border-muted: #343434;
-    --border-outline: #767676;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-muted: rgba(255, 255, 255, 0.14);
+    --border-outline: rgba(255, 255, 255, 0.22);
 
-    /* Signature Blue Accent (Replacing Reference Orange #FD6F00) */
-    --blue-deep: #1D58D8;
+    /* Signature Royal Blue Accent */
+    --blue-deep: #1D4ED8;
     --blue-primary: #2563EB;
     --blue-bright: #3B82F6;
     --blue-light: #60A5FA;
-    --blue-soft: rgba(37, 99, 235, 0.14);
-    --blue-glow: rgba(37, 99, 235, 0.22);
-    --blue-role-gradient: linear-gradient(92deg, #1E54D4 0%, #3B82F6 52%, #2563EB 100%);
-    --blue-btn-gradient: linear-gradient(95deg, #2563EB 0%, #1D4ED8 100%);
+    --blue-soft: rgba(37, 99, 235, 0.12);
+    --blue-glow: rgba(59, 130, 246, 0.22);
+    --blue-role-gradient: linear-gradient(100deg, #60A5FA 0%, #3B82F6 45%, #2563EB 100%);
+    --blue-btn-gradient: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
 
     /* Semantic Telemetry Colors */
     --status-ok: #22C55E;
@@ -44,7 +44,7 @@
     --status-err-soft: rgba(239, 68, 68, 0.14);
 
     /* Ring Track */
-    --ring-track: #2C2C2C;
+    --ring-track: #1E293B;
 
     /* Shadows */
     --shadow-card: 0 14px 34px -10px rgba(0, 0, 0, 0.45);

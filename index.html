@@ -3,74 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mithun | Software &amp; Embedded Systems Engineer</title>
-    <meta name="description" content="Portfolio of S. T. Mithun — Computer Science & Engineering student building across backend systems, network security, and embedded IoT hardware.">
+    <title>Mithun | Computer Science &amp; Engineering Portfolio</title>
+    <meta name="description" content="Mithun — Computer Science & Engineering Student. Developer, Builder, Learner. Software systems, embedded IoT hardware, and Edge AI.">
 
-    <script>
-        (function () {
-            try {
-                var q = new URLSearchParams(window.location.search).get('theme');
-                var saved = (q === 'dark' || q === 'light') ? q : localStorage.getItem('portfolio_theme_blue');
-                var theme = (saved === 'dark' || saved === 'light') ? saved : 'dark';
-                if (q === 'dark' || q === 'light') localStorage.setItem('portfolio_theme_blue', theme);
-                document.documentElement.setAttribute('data-theme', theme);
-            } catch (e) {}
-        })();
-    </script>
-
-    <link rel="preload" as="image" href="res/chibi_jane/work.png">
-
-    <!-- Fonts: Lato (Reference UI Font) + IBM Plex Mono -->
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/tokens.css">
     <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
 
-    <!-- =====================================================================
-         SIDE COMPANIONS (BIKE SCROLL TRACK & HANGING SCROLLBAR)
-         ===================================================================== -->
-    <div class="bike-margin-rail" id="bike-lane" aria-hidden="true">
-        <div class="bike-survey-line"></div>
-        <div class="bike-runner-unit" id="bike-runner">
-            <div class="bike-badge-frame">
-                <img id="jane-bike" src="res/chibi_jane/bike_front/1.png" alt="">
-            </div>
-            <span class="bike-depth-readout" id="bike-depth">00%</span>
-        </div>
-    </div>
-
-    <div class="hanging-margin-rail" id="hanging-track" title="Drag or click to scroll">
-        <div class="hanging-plumb-line"></div>
-        <div class="hanging-carriage" id="clinging-carriage">
-            <img id="jane-clinging" src="res/chibi_jane/clinging/1.png" alt="Scroll handle">
+    <!-- Subtle Right-Edge Scrollbar Companion (Hanging Jane) -->
+    <div class="hanging-margin-rail" id="hanging-rail" aria-hidden="true">
+        <div class="hanging-track"></div>
+        <div class="hanging-thumb" id="hanging-thumb" title="Drag to scroll">
+            <img id="jane-hanging" src="res/chibi_jane/clinging/1.png" alt="" class="sticker-render">
         </div>
     </div>
 
     <!-- =====================================================================
-         1. STICKY HEADER BAR (Matched to Desktop - 1.png)
+         1. STICKY EDITORIAL HEADER
          ===================================================================== -->
     <header class="site-header" id="site-header">
-        <div class="header-inner">
-            <a href="#home" class="brand-logo">
-                <img src="res/chibi_jane/header.png" alt="" class="brand-logo-img">
-                <span class="brand-logo-text">MITHUN</span>
+        <div class="container header-inner">
+            <a href="#home" class="brand-wordmark" aria-label="Mithun Home">
+                <span class="brand-mono">~/</span>mithun<span class="brand-dot">.</span>
             </a>
 
             <nav class="primary-nav" aria-label="Main Navigation">
                 <a href="#home" class="nav-item active" data-section="home">Home</a>
+                <a href="#about" class="nav-item" data-section="about">About</a>
                 <a href="#services" class="nav-item" data-section="services">Skills</a>
-                <a href="#about" class="nav-item" data-section="about">About me</a>
-                <a href="#portfolio" class="nav-item" data-section="portfolio">Portfolio</a>
+                <a href="#portfolio" class="nav-item" data-section="portfolio">Projects</a>
                 <a href="projects.html" class="nav-item">Media Vault</a>
             </nav>
 
             <div class="header-actions">
                 <button type="button" id="theme-toggle-btn" class="theme-icon-btn" title="Switch theme" aria-label="Switch theme">
-                    <img src="res/chibi_jane/night.png" alt="" id="theme-jane">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
                 </button>
                 <a href="mailto:stmithun.cse2024@citchennai.net" class="btn btn-blue btn-sm">Hire Me</a>
             </div>
@@ -80,61 +59,49 @@
     <main>
 
         <!-- =================================================================
-             2. HERO SECTION (Matched 1:1 to s1.png in Royal Blue)
+             2. ASYMMETRIC EDITORIAL HERO
              ================================================================= -->
         <section id="home" class="hero-section">
             <div class="container">
-                <div class="hero-layout">
-                    <!-- Left Column -->
-                    <div class="hero-left">
-                        <p class="hero-hi">HELLO 👋</p>
-                        <h2 class="hero-name">I'M MITHUN</h2>
-                        <h1 class="hero-role">Computer Science &amp; Engineering Student</h1>
-                        <p class="hero-tagline">
-                            Developer &bull; Builder &bull; Learner
-                        </p>
-
-                        <!-- Circular Outlined Social Buttons -->
-                        <div class="social-circles hero-socials">
-                            <a href="https://github.com/sangrechy" target="_blank" rel="noopener" class="social-circle-btn" aria-label="GitHub" title="GitHub">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                            </a>
-                            <a href="https://linkedin.com/in/stmithun" target="_blank" rel="noopener" class="social-circle-btn" aria-label="LinkedIn" title="LinkedIn">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-                            </a>
-                            <a href="mailto:stmithun.cse2024@citchennai.net" class="social-circle-btn" aria-label="Email" title="Email Mithun">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                            </a>
+                <div class="hero-grid">
+                    <div class="hero-copy">
+                        <div class="hero-pill">
+                            <span class="pulse-dot" aria-hidden="true"></span>
+                            <span>B.E. CSE &bull; Chennai Institute of Technology</span>
                         </div>
 
-                        <!-- Primary & Outline CTAs -->
+                        <p class="hero-greeting">HELLO 👋 I'M MITHUN</p>
+                        <h1 class="hero-headline">
+                            Computer Science &amp; <span class="text-gradient">Engineering Student</span>
+                        </h1>
+                        <p class="hero-tagline">Developer &bull; Builder &bull; Learner</p>
+
+                        <p class="hero-lead">
+                            Building full-stack software systems, embedded IoT hardware, and Edge AI prototypes — exploring how software and hardware work together.
+                        </p>
+
                         <div class="hero-cta-row">
-                            <a href="mailto:stmithun.cse2024@citchennai.net" class="btn btn-blue">Hire Me</a>
-                            <a href="https://drive.google.com/file/d/17pGFRAbgS75rW1y90xsjfFgbKRknFMIg/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-outline" id="download-resume-btn">Download CV</a>
-                        </div>
+                            <a href="#portfolio" class="btn btn-blue">Explore Projects &darr;</a>
+                            <a href="mailto:stmithun.cse2024@citchennai.net" class="btn btn-outline">Contact Me</a>
 
-                        <!-- 3-Column Dark Stats Bar -->
-                        <div class="hero-stats-card">
-                            <div class="stat-col">
-                                <span class="stat-num">680+</span>
-                                <span class="stat-label">Problems Solved</span>
-                            </div>
-                            <div class="stat-col">
-                                <span class="stat-num">50 &amp; 100 DAYS</span>
-                                <span class="stat-label">Practice Badges</span>
-                            </div>
-                            <div class="stat-col">
-                                <span class="stat-num">FINALIST</span>
-                                <span class="stat-label">IITDHackLoon Hackathon</span>
+                            <div class="hero-socials" aria-label="Social Links">
+                                <a href="https://github.com/sangrechy" target="_blank" rel="noopener" class="social-circle-btn" aria-label="GitHub" title="GitHub">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                                </a>
+                                <a href="https://linkedin.com/in/mithun-s-t" target="_blank" rel="noopener" class="social-circle-btn" aria-label="LinkedIn" title="LinkedIn">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                                </a>
+                                <a href="mailto:stmithun.cse2024@citchennai.net" class="social-circle-btn" aria-label="Email" title="Email">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                                </a>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Right Column: Dark Circular Pedestal -->
-                    <div class="hero-right">
-                        <div class="hero-circle-stage">
-                            <div class="hero-circle-backdrop"></div>
-                            <img src="res/chibi_jane/work.png" alt="Mithun Work Jane" class="hero-character-img sticker-render">
+                    <div class="hero-visual">
+                        <div class="hero-stage">
+                            <div class="hero-stage-glow" aria-hidden="true"></div>
+                            <img id="hero-jane" src="res/chibi_jane/work.png" alt="Mithun Developer Companion" class="sticker-render">
                         </div>
                     </div>
                 </div>
@@ -142,339 +109,372 @@
         </section>
 
         <!-- =================================================================
-             3. CAPABILITIES / TECHNICAL SKILLS (3x2 Rounded Dark Cards — s2.png)
-             ================================================================= -->
-        <section id="services" class="section-block">
-            <div class="container">
-                <div class="section-heading-wrap">
-                    <h2 class="section-heading">Technical Skills</h2>
-                    <p class="section-subheading">Programming Languages, Frameworks, Databases, Hardware, AI &amp; DSA</p>
-                </div>
-
-                <div class="services-grid">
-                    <!-- Card 1 -->
-                    <article class="service-card">
-                        <div class="service-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                        </div>
-                        <h3 class="service-title">Programming Languages</h3>
-                        <p class="service-desc">
-                            Python, C / C++, Java, JavaScript, SQL, HTML, CSS
-                        </p>
-                    </article>
-
-                    <!-- Card 2 -->
-                    <article class="service-card">
-                        <div class="service-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg>
-                        </div>
-                        <h3 class="service-title">Frameworks &amp; Libraries</h3>
-                        <p class="service-desc">
-                            FastAPI, Flask, Django, Java Servlets, React.js, TensorFlow, Scikit-learn, Pandas, OpenCV
-                        </p>
-                    </article>
-
-                    <!-- Card 3 -->
-                    <article class="service-card">
-                        <div class="service-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
-                        </div>
-                        <h3 class="service-title">Databases &amp; Backend</h3>
-                        <p class="service-desc">
-                            MySQL, PostgreSQL, MongoDB, Firebase, REST APIs, WebSockets, Apache Tomcat
-                        </p>
-                    </article>
-
-                    <!-- Card 4 -->
-                    <article class="service-card">
-                        <div class="service-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/></svg>
-                        </div>
-                        <h3 class="service-title">Embedded &amp; Hardware</h3>
-                        <p class="service-desc">
-                            IoT, Embedded Systems, PCB Assembly, Electronic Soldering, KiCad, Tinkercad, Blender
-                        </p>
-                    </article>
-
-                    <!-- Card 5 -->
-                    <article class="service-card">
-                        <div class="service-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="m16.24 7.76 2.83-2.83"/></svg>
-                        </div>
-                        <h3 class="service-title">AI &amp; Machine Learning</h3>
-                        <p class="service-desc">
-                            Random Forest, RNN, LSTM, TensorFlow, Scikit-learn
-                        </p>
-                    </article>
-
-                    <!-- Card 6 -->
-                    <article class="service-card">
-                        <div class="service-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-                        </div>
-                        <h3 class="service-title">DSA, Tools &amp; Platforms</h3>
-                        <p class="service-desc">
-                            Dynamic Programming, Backtracking, Graphs, Trees, Sorting &bull; Git, GitHub, Docker, Linux (Fedora), Android Development
-                        </p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- =================================================================
-             4. ABOUT ME, EDUCATION & ACHIEVEMENTS (Arch Pedestal — s3.png)
+             3. ABOUT & MILESTONES BENTO GRID
              ================================================================= -->
         <section id="about" class="section-block">
             <div class="container">
-                <div class="section-heading-wrap">
-                    <h2 class="section-heading">About Me</h2>
-                    <p class="section-subheading">B.E. Computer Science &amp; Engineering &bull; Chennai Institute of Technology</p>
+                <div class="section-head-left">
+                    <span class="section-index">01 / ABOUT ME</span>
+                    <h2 class="section-title">About Me</h2>
                 </div>
 
-                <div class="about-split">
-                    <!-- Left: Signature Arch-Topped Pedestal -->
-                    <div class="about-arch-wrap">
-                        <div class="about-arch-pedestal">
-                            <img src="res/chibi_jane/edu.png" alt="Education Jane" class="sticker-render">
-                            <div class="about-edu-pill">
-                                <strong>Chennai Institute of Technology</strong>
-                                <span>B.E. Computer Science &amp; Engineering &bull; Sep. 2024 — Present</span>
+                <div class="bento-about-grid">
+                    <!-- Narrative Bio Card -->
+                    <article class="bento-card bento-bio">
+                        <div class="bento-card-label">PROFILE</div>
+                        <div class="bio-paragraphs">
+                            <p>
+                                Hello! I'm Mithun, a Computer Science student and software engineer who is passionate about software development and cybersecurity. At the same time, I'm also a guy who's really interested in hardware, IoT, and embedded systems, and I enjoy exploring how software and hardware can work together.
+                            </p>
+                            <p>
+                                I'm always eager to learn new things, explore new technologies, and try out new stuff. I have a real hunger for knowledge, and I spend most of my time building projects, experimenting with different technologies, and learning through the things I create.
+                            </p>
+                            <p>
+                                Currently pursuing Computer Science &amp; Engineering, with a focus on software development, programming, databases, backend technologies, and computer science fundamentals.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Education Card -->
+                    <article class="bento-card bento-edu">
+                        <div class="bento-card-label">EDUCATION</div>
+                        <div class="edu-content">
+                            <div class="edu-badge-row">
+                                <span class="edu-year-pill">Sep. 2024 — Present</span>
+                            </div>
+                            <h3 class="edu-school">Chennai Institute of Technology</h3>
+                            <p class="edu-degree">B.E. Computer Science &amp; Engineering</p>
+                        </div>
+                    </article>
+
+                    <!-- Milestones Card (Single, non-duplicated source of stats) -->
+                    <article class="bento-card bento-milestones">
+                        <div class="bento-card-label">MILESTONES</div>
+                        <div class="milestone-list">
+                            <div class="milestone-row">
+                                <span class="milestone-val">680+</span>
+                                <span class="milestone-desc">Problems Solved on LeetCode</span>
+                            </div>
+                            <div class="milestone-row">
+                                <span class="milestone-val">50 &amp; 100 Days</span>
+                                <span class="milestone-desc">Practice Badges on LeetCode</span>
+                            </div>
+                            <div class="milestone-row">
+                                <span class="milestone-val">Finalist</span>
+                                <span class="milestone-desc">IITDHackLoon Hackathon</span>
                             </div>
                         </div>
-                    </div>
-
-                    <!-- Right: Exact Bio + Education + Achievements + Download CV -->
-                    <div class="about-copy">
-                        <p>
-                            Hello! I'm Mithun, a Computer Science student and software engineer who is passionate about software development and cybersecurity. At the same time, I’m also a guy who’s really interested in hardware, IoT, and embedded systems, and I enjoy exploring how software and hardware can work together.
-                        </p>
-                        <p>
-                            I'm always eager to learn new things, explore new technologies, and try out new stuff. I have a real hunger for knowledge, and I spend most of my time building projects, experimenting with different technologies, and learning through the things I create.
-                        </p>
-                        <p>
-                            Currently pursuing Computer Science &amp; Engineering, with a focus on software development, programming, databases, backend technologies, and computer science fundamentals.
-                        </p>
-
-                        <div class="about-milestones-row">
-                            <div class="mini-milestone">
-                                <strong>680+</strong>
-                                <span>Problems Solved on LeetCode</span>
-                            </div>
-                            <div class="mini-milestone">
-                                <strong>50 &amp; 100 DAYS</strong>
-                                <span>Practice Badges on LeetCode</span>
-                            </div>
-                            <div class="mini-milestone">
-                                <strong>FINALIST</strong>
-                                <span>IITDHackLoon Hackathon</span>
-                            </div>
-                        </div>
-
-                        <div class="about-cta">
-                            <a href="https://drive.google.com/file/d/17pGFRAbgS75rW1y90xsjfFgbKRknFMIg/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-blue" id="view-resume-btn">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                                Download CV
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Full Technical Toolkit Strip (Exact Chips) -->
-                <div class="toolkit-strip">
-                    <span class="toolkit-pill">Python</span>
-                    <span class="toolkit-pill">C / C++</span>
-                    <span class="toolkit-pill">Java</span>
-                    <span class="toolkit-pill">JavaScript</span>
-                    <span class="toolkit-pill">SQL</span>
-                    <span class="toolkit-pill">FastAPI</span>
-                    <span class="toolkit-pill">Flask</span>
-                    <span class="toolkit-pill">Django</span>
-                    <span class="toolkit-pill">Java Servlets</span>
-                    <span class="toolkit-pill">React.js</span>
-                    <span class="toolkit-pill">TensorFlow</span>
-                    <span class="toolkit-pill">Scikit-learn</span>
-                    <span class="toolkit-pill">Pandas</span>
-                    <span class="toolkit-pill">OpenCV</span>
-                    <span class="toolkit-pill">MySQL</span>
-                    <span class="toolkit-pill">PostgreSQL</span>
-                    <span class="toolkit-pill">MongoDB</span>
-                    <span class="toolkit-pill">Firebase</span>
-                    <span class="toolkit-pill">KiCad</span>
-                    <span class="toolkit-pill">Docker</span>
-                    <span class="toolkit-pill">Linux (Fedora)</span>
+                    </article>
                 </div>
             </div>
         </section>
 
         <!-- =================================================================
-             5. PORTFOLIO SECTION (Category Pills + 3x2 Cards — s4.png & s5.png)
+             4. CATEGORIZED TECHNICAL SKILLS MATRIX
              ================================================================= -->
-        <section id="portfolio" class="section-block">
+        <section id="services" class="section-block">
             <div class="container">
-                <div class="section-heading-wrap">
-                    <h2 class="section-heading">Portfolio</h2>
-                    <p class="section-subheading">Click any project to inspect details, repositories, hardware photos, and live demos</p>
+                <div class="section-head-left">
+                    <span class="section-index">02 / TECHNICAL SKILLS</span>
+                    <h2 class="section-title">Technical Skills</h2>
+                    <p class="section-subtitle">Programming Languages, Frameworks, Databases, Hardware, AI &amp; DSA</p>
                 </div>
 
-                <div class="portfolio-filters" role="tablist" aria-label="Filter projects">
-                    <button type="button" class="pf-filter-btn active" data-filter="all">All</button>
-                    <button type="button" class="pf-filter-btn" data-filter="iot">Embedded &amp; IoT</button>
-                    <button type="button" class="pf-filter-btn" data-filter="web">Security &amp; Web</button>
-                    <button type="button" class="pf-filter-btn" data-filter="mobile">Mobile &amp; BLE</button>
-                    <button type="button" class="pf-filter-btn" data-filter="ai">AI &amp; Robotics</button>
-                </div>
-
-                <div class="portfolio-cards-grid">
-                    <!-- 1. NetVision -->
-                    <article class="pf-card" data-cats="web" data-proj-key="netvision">
-                        <div class="pf-card-thumb">
-                            <img src="res/project_images/nv.png" alt="NetVision Live Dashboard" loading="lazy">
-                            <div class="pf-card-overlay">
-                                <span class="pf-overlay-badge">Inspect System &rarr;</span>
-                            </div>
+                <div class="skills-matrix">
+                    <article class="skill-card">
+                        <div class="skill-card-head">
+                            <span class="skill-num">01</span>
+                            <h3 class="skill-name">Programming Languages</h3>
                         </div>
-                        <div class="pf-card-footer">
-                            <span class="pf-card-name">NetVision Intelligence</span>
-                            <span class="pf-card-cat">Network Security</span>
+                        <div class="skill-pills">
+                            <span>Python</span>
+                            <span>C / C++</span>
+                            <span>Java</span>
+                            <span>JavaScript</span>
+                            <span>SQL</span>
+                            <span>HTML</span>
+                            <span>CSS</span>
                         </div>
                     </article>
 
-                    <!-- 2. Vital Monitoring -->
-                    <article class="pf-card" data-cats="iot ai web" data-proj-key="vital">
-                        <div class="pf-card-thumb">
-                            <img src="res/project_images/vm/i1.jpg" alt="Edge AI Wearable Health Monitor" loading="lazy">
-                            <div class="pf-card-overlay">
-                                <span class="pf-overlay-badge">Inspect System (8 Photos) &rarr;</span>
+                    <article class="skill-card">
+                        <div class="skill-card-head">
+                            <span class="skill-num">02</span>
+                            <h3 class="skill-name">Frameworks &amp; Libraries</h3>
+                        </div>
+                        <div class="skill-pills">
+                            <span>FastAPI</span>
+                            <span>Flask</span>
+                            <span>Django</span>
+                            <span>Java Servlets</span>
+                            <span>React.js</span>
+                            <span>TensorFlow</span>
+                            <span>Scikit-learn</span>
+                            <span>Pandas</span>
+                            <span>OpenCV</span>
+                        </div>
+                    </article>
+
+                    <article class="skill-card">
+                        <div class="skill-card-head">
+                            <span class="skill-num">03</span>
+                            <h3 class="skill-name">Databases &amp; Backend</h3>
+                        </div>
+                        <div class="skill-pills">
+                            <span>MySQL</span>
+                            <span>PostgreSQL</span>
+                            <span>MongoDB</span>
+                            <span>Firebase</span>
+                            <span>REST APIs</span>
+                            <span>WebSockets</span>
+                            <span>Apache Tomcat</span>
+                        </div>
+                    </article>
+
+                    <article class="skill-card">
+                        <div class="skill-card-head">
+                            <span class="skill-num">04</span>
+                            <h3 class="skill-name">Embedded &amp; Hardware</h3>
+                        </div>
+                        <div class="skill-pills">
+                            <span>IoT</span>
+                            <span>Embedded Systems</span>
+                            <span>PCB Assembly</span>
+                            <span>Electronic Soldering</span>
+                            <span>KiCad</span>
+                            <span>Tinkercad</span>
+                            <span>Blender</span>
+                        </div>
+                    </article>
+
+                    <article class="skill-card">
+                        <div class="skill-card-head">
+                            <span class="skill-num">05</span>
+                            <h3 class="skill-name">AI &amp; Machine Learning</h3>
+                        </div>
+                        <div class="skill-pills">
+                            <span>Random Forest</span>
+                            <span>RNN</span>
+                            <span>LSTM</span>
+                            <span>TensorFlow</span>
+                            <span>Scikit-learn</span>
+                        </div>
+                    </article>
+
+                    <article class="skill-card">
+                        <div class="skill-card-head">
+                            <span class="skill-num">06</span>
+                            <h3 class="skill-name">DSA, Tools &amp; Platforms</h3>
+                        </div>
+                        <div class="skill-pills">
+                            <span>Dynamic Programming</span>
+                            <span>Backtracking</span>
+                            <span>Graphs</span>
+                            <span>Trees</span>
+                            <span>Sorting</span>
+                            <span>Git</span>
+                            <span>GitHub</span>
+                            <span>Docker</span>
+                            <span>Linux (Fedora)</span>
+                            <span>Android Development</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             5. ENGINEERING PORTFOLIO SHOWCASE
+             ================================================================= -->
+        <section id="portfolio" class="section-block">
+            <div class="container">
+                <div class="portfolio-header-row">
+                    <div class="section-head-left">
+                        <span class="section-index">03 / SELECTED WORK</span>
+                        <h2 class="section-title">Portfolio</h2>
+                        <p class="section-subtitle">Click any project to inspect full specifications, source code, and hardware media</p>
+                    </div>
+
+                    <div class="filter-bar" role="tablist" aria-label="Filter projects by domain">
+                        <button type="button" class="filter-pill active" data-filter="all">All</button>
+                        <button type="button" class="filter-pill" data-filter="iot">Embedded &amp; IoT</button>
+                        <button type="button" class="filter-pill" data-filter="web">Security &amp; Web</button>
+                        <button type="button" class="filter-pill" data-filter="mobile">Mobile &amp; BLE</button>
+                        <button type="button" class="filter-pill" data-filter="ai">AI &amp; Robotics</button>
+                    </div>
+                </div>
+
+                <!-- Project Grid (First card featured full-width when All is active) -->
+                <div class="projects-grid">
+                    <!-- 1. NetVision -->
+                    <article class="proj-card proj-featured" data-cats="web" data-proj-key="netvision" tabindex="0">
+                        <div class="proj-media">
+                            <img src="res/project_images/nv.png" alt="NetVision Live Traffic Dashboard" loading="lazy">
+                        </div>
+                        <div class="proj-body">
+                            <div class="proj-meta-top">
+                                <span class="proj-cat">Network Security &amp; Full Stack</span>
+                                <span class="proj-arrow" aria-hidden="true">&nearr;</span>
+                            </div>
+                            <h3 class="proj-title">NetVision — Real-Time Network Traffic &amp; Intelligence Dashboard</h3>
+                            <p class="proj-summary">
+                                A real-time network traffic analysis platform that captures live packet streams via TShark, discovers connected devices, inspects protocols, and resolves host domains using DNS and TLS SNI telemetry with instant Socket.IO dashboard streaming.
+                            </p>
+                            <div class="proj-chips">
+                                <span>React</span><span>Node.js</span><span>Socket.IO</span><span>TShark</span><span>Python</span>
                             </div>
                         </div>
-                        <div class="pf-card-footer">
-                            <span class="pf-card-name">Vital Monitoring System</span>
-                            <span class="pf-card-cat">Embedded &amp; TinyML</span>
+                    </article>
+
+                    <!-- 2. Vital Monitoring System -->
+                    <article class="proj-card" data-cats="iot ai web" data-proj-key="vital" tabindex="0">
+                        <div class="proj-media">
+                            <img src="res/project_images/vm/s1.jpeg" alt="Edge AI Wearable Health Monitor" loading="lazy">
+                        </div>
+                        <div class="proj-body">
+                            <div class="proj-meta-top">
+                                <span class="proj-cat">Embedded Biomedical &amp; TinyML</span>
+                                <span class="proj-arrow" aria-hidden="true">&nearr;</span>
+                            </div>
+                            <h3 class="proj-title">Edge AI Wearable Health Monitor (Vital Monitoring System)</h3>
+                            <p class="proj-summary">
+                                ESP32-S3 wearable biomedical system capturing ECG, optical pulse, skin temperature, and motion with on-edge TinyML inference over BLE to FastAPI WebSockets.
+                            </p>
+                            <div class="proj-chips">
+                                <span>ESP32-S3</span><span>TinyML</span><span>BLE</span><span>FastAPI</span><span>React</span>
+                            </div>
                         </div>
                     </article>
 
                     <!-- 3. ChargeLink -->
-                    <article class="pf-card" data-cats="iot mobile" data-proj-key="chargelink">
-                        <div class="pf-card-thumb">
-                            <img src="res/project_images/cl/i1.jpg" alt="ChargeLink Smart Bypass Charger" loading="lazy">
-                            <div class="pf-card-overlay">
-                                <span class="pf-overlay-badge">Inspect System (9 Photos) &rarr;</span>
-                            </div>
+                    <article class="proj-card" data-cats="iot mobile" data-proj-key="chargelink" tabindex="0">
+                        <div class="proj-media">
+                            <img src="res/project_images/cl/i1.jpg" alt="ChargeLink Hardware Unit" loading="lazy">
                         </div>
-                        <div class="pf-card-footer">
-                            <span class="pf-card-name">ChargeLink Station</span>
-                            <span class="pf-card-cat">Hardware &amp; Flutter</span>
+                        <div class="proj-body">
+                            <div class="proj-meta-top">
+                                <span class="proj-cat">Power Electronics &amp; BLE Mobile</span>
+                                <span class="proj-arrow" aria-hidden="true">&nearr;</span>
+                            </div>
+                            <h3 class="proj-title">ChargeLink — Smart Bypass Charger &amp; Hardware Telemetry Station</h3>
+                            <p class="proj-summary">
+                                Inline smart power box using ESP32 and INA219 sensors to analyze fast-charging handshakes, protect battery health with relay cutoffs, and stream telemetry to Flutter.
+                            </p>
+                            <div class="proj-chips">
+                                <span>ESP32</span><span>Flutter</span><span>BLE GATT</span><span>INA219</span><span>C++</span>
+                            </div>
                         </div>
                     </article>
 
-                    <!-- 4. Flood Prediction -->
-                    <article class="pf-card" data-cats="iot ai" data-proj-key="flood">
-                        <div class="pf-card-thumb">
-                            <img src="res/project_images/fp/i1.jpg" alt="Road-Mounted IoT Flood Prediction" loading="lazy">
-                            <div class="pf-card-overlay">
-                                <span class="pf-overlay-badge">Watch Video &amp; Specs &rarr;</span>
-                            </div>
+                    <!-- 4. Flood Prediction System -->
+                    <article class="proj-card" data-cats="iot ai web" data-proj-key="flood" tabindex="0">
+                        <div class="proj-media">
+                            <img src="res/project_images/fp/i1.jpg" alt="Road-Mounted Flood Sensor" loading="lazy">
                         </div>
-                        <div class="pf-card-footer">
-                            <span class="pf-card-name">IoT Flood Prediction</span>
-                            <span class="pf-card-cat">Sensors &amp; ML</span>
+                        <div class="proj-body">
+                            <div class="proj-meta-top">
+                                <span class="proj-cat">IoT Sensors &amp; Machine Learning</span>
+                                <span class="proj-arrow" aria-hidden="true">&nearr;</span>
+                            </div>
+                            <h3 class="proj-title">Road-Mounted IoT Flood Monitoring &amp; Prediction System</h3>
+                            <p class="proj-summary">
+                                Autonomous roadside ESP32 unit monitoring rainfall and rising water levels, feeding Scikit-Learn depth &amp; severity forecasting models to a real-time alert portal.
+                            </p>
+                            <div class="proj-chips">
+                                <span>ESP32</span><span>Scikit-Learn</span><span>Python</span><span>Node.js</span>
+                            </div>
                         </div>
                     </article>
 
-                    <!-- 5. PetLink Rover -->
-                    <article class="pf-card" data-cats="iot ai" data-proj-key="petlink">
-                        <div class="pf-card-thumb">
+                    <!-- 5. PetLink -->
+                    <article class="proj-card" data-cats="iot ai" data-proj-key="petlink" tabindex="0">
+                        <div class="proj-media">
                             <img src="res/project_images/pl/i1.jpg" alt="PetLink Companion Rover" loading="lazy">
-                            <div class="pf-card-overlay">
-                                <span class="pf-overlay-badge">Watch Video &amp; Specs &rarr;</span>
-                            </div>
                         </div>
-                        <div class="pf-card-footer">
-                            <span class="pf-card-name">PetLink Vision Rover</span>
-                            <span class="pf-card-cat">Robotics &amp; OpenCV</span>
+                        <div class="proj-body">
+                            <div class="proj-meta-top">
+                                <span class="proj-cat">Robotics &amp; Computer Vision</span>
+                                <span class="proj-arrow" aria-hidden="true">&nearr;</span>
+                            </div>
+                            <h3 class="proj-title">PetLink — AI Companion Robotic Rover</h3>
+                            <p class="proj-summary">
+                                Autonomous 4WD robotic pet built with dual ESP32 microcontrollers, a 2-axis Pan/Tilt camera gimbal, and Python OpenCV real-time person tracking.
+                            </p>
+                            <div class="proj-chips">
+                                <span>Dual ESP32</span><span>4WD Chassis</span><span>OpenCV</span><span>Python</span>
+                            </div>
                         </div>
                     </article>
-
-                    <!-- 6. Full Engineering Media Vault Card -->
-                    <a href="projects.html" class="pf-card" data-cats="iot web mobile ai">
-                        <div class="pf-card-thumb">
-                            <img src="res/project_images/cl/i2.jpg" alt="Full Engineering Media Vault" loading="lazy">
-                            <div class="pf-card-overlay" style="opacity: 1; background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.35) 100%);">
-                                <span class="pf-overlay-badge">Open All 26 Media Plates &nearr;</span>
-                            </div>
-                        </div>
-                        <div class="pf-card-footer">
-                            <span class="pf-card-name">Hardware &amp; Media Vault</span>
-                            <span class="pf-card-cat">26 Photos &amp; Videos</span>
-                        </div>
-                    </a>
                 </div>
+
+                <!-- Media Vault Banner -->
+                <a href="projects.html" class="vault-banner">
+                    <div class="vault-banner-left">
+                        <span class="vault-banner-kicker">ARCHIVE &bull; 26 PLATES</span>
+                        <h3 class="vault-banner-title">Hardware &amp; Engineering Media Vault</h3>
+                        <p class="vault-banner-sub">Browse all breadboard prototypes, circuit close-ups, mobile UI captures, and live demo videos.</p>
+                    </div>
+                    <span class="btn btn-blue">Open Media Vault &nearr;</span>
+                </a>
             </div>
         </section>
 
     </main>
 
     <!-- =====================================================================
-         6. CENTERED FOOTER BAND
+         6. EDITORIAL FOOTER
          ===================================================================== -->
     <footer class="site-footer" id="site-footer">
-        <div class="footer-inner">
-            <div class="footer-brand-cluster">
-                <div class="footer-bye-wrap">
-                    <img id="jane-bye" src="res/chibi_jane/bye/1.png" alt="" class="sticker-render">
+        <div class="container footer-inner">
+            <div class="footer-left">
+                <div class="footer-brand-cluster">
+                    <div class="footer-bye-wrap">
+                        <img id="jane-bye" src="res/chibi_jane/bye/1.png" alt="" class="sticker-render">
+                    </div>
+                    <span class="brand-wordmark"><span class="brand-mono">~/</span>mithun<span class="brand-dot">.</span></span>
                 </div>
-                <span class="brand-logo-text">MITHUN</span>
+                <p class="footer-meta">Chennai, India &bull; <span id="live-ist-clock">--:--:-- IST</span></p>
             </div>
 
             <nav class="footer-nav" aria-label="Footer navigation">
                 <a href="#home">Home</a>
+                <a href="#about">About</a>
                 <a href="#services">Skills</a>
-                <a href="#about">About me</a>
-                <a href="#portfolio">Portfolio</a>
+                <a href="#portfolio">Projects</a>
                 <a href="projects.html">Media Vault</a>
             </nav>
 
-            <div class="social-circles">
+            <div class="footer-right">
                 <a href="https://github.com/sangrechy" target="_blank" rel="noopener" class="social-circle-btn" aria-label="GitHub">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
                 </a>
-                <a href="https://linkedin.com/in/stmithun" target="_blank" rel="noopener" class="social-circle-btn" aria-label="LinkedIn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                <a href="https://linkedin.com/in/mithun-s-t" target="_blank" rel="noopener" class="social-circle-btn" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
                 </a>
-                <a href="https://drive.google.com/file/d/17pGFRAbgS75rW1y90xsjfFgbKRknFMIg/view?usp=sharing" target="_blank" rel="noopener" class="social-circle-btn" aria-label="Resume PDF">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                </a>
-            </div>
-
-            <div class="footer-contact-meta">
-                <a href="mailto:stmithun.cse2024@citchennai.net" class="footer-meta-item">
+                <a href="mailto:stmithun.cse2024@citchennai.net" class="social-circle-btn" aria-label="Email">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                    <span>stmithun.cse2024@citchennai.net</span>
                 </a>
-                <span class="footer-meta-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                    <span id="ist-clock" class="mono">Chennai, IN &middot; IST</span>
-                </span>
             </div>
         </div>
     </footer>
 
     <!-- =====================================================================
-         PROJECT DETAIL MODAL (Interactive Case Study Preview)
+         PROJECT DETAIL MODAL
          ===================================================================== -->
-    <div id="project-modal" class="modal-backdrop hidden" aria-hidden="true">
-        <div class="project-detail-dialog" role="dialog" aria-labelledby="proj-modal-title">
-            <div class="proj-modal-stage" id="proj-modal-stage">
-                <button type="button" id="proj-modal-close" class="proj-modal-close" aria-label="Close">&times;</button>
-            </div>
+    <div id="project-modal" class="modal-overlay" hidden aria-hidden="true">
+        <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-labelledby="proj-modal-title">
+            <button type="button" class="modal-close" data-close-proj aria-label="Close project details">&times;</button>
             <div class="proj-modal-body">
-                <div id="proj-modal-cat" class="proj-modal-cat"></div>
-                <h3 id="proj-modal-title" class="proj-modal-title"></h3>
-                <p id="proj-modal-desc" class="proj-modal-desc"></p>
-                <div id="proj-modal-chips" class="proj-modal-chips"></div>
-                <div class="proj-modal-actions">
-                    <a id="proj-modal-repo" href="#" target="_blank" rel="noopener" class="btn btn-blue btn-sm">View GitHub Repo &nearr;</a>
-                    <a id="proj-modal-vault" href="projects.html" class="btn btn-outline btn-sm">Open Full Gallery &nearr;</a>
+                <div class="proj-modal-stage" id="proj-modal-stage"></div>
+                <div class="proj-modal-info">
+                    <span class="proj-modal-cat" id="proj-modal-cat">Project</span>
+                    <h3 id="proj-modal-title">Project Title</h3>
+                    <p id="proj-modal-desc" class="proj-modal-desc"></p>
+                    <div id="proj-modal-chips" class="proj-modal-chips"></div>
+                    <div class="proj-modal-actions">
+                        <a id="proj-modal-repo" href="#" target="_blank" rel="noopener" class="btn btn-blue btn-sm">Source Repository &nearr;</a>
+                        <a id="proj-modal-vault" href="projects.html" class="btn btn-outline btn-sm">Inspect in Media Vault &rarr;</a>
+                    </div>
                 </div>
             </div>
         </div>

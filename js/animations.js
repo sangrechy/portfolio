@@ -82,9 +82,6 @@ class SpriteSequence {
 window.portfolioSprites = {};
 
 window.initPortfolioSprites = function initPortfolioSprites() {
-    window.portfolioSprites.bike = new SpriteSequence('jane-bike', 'res/chibi_jane/bike_front/', 8, 110, true);
-    window.portfolioSprites.bike.preload('res/chibi_jane/bike_back/', 8);
-
-    window.portfolioSprites.clinging = new SpriteSequence('jane-clinging', 'res/chibi_jane/clinging/', 4, 200, true);
+    window.portfolioSprites.clinging = new SpriteSequence('jane-hanging', 'res/chibi_jane/clinging/', 4, 200, true);
     window.portfolioSprites.bye = new SpriteSequence('jane-bye', 'res/chibi_jane/bye/', 4, 140, true);
 };

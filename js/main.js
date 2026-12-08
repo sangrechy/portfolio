@@ -17,18 +17,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const THEME_STORAGE_KEY = 'portfolio_theme_blue';
 
     // ========================================================================
-    // 1. THEME ENGINE (Defaults to Dark #121212 + Royal Blue)
+    // 1. THEME ENGINE (Defaults to Dark + Royal Blue)
     // ========================================================================
     const themeBtn = document.getElementById('theme-toggle-btn');
-    const themeJane = document.getElementById('theme-jane');
+    const heroJane = document.getElementById('hero-jane');
 
     function applyTheme(theme) {
         const valid = theme === 'light' ? 'light' : 'dark';
         htmlEl.setAttribute('data-theme', valid);
         try { localStorage.setItem(THEME_STORAGE_KEY, valid); } catch (e) {}
 
-        if (themeJane) {
-            themeJane.src = valid === 'dark' ? 'res/chibi_jane/night.png' : 'res/chibi_jane/day.png';
+        if (heroJane) {
+            heroJane.src = valid === 'dark' ? 'res/chibi_jane/work.png' : 'res/chibi_jane/day.png';
         }
     }
 
@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ========================================================================
     // 2. LIVE CHENNAI (IST) CLOCK
     // ========================================================================
-    const istClockEl = document.getElementById('ist-clock');
+    const istClockEl = document.getElementById('live-ist-clock');
     function updateIstClock() {
         if (!istClockEl) return;
         try {
@@ -57,31 +57,27 @@ document.addEventListener('DOMContentLoaded', () => {
                 timeZone: 'Asia/Kolkata',
                 hour: '2-digit',
                 minute: '2-digit',
-                hour12: true
+                second: '2-digit',
+                hour12: false
             }).format(new Date());
-            istClockEl.textContent = `Chennai, IN · ${formatted.toUpperCase()} IST`;
+            istClockEl.textContent = `${formatted} IST`;
         } catch (e) {
-            istClockEl.textContent = 'Chennai, IN · IST';
+            istClockEl.textContent = 'IST';
         }
     }
     updateIstClock();
-    setInterval(updateIstClock, 15000);
+    setInterval(updateIstClock, 1000);
 
     // ========================================================================
-    // 3. SCROLL COMPANIONS, ANIMATIONS & NAVIGATION SCROLL-SPY
+    // 3. HANGING JANE SCROLLBAR & NAVIGATION SCROLL-SPY
     // ========================================================================
-    const bikeLane = document.getElementById('bike-lane');
-    const bikeRunner = document.getElementById('bike-runner');
-    const bikeDepth = document.getElementById('bike-depth');
-    const hangingTrack = document.getElementById('hanging-track');
-    const clingingCarriage = document.getElementById('clinging-carriage');
+    const hangingRail = document.getElementById('hanging-rail');
+    const hangingThumb = document.getElementById('hanging-thumb');
     const navItems = document.querySelectorAll('.primary-nav .nav-item[data-section]');
-    const sections = ['home', 'services', 'about', 'portfolio']
+    const sections = ['home', 'about', 'services', 'portfolio']
         .map(id => document.getElementById(id))
         .filter(Boolean);
 
-    let lastScrollY = window.scrollY;
-    let bikeStopTimer = null;
     let isDraggingScrollbar = false;
 
     if (window.portfolioSprites) {
@@ -93,58 +89,33 @@ document.addEventListener('DOMContentLoaded', () => {
         const scrollTop = window.scrollY;
         const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         const ratio = Math.max(0, Math.min(1, scrollTop / maxScroll));
-        const delta = scrollTop - lastScrollY;
 
-        if (bikeLane && bikeRunner) {
-            const laneH = bikeLane.clientHeight || 400;
-            const unitH = bikeRunner.offsetHeight || 64;
-            bikeRunner.style.top = `${ratio * Math.max(0, laneH - unitH)}px`;
-            if (bikeDepth) {
-                bikeDepth.textContent = `${String(Math.round(ratio * 100)).padStart(2, '0')}%`;
-            }
-
-            if (Math.abs(delta) > 1 && window.portfolioSprites && window.portfolioSprites.bike) {
-                window.portfolioSprites.bike.setSequence(
-                    delta > 0 ? 'res/chibi_jane/bike_front/' : 'res/chibi_jane/bike_back/'
-                );
-                window.portfolioSprites.bike.start();
-                if (bikeStopTimer) clearTimeout(bikeStopTimer);
-                bikeStopTimer = setTimeout(() => {
-                    if (window.portfolioSprites && window.portfolioSprites.bike) {
-                        window.portfolioSprites.bike.stop();
-                    }
-                }, 180);
-            }
-        }
-
-        if (!isDraggingScrollbar && hangingTrack && clingingCarriage) {
-            const trackH = hangingTrack.clientHeight || 400;
-            const ch = clingingCarriage.offsetHeight || 70;
-            clingingCarriage.style.top = `${ratio * Math.max(0, trackH - ch)}px`;
+        if (!isDraggingScrollbar && hangingRail && hangingThumb) {
+            const trackH = hangingRail.clientHeight || 400;
+            const ch = hangingThumb.offsetHeight || 48;
+            hangingThumb.style.top = `${ratio * Math.max(0, trackH - ch)}px`;
         }
 
         let currentSectionId = 'home';
-        const triggerOffset = scrollTop + 220;
+        const triggerOffset = scrollTop + 200;
         sections.forEach(sec => {
             if (sec.offsetTop <= triggerOffset) currentSectionId = sec.id;
         });
         navItems.forEach(link => {
             link.classList.toggle('active', link.getAttribute('data-section') === currentSectionId);
         });
-
-        lastScrollY = scrollTop;
     }
 
     syncScrollCompanions();
     window.addEventListener('scroll', syncScrollCompanions, { passive: true });
     window.addEventListener('resize', syncScrollCompanions);
 
-    if (hangingTrack && clingingCarriage) {
+    if (hangingRail && hangingThumb) {
         let grabOffsetY = 0;
 
         function metrics() {
-            const rect = hangingTrack.getBoundingClientRect();
-            const ch = clingingCarriage.offsetHeight || 70;
+            const rect = hangingRail.getBoundingClientRect();
+            const ch = hangingThumb.offsetHeight || 48;
             const maxTravel = Math.max(1, rect.height - ch);
             const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
             return { rect, ch, maxTravel, maxScroll };
@@ -152,24 +123,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
         function jumpToThumbY(y, m) {
             const clamped = Math.max(0, Math.min(m.maxTravel, y));
-            clingingCarriage.style.top = `${clamped}px`;
+            hangingThumb.style.top = `${clamped}px`;
             window.scrollTo({
                 top: (clamped / m.maxTravel) * m.maxScroll,
                 behavior: 'instant'
             });
         }
 
-        clingingCarriage.addEventListener('pointerdown', (e) => {
+        hangingThumb.addEventListener('pointerdown', (e) => {
             isDraggingScrollbar = true;
-            clingingCarriage.setPointerCapture(e.pointerId);
-            clingingCarriage.classList.add('is-dragging');
-            grabOffsetY = e.clientY - clingingCarriage.getBoundingClientRect().top;
+            hangingThumb.setPointerCapture(e.pointerId);
+            hangingThumb.classList.add('dragging');
+            grabOffsetY = e.clientY - hangingThumb.getBoundingClientRect().top;
             document.body.style.userSelect = 'none';
             e.preventDefault();
             e.stopPropagation();
         });
 
-        clingingCarriage.addEventListener('pointermove', (e) => {
+        hangingThumb.addEventListener('pointermove', (e) => {
             if (!isDraggingScrollbar) return;
             const m = metrics();
             jumpToThumbY(e.clientY - m.rect.top - grabOffsetY, m);
@@ -178,26 +149,20 @@ document.addEventListener('DOMContentLoaded', () => {
         function stopDrag(e) {
             if (!isDraggingScrollbar) return;
             isDraggingScrollbar = false;
-            try { clingingCarriage.releasePointerCapture(e.pointerId); } catch (err) {}
-            clingingCarriage.classList.remove('is-dragging');
+            try { hangingThumb.releasePointerCapture(e.pointerId); } catch (err) {}
+            hangingThumb.classList.remove('dragging');
             document.body.style.userSelect = '';
         }
 
-        clingingCarriage.addEventListener('pointerup', stopDrag);
-        clingingCarriage.addEventListener('pointercancel', stopDrag);
-
-        hangingTrack.addEventListener('pointerdown', (e) => {
-            if (e.target.closest('#clinging-carriage')) return;
-            const m = metrics();
-            jumpToThumbY(e.clientY - m.rect.top - m.ch / 2, m);
-        });
+        hangingThumb.addEventListener('pointerup', stopDrag);
+        hangingThumb.addEventListener('pointercancel', stopDrag);
     }
 
     // ========================================================================
     // 4. PORTFOLIO CATEGORY FILTERS & INTERACTIVE PROJECT MODAL
     // ========================================================================
-    const filterBtns = document.querySelectorAll('.pf-filter-btn[data-filter]');
-    const pfCards = document.querySelectorAll('.pf-card');
+    const filterBtns = document.querySelectorAll('.filter-pill[data-filter]');
+    const pfCards = document.querySelectorAll('.proj-card');
 
     filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
