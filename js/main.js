@@ -14,16 +14,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const htmlEl = document.documentElement;
-    const THEME_STORAGE_KEY = 'portfolio_theme_blue';
+    const THEME_STORAGE_KEY = 'portfolio_theme_v3';
 
     // ========================================================================
-    // 1. THEME ENGINE (Defaults to Dark + Royal Blue)
+    // 1. THEME ENGINE (Defaults to Light Paper & Ink)
     // ========================================================================
     const themeBtn = document.getElementById('theme-toggle-btn');
     const heroJane = document.getElementById('hero-jane');
 
     function applyTheme(theme) {
-        const valid = theme === 'light' ? 'light' : 'dark';
+        const valid = theme === 'dark' ? 'dark' : 'light';
         htmlEl.setAttribute('data-theme', valid);
         try { localStorage.setItem(THEME_STORAGE_KEY, valid); } catch (e) {}
 
@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    let initialTheme = 'dark';
+    let initialTheme = 'light';
     try {
         const stored = localStorage.getItem(THEME_STORAGE_KEY);
         if (stored === 'dark' || stored === 'light') initialTheme = stored;

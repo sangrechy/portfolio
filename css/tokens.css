@@ -1,104 +1,81 @@
 /* ==========================================================================
-   DESIGN TOKENS — MITHUN PORTFOLIO (2027 EDITION)
-   Reference Aesthetic: Sleek Matte Charcoal (#121212 / #1B1B1B) + Royal Blue
-   Typography: Lato & IBM Plex Mono
+   DESIGN TOKENS — MITHUN
+   Simple Paper & Ink (Light) / Flat Carbon (Dark) — Zero Gradients, Zero Glows
    ========================================================================== */
 
 :root,
-[data-theme="dark"] {
-    /* Core Surfaces (Editorial Dark Charcoal) */
-    --bg-canvas: #0B0D11;
-    --bg-surface: #12151C;
-    --bg-surface-2: #181C26;
-    --bg-elevated: #1E2330;
-    --bg-header: rgba(11, 13, 17, 0.82);
-    --bg-footer: #0F1218;
-    --bg-backdrop: rgba(5, 7, 11, 0.82);
-
-    /* Typography Colors */
-    --text-white: #F8FAFC;
-    --text-primary: #E2E8F0;
-    --text-secondary: #94A3B8;
-    --text-muted: #64748B;
-    --text-on-accent: #FFFFFF;
-
-    /* Borders & Dividers */
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --border-muted: rgba(255, 255, 255, 0.14);
-    --border-outline: rgba(255, 255, 255, 0.22);
-
-    /* Signature Royal Blue Accent */
-    --blue-deep: #1D4ED8;
-    --blue-primary: #2563EB;
-    --blue-bright: #3B82F6;
-    --blue-light: #60A5FA;
-    --blue-soft: rgba(37, 99, 235, 0.12);
-    --blue-glow: rgba(59, 130, 246, 0.22);
-    --blue-role-gradient: linear-gradient(100deg, #60A5FA 0%, #3B82F6 45%, #2563EB 100%);
-    --blue-btn-gradient: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
-
-    /* Semantic Telemetry Colors */
-    --status-ok: #22C55E;
-    --status-ok-soft: rgba(34, 197, 94, 0.14);
-    --status-err: #EF4444;
-    --status-err-soft: rgba(239, 68, 68, 0.14);
-
-    /* Ring Track */
-    --ring-track: #1E293B;
-
-    /* Shadows */
-    --shadow-card: 0 14px 34px -10px rgba(0, 0, 0, 0.45);
-    --shadow-modal: 0 28px 70px -12px rgba(0, 0, 0, 0.82);
-}
-
 [data-theme="light"] {
-    --bg-canvas: #F6F8FC;
+    --bg-canvas: #FAF9F6;
     --bg-surface: #FFFFFF;
-    --bg-surface-2: #EEF2F8;
+    --bg-surface-2: #F3F2EE;
     --bg-elevated: #FFFFFF;
-    --bg-header: rgba(246, 248, 252, 0.9);
-    --bg-footer: #EEF2F8;
-    --bg-backdrop: rgba(15, 23, 42, 0.55);
+    --bg-header: rgba(250, 249, 246, 0.92);
+    --bg-footer: #F3F2EE;
+    --bg-backdrop: rgba(24, 24, 27, 0.55);
 
-    --text-white: #0F172A;
-    --text-primary: #1E293B;
-    --text-secondary: #526075;
-    --text-muted: #7C8B9E;
+    --text-white: #18181B;
+    --text-primary: #27272A;
+    --text-secondary: #52525B;
+    --text-muted: #71717A;
     --text-on-accent: #FFFFFF;
 
-    --border-subtle: rgba(15, 23, 42, 0.08);
-    --border-muted: #CBD5E1;
-    --border-outline: #64748B;
+    --border-subtle: #E4E4E7;
+    --border-muted: #D4D4D8;
+    --border-outline: #A1A1AA;
 
-    --blue-deep: #1E40AF;
-    --blue-primary: #2563EB;
-    --blue-bright: #2563EB;
-    --blue-light: #3B82F6;
-    --blue-soft: rgba(37, 99, 235, 0.1);
-    --blue-glow: rgba(37, 99, 235, 0.18);
-    --blue-role-gradient: linear-gradient(92deg, #1E40AF 0%, #2563EB 55%, #0284C7 100%);
-    --blue-btn-gradient: linear-gradient(95deg, #2563EB 0%, #1D4ED8 100%);
+    --accent: #1E40AF;
+    --accent-hover: #1E3A8A;
+    --accent-soft: #EFF6FF;
+    --accent-text: #1E40AF;
 
-    --status-ok: #16A34A;
-    --status-ok-soft: rgba(22, 163, 74, 0.12);
-    --status-err: #DC2626;
-    --status-err-soft: rgba(220, 38, 38, 0.1);
+    /* Compatibility aliases for projects.css */
+    --blue-deep: #1E3A8A;
+    --blue-primary: #1E40AF;
+    --blue-bright: #1E40AF;
+    --blue-light: #1E40AF;
+    --blue-soft: #EFF6FF;
+    --blue-glow: transparent;
+    --blue-role-gradient: none;
+    --blue-btn-gradient: #1E40AF;
 
-    --ring-track: #E2E8F0;
-
-    --shadow-card: 0 12px 30px -10px rgba(15, 23, 42, 0.08);
-    --shadow-modal: 0 24px 60px -12px rgba(15, 23, 42, 0.25);
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --shadow-modal: 0 20px 50px rgba(0, 0, 0, 0.22);
 }
 
-:root {
-    --font-sans: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+[data-theme="dark"] {
+    --bg-canvas: #141416;
+    --bg-surface: #1C1C1F;
+    --bg-surface-2: #242428;
+    --bg-elevated: #27272C;
+    --bg-header: rgba(20, 20, 22, 0.92);
+    --bg-footer: #18181B;
+    --bg-backdrop: rgba(0, 0, 0, 0.72);
 
-    --container-max: 1220px;
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 20px;
-    --radius-xl: 24px;
+    --text-white: #F4F4F5;
+    --text-primary: #E4E4E7;
+    --text-secondary: #A1A1AA;
+    --text-muted: #71717A;
+    --text-on-accent: #FFFFFF;
 
-    --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+    --border-subtle: #27272A;
+    --border-muted: #3F3F46;
+    --border-outline: #52525B;
+
+    --accent: #3B82F6;
+    --accent-hover: #2563EB;
+    --accent-soft: rgba(59, 130, 246, 0.12);
+    --accent-text: #60A5FA;
+
+    /* Compatibility aliases for projects.css */
+    --blue-deep: #2563EB;
+    --blue-primary: #3B82F6;
+    --blue-bright: #60A5FA;
+    --blue-light: #60A5FA;
+    --blue-soft: rgba(59, 130, 246, 0.12);
+    --blue-glow: transparent;
+    --blue-role-gradient: none;
+    --blue-btn-gradient: #2563EB;
+
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.25);
+    --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.65);
 }
