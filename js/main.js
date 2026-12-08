@@ -217,7 +217,7 @@ document.addEventListener('DOMContentLoaded', () => {
         netvision: {
             cat: 'Network Security & Full Stack',
             title: 'NetVision — Real-Time Network Traffic & Intelligence Dashboard',
-            desc: 'A live packet-inspection and network intelligence platform powered by TShark. Discovers active LAN devices, inspects transport protocols, and resolves host domains via DNS and TLS SNI telemetry with instant Socket.IO streaming.',
+            desc: 'A real-time network traffic analysis platform that captures live packet streams via TShark, discovers connected devices, inspects protocols, and resolves host domains using DNS and TLS SNI telemetry with instant Socket.IO dashboard streaming.',
             mediaType: 'image',
             src: 'res/project_images/nv.png',
             chips: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'Socket.IO', 'TShark', 'Python'],
@@ -227,42 +227,42 @@ document.addEventListener('DOMContentLoaded', () => {
         vital: {
             cat: 'Embedded Biomedical & TinyML',
             title: 'Edge AI Wearable Health Monitor (Vital Monitoring System)',
-            desc: 'An ESP32-S3 wearable biomedical rig capturing ECG waveforms, optical pulse oximetry, skin temperature, and motion. Runs on-device TinyML cardiac arrhythmia inference and streams live telemetry over BLE GATT to a FastAPI WebSocket dashboard.',
+            desc: 'An ESP32-S3 wearable biomedical system capturing ECG, optical pulse, skin temperature, and motion. Features on-edge TinyML inference models for cardiac arrhythmia and stress classification, streaming live telemetry over Bluetooth Low Energy (BLE) to a FastAPI WebSocket dashboard.',
             mediaType: 'image',
             src: 'res/project_images/vm/s1.jpeg',
-            chips: ['ESP32-S3', 'TinyML / Edge AI', 'BLE GATT', 'FastAPI', 'WebSockets', 'React', 'Embedded C++'],
+            chips: ['ESP32-S3', 'TinyML / Edge AI', 'BLE', 'FastAPI', 'WebSockets', 'React', 'Embedded C++'],
             repo: 'https://github.com/sangrechy/college_coe_project_vital_monitoring_system',
             vault: 'projects.html#vital-monitoring'
         },
         chargelink: {
             cat: 'Power Electronics & BLE Mobile',
             title: 'ChargeLink — Smart Bypass Charger & Hardware Telemetry Station',
-            desc: 'An inline smart power management box built around ESP32, INA219 shunt current/voltage sensors, and optocoupled relay stages. Profiles CC/CV charging curves, enforces battery-health cutoff thresholds, and streams live wattage telemetry to a custom Flutter mobile app.',
+            desc: 'An inline smart power management box designed around ESP32 and INA219 current/voltage sensors to analyze fast-charging handshakes, negotiate optimal cross-brand power delivery profiles, protect battery health with relay cutoff thresholds, and stream live telemetry to a custom Flutter mobile app over BLE GATT.',
             mediaType: 'image',
             src: 'res/project_images/cl/i1.jpg',
-            chips: ['ESP32', 'Flutter', 'Dart', 'BLE GATT', 'INA219 Shunt', 'Power Electronics', 'C++'],
+            chips: ['ESP32', 'Flutter', 'Dart', 'BLE GATT', 'INA219 Sensor', 'Power Electronics', 'C++'],
             repo: 'https://github.com/sangrechy/college_project_charge_link',
             vault: 'projects.html#chargelink'
         },
         flood: {
             cat: 'IoT Sensors & Machine Learning',
             title: 'Road-Mounted IoT Flood Monitoring & Prediction System',
-            desc: 'Autonomous roadside ESP32 telemetry enclosure pairing ultrasonic water-depth transducers and rain gauges with Scikit-Learn forecasting models to classify flood severity and broadcast real-time alerts.',
+            desc: 'An autonomous IoT system deployed on roadsides that monitors rainfall and rising water levels via ESP32. Sensor data streams into pre-trained machine learning forecasting models (depth forecast & flood severity classification), broadcasting live predictions and alert notifications to a real-time web portal.',
             mediaType: 'video',
             src: 'res/project_images/fp/v1.mp4',
             poster: 'res/project_images/fp/i1.jpg',
-            chips: ['ESP32', 'Scikit-Learn', 'Python', 'Node.js', 'Express', 'Ultrasonic & Rain Sensors'],
+            chips: ['ESP32', 'Machine Learning', 'Scikit-Learn', 'Python', 'Node.js', 'Express', 'Ultrasonic & Rain Sensors'],
             repo: 'https://github.com/sangrechy/college_project_road_mounted_flood_prediction_system',
             vault: 'projects.html#flood-prediction'
         },
         petlink: {
             cat: 'Robotics & Computer Vision',
-            title: 'PetLink — Dual-ESP32 Vision Companion Rover',
-            desc: 'An autonomous 4WD companion rover integrating dual ESP32 microcontrollers, a 2-axis servo pan/tilt camera turret, and a Python OpenCV tracking pipeline for responsive real-time person following.',
+            title: 'PetLink — AI Companion Robotic Rover',
+            desc: 'An autonomous robotic pet platform built upon a 4WD chassis with dual ESP32 microcontrollers, a 2-axis Pan/Tilt camera gimbal, and Python web control stream. Designed as an experimental testbed for real-time person tracking, responsive computer vision behaviors, and interactive companion robotics.',
             mediaType: 'video',
             src: 'res/project_images/pl/v1.mp4',
             poster: 'res/project_images/pl/i1.jpg',
-            chips: ['Dual ESP32', '4WD Chassis', '2-Axis Gimbal', 'Python', 'OpenCV', 'MJPEG Stream'],
+            chips: ['Dual ESP32', '4WD Rover Chassis', 'Pan/Tilt Gimbal', 'Python', 'OpenCV', 'WebRTC / MJPEG', 'Motor Drivers'],
             repo: 'https://github.com/sangrechy/project_pet_link',
             vault: 'projects.html#petlink'
         }
