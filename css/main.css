@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MITHUN — SIMPLE PERSONAL SITE
+   MITHUN — CLEAN EDITORIAL PERSONAL SITE
    Paper & Ink (Light) / Flat Carbon (Dark)
    ========================================================================== */
 
@@ -31,7 +31,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 .container {
     width: 100%;
-    max-width: 1040px;
+    max-width: 980px;
     margin: 0 auto;
     padding: 0 24px;
 }
@@ -43,22 +43,15 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 /* ==========================================================================
-   BUTTONS & CARDS
+   BUTTONS
    ========================================================================== */
-.card {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: 12px;
-    box-shadow: var(--shadow-card);
-}
-
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     padding: 10px 18px;
-    border-radius: 8px;
+    border-radius: 7px;
     font-size: 0.9rem;
     font-weight: 500;
     transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
@@ -79,22 +72,20 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .btn-outline {
-    background: var(--bg-surface);
+    background: transparent;
     border: 1px solid var(--border-muted);
     color: var(--text-primary);
 }
 
 .btn-outline:hover {
-    border-color: var(--border-outline);
-    background: var(--bg-surface-2);
+    border-color: var(--text-primary);
 }
 
 .social-circle-btn {
     width: 38px;
     height: 38px;
-    border-radius: 8px;
+    border-radius: 7px;
     border: 1px solid var(--border-subtle);
-    background: var(--bg-surface);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -150,7 +141,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     justify-content: center;
     pointer-events: auto;
     cursor: grab;
-    box-shadow: var(--shadow-card);
     touch-action: none;
 }
 
@@ -180,7 +170,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     position: sticky;
     top: 0;
     z-index: 50;
-    height: 64px;
+    height: 62px;
     background: var(--bg-header);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -219,7 +209,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 .nav-item:hover {
     color: var(--text-white);
-    background: var(--bg-surface-2);
 }
 
 .nav-item.active {
@@ -236,9 +225,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .theme-icon-btn {
     width: 36px;
     height: 36px;
-    border-radius: 8px;
+    border-radius: 7px;
     border: 1px solid var(--border-subtle);
-    background: var(--bg-surface);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -264,14 +252,14 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
    HERO
    ========================================================================== */
 .hero-section {
-    padding: 64px 0 56px;
+    padding: 68px 0 60px;
     border-bottom: 1px solid var(--border-subtle);
 }
 
 .hero-grid {
     display: grid;
-    grid-template-columns: 1.3fr 0.7fr;
-    gap: 40px;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 36px;
     align-items: center;
 }
 
@@ -283,7 +271,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .hero-name {
-    font-size: clamp(2.1rem, 4vw, 2.9rem);
+    font-size: clamp(2.2rem, 4vw, 3rem);
     font-weight: 700;
     letter-spacing: -0.03em;
     line-height: 1.12;
@@ -292,7 +280,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .hero-role {
-    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
     font-weight: 600;
     color: var(--accent-text);
     margin-bottom: 8px;
@@ -323,22 +311,9 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     justify-content: flex-end;
 }
 
-.hero-frame {
-    width: 100%;
-    max-width: 300px;
-    aspect-ratio: 1 / 1;
-    border-radius: 16px;
-    border: 1px solid var(--border-subtle);
-    background: var(--bg-surface);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-}
-
-.hero-frame img {
-    width: 86%;
-    height: 86%;
+.hero-jane-img {
+    width: 240px;
+    height: 240px;
     object-fit: contain;
 }
 
@@ -346,16 +321,16 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
    SECTIONS
    ========================================================================== */
 .section-block {
-    padding: 64px 0;
+    padding: 60px 0;
     border-bottom: 1px solid var(--border-subtle);
 }
 
 .section-head {
-    margin-bottom: 24px;
+    margin-bottom: 28px;
 }
 
 .section-title {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--text-white);
@@ -372,36 +347,34 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 /* ==========================================================================
-   ABOUT ME
+   ABOUT ME (Clean Unboxed Editorial Layout)
    ========================================================================== */
-.about-grid {
+.about-layout {
     display: grid;
     grid-template-columns: 1.45fr 1fr;
-    gap: 18px;
+    gap: 40px;
     align-items: start;
 }
 
-.about-bio {
-    padding: 24px 26px;
+.about-prose {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    font-size: 0.95rem;
-    line-height: 1.7;
+    gap: 16px;
+    font-size: 0.96rem;
+    line-height: 1.75;
     color: var(--text-primary);
+    max-width: 62ch;
 }
 
-.about-side {
+.about-meta {
+    border-left: 2px solid var(--border-subtle);
+    padding-left: 24px;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 28px;
 }
 
-.about-side .card {
-    padding: 20px 22px;
-}
-
-.card-label {
+.meta-label {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.74rem;
     font-weight: 500;
@@ -421,7 +394,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .edu-degree {
     font-size: 0.9rem;
     color: var(--text-secondary);
-    margin-bottom: 6px;
+    margin-bottom: 4px;
 }
 
 .edu-years {
@@ -452,33 +425,34 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 .milestone-val {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 600;
     color: var(--accent-text);
     white-space: nowrap;
 }
 
 .milestone-desc {
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     color: var(--text-secondary);
     text-align: right;
 }
 
 /* ==========================================================================
-   TECHNICAL SKILLS
+   TECHNICAL SKILLS (Clean Typographic Columns)
    ========================================================================== */
-.skills-grid {
+.skills-columns {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+    gap: 28px 32px;
 }
 
-.skill-card {
-    padding: 20px 22px;
+.skill-block {
+    padding-top: 16px;
+    border-top: 1px solid var(--border-subtle);
 }
 
 .skill-name {
-    font-size: 0.96rem;
+    font-size: 0.95rem;
     font-weight: 600;
     color: var(--text-white);
     margin-bottom: 8px;
@@ -486,12 +460,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 .skill-items {
     font-size: 0.88rem;
-    line-height: 1.6;
+    line-height: 1.65;
     color: var(--text-secondary);
 }
 
 /* ==========================================================================
-   PROJECTS
+   PROJECTS (Clean 5-Row Editorial List)
    ========================================================================== */
 .projects-header-row {
     display: flex;
@@ -502,8 +476,25 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     margin-bottom: 24px;
 }
 
-.projects-header-row .section-title {
+.projects-title-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.projects-title-wrap .section-title {
     margin-bottom: 0;
+}
+
+.gallery-text-link {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--accent-text);
+}
+
+.gallery-text-link:hover {
+    text-decoration: underline;
 }
 
 .filter-bar {
@@ -516,7 +507,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     padding: 6px 12px;
     border-radius: 6px;
     border: 1px solid var(--border-subtle);
-    background: var(--bg-surface);
     font-size: 0.83rem;
     font-weight: 500;
     color: var(--text-secondary);
@@ -533,49 +523,50 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     color: var(--text-on-accent);
 }
 
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-}
-
-.proj-card {
-    overflow: hidden;
+.projects-list {
     display: flex;
     flex-direction: column;
+}
+
+.proj-row {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 28px;
+    padding: 24px 0;
+    border-top: 1px solid var(--border-subtle);
     cursor: pointer;
-    transition: border-color 0.15s ease;
+    align-items: center;
 }
 
-.proj-card:hover {
-    border-color: var(--accent);
-}
-
-.proj-card.hidden {
-    display: none;
-}
-
-.proj-media {
-    background: var(--bg-surface-2);
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
+.proj-row:last-child {
     border-bottom: 1px solid var(--border-subtle);
 }
 
-.proj-media img {
+.proj-row.hidden {
+    display: none;
+}
+
+.proj-thumb {
+    aspect-ratio: 16 / 10;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface-2);
+}
+
+.proj-thumb img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.25s ease;
 }
 
-.proj-body {
-    padding: 20px 22px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
+.proj-row:hover .proj-thumb img {
+    transform: scale(1.03);
 }
 
 .proj-cat {
+    display: inline-block;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.74rem;
     color: var(--accent-text);
@@ -583,19 +574,22 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .proj-title {
-    font-size: 1.05rem;
+    font-size: 1.08rem;
     font-weight: 600;
     color: var(--text-white);
     line-height: 1.35;
     margin-bottom: 8px;
 }
 
+.proj-row:hover .proj-title {
+    color: var(--accent-text);
+}
+
 .proj-summary {
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     color: var(--text-secondary);
-    line-height: 1.55;
-    margin-bottom: 14px;
-    flex: 1;
+    line-height: 1.6;
+    margin-bottom: 12px;
 }
 
 .proj-chips {
@@ -608,16 +602,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.72rem;
     padding: 3px 8px;
-    border-radius: 5px;
+    border-radius: 4px;
     background: var(--bg-surface-2);
     border: 1px solid var(--border-subtle);
     color: var(--text-secondary);
-}
-
-.gallery-link-text {
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--accent-text);
 }
 
 /* ==========================================================================
@@ -709,7 +697,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     max-width: 880px;
     background: var(--bg-surface);
     border: 1px solid var(--border-muted);
-    border-radius: 14px;
+    border-radius: 12px;
     box-shadow: var(--shadow-modal);
     overflow: hidden;
 }
@@ -810,12 +798,19 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
    ========================================================================== */
 @media (max-width: 960px) {
     .hero-grid,
-    .about-grid,
+    .about-layout,
     .proj-modal-body {
         grid-template-columns: 1fr;
     }
 
-    .skills-grid {
+    .about-meta {
+        border-left: none;
+        padding-left: 0;
+        border-top: 1px solid var(--border-subtle);
+        padding-top: 24px;
+    }
+
+    .skills-columns {
         grid-template-columns: repeat(2, 1fr);
     }
 
@@ -823,18 +818,19 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
         justify-content: flex-start;
     }
 
-    .hero-frame {
-        max-width: 240px;
+    .hero-jane-img {
+        width: 190px;
+        height: 190px;
     }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 680px) {
     .primary-nav {
         display: none;
     }
 
-    .skills-grid,
-    .projects-grid {
+    .skills-columns,
+    .proj-row {
         grid-template-columns: 1fr;
     }
 

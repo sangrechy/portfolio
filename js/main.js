@@ -26,10 +26,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const valid = theme === 'dark' ? 'dark' : 'light';
         htmlEl.setAttribute('data-theme', valid);
         try { localStorage.setItem(THEME_STORAGE_KEY, valid); } catch (e) {}
-
-        if (heroJane) {
-            heroJane.src = valid === 'dark' ? 'res/chibi_jane/work.png' : 'res/chibi_jane/day.png';
-        }
     }
 
     let initialTheme = 'light';
