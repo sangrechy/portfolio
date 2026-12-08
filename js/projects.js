@@ -10,27 +10,18 @@ document.addEventListener('DOMContentLoaded', () => {
     'use strict';
 
     const htmlEl = document.documentElement;
-    const THEME_STORAGE_KEY = 'portfolio_theme_blue';
+    const THEME_STORAGE_KEY = 'portfolio_theme_v3';
 
     // 1. Theme Synchronization
     const themeBtn = document.getElementById('vault-theme-toggle');
-    const themeJane = document.getElementById('vault-theme-jane');
-    const themeLabel = document.getElementById('vault-theme-label');
 
     function applyTheme(theme) {
-        const valid = theme === 'light' ? 'light' : 'dark';
+        const valid = theme === 'dark' ? 'dark' : 'light';
         htmlEl.setAttribute('data-theme', valid);
         try { localStorage.setItem(THEME_STORAGE_KEY, valid); } catch (e) {}
-
-        if (themeJane) {
-            themeJane.src = valid === 'dark' ? 'res/chibi_jane/night.png' : 'res/chibi_jane/day.png';
-        }
-        if (themeLabel) {
-            themeLabel.textContent = valid === 'dark' ? 'Dark' : 'Light';
-        }
     }
 
-    let initialTheme = 'dark';
+    let initialTheme = 'light';
     try {
         const stored = localStorage.getItem(THEME_STORAGE_KEY);
         if (stored === 'dark' || stored === 'light') initialTheme = stored;

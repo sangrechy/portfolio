@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Engineering Vault &amp; Hardware Catalog — S. T. Mithun</title>
-    <meta name="description" content="Complete engineering media catalog of hardware prototypes, PCB layouts, embedded IoT telemetry, mobile screens, and live video runs by S. T. Mithun.">
+    <title>Project Gallery — Mithun</title>
+    <meta name="description" content="Project screenshots, prototypes, and demo videos by Mithun.">
 
     <script>
         (function () {
             try {
                 var q = new URLSearchParams(window.location.search).get('theme');
-                var saved = (q === 'dark' || q === 'light') ? q : localStorage.getItem('portfolio_theme_blue');
-                var theme = (saved === 'dark' || saved === 'light') ? saved : 'dark';
-                if (q === 'dark' || q === 'light') localStorage.setItem('portfolio_theme_blue', theme);
+                var saved = (q === 'dark' || q === 'light') ? q : localStorage.getItem('portfolio_theme_v3');
+                var theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
+                if (q === 'dark' || q === 'light') localStorage.setItem('portfolio_theme_v3', theme);
                 document.documentElement.setAttribute('data-theme', theme);
             } catch (e) {}
         })();
@@ -20,58 +20,57 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/tokens.css">
     <link rel="stylesheet" href="css/projects.css">
 </head>
 <body>
 
-    <!-- =====================================================================
-         STICKY VAULT INSTRUMENT HEADER
-         ===================================================================== -->
-    <header class="vault-header">
-        <div class="vault-header-inner">
-            <div class="vault-back-cluster">
-                <a href="index.html#portfolio" class="back-link-btn">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-                    <span>Back to Portfolio</span>
-                </a>
-                <span class="vault-crumb">MITHUN // MEDIA VAULT</span>
-            </div>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html#home" class="brand-wordmark">Mithun</a>
 
-            <button type="button" id="vault-theme-toggle" class="theme-switch-btn" aria-label="Switch color theme">
-                <img src="res/chibi_jane/night.png" alt="" id="vault-theme-jane" class="theme-jane-thumb">
-                <span class="theme-mode-label" id="vault-theme-label">Dark</span>
-            </button>
+            <nav class="primary-nav" aria-label="Main Navigation">
+                <a href="index.html#home" class="nav-item">Home</a>
+                <a href="index.html#about" class="nav-item">About</a>
+                <a href="index.html#services" class="nav-item">Skills</a>
+                <a href="index.html#portfolio" class="nav-item">Projects</a>
+                <a href="projects.html" class="nav-item active">Gallery</a>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" id="vault-theme-toggle" class="theme-icon-btn" title="Switch theme" aria-label="Switch theme">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+                <a href="mailto:stmithun.cse2024@citchennai.net" class="btn btn-primary btn-sm">Hire Me</a>
+            </div>
         </div>
     </header>
 
-    <!-- =====================================================================
-         MAIN ARCHITECTURAL VAULT SHELL
-         ===================================================================== -->
-    <main class="vault-shell">
+    <main class="container vault-shell">
 
-        <!-- Hero Section -->
         <section class="vault-hero">
-            <div class="vault-eyebrow">ARCHIVE &amp; TECHNICAL DOCUMENTATION</div>
-            <h1 class="vault-title">
-                Hardware prototypes, firmware rigs &amp; <span class="serif-italic">software interfaces</span>.
-            </h1>
+            <h1 class="vault-title">Project Gallery</h1>
             <p class="vault-subtitle">
-                Complete visual documentation of physical IoT assemblies, PCB power stages, biomedical sensor harnesses, real-time telemetry dashboards, and live hardware test runs.
+                Screenshots, prototype photos, and demo videos across each project.
             </p>
         </section>
 
-        <!-- Sticky System Filter Bar -->
-        <nav class="vault-filter-bar" aria-label="Filter engineering vault">
+        <nav class="vault-filter-bar" aria-label="Filter project gallery">
             <div class="filter-pill-group">
-                <button type="button" class="filter-pill active" data-system="all">All Systems</button>
-                <button type="button" class="filter-pill" data-system="netvision">01 · NetVision</button>
-                <button type="button" class="filter-pill" data-system="vital-monitoring">02 · Vital Monitor</button>
-                <button type="button" class="filter-pill" data-system="chargelink">03 · ChargeLink</button>
-                <button type="button" class="filter-pill" data-system="flood-prediction">04 · Flood Prediction</button>
-                <button type="button" class="filter-pill" data-system="petlink">05 · PetLink Rover</button>
+                <button type="button" class="filter-pill active" data-system="all">All Projects</button>
+                <button type="button" class="filter-pill" data-system="netvision">NetVision</button>
+                <button type="button" class="filter-pill" data-system="vital-monitoring">Vital Monitor</button>
+                <button type="button" class="filter-pill" data-system="chargelink">ChargeLink</button>
+                <button type="button" class="filter-pill" data-system="flood-prediction">Flood Prediction</button>
+                <button type="button" class="filter-pill" data-system="petlink">PetLink</button>
             </div>
         </nav>
 
