@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const hangingRail = document.getElementById('hanging-rail');
     const hangingThumb = document.getElementById('hanging-thumb');
     const navItems = document.querySelectorAll('.primary-nav .nav-item[data-section]');
-    const sections = ['home', 'about', 'services', 'portfolio']
+    const sections = ['home', 'about', 'services', 'portfolio', 'certificates']
         .map(id => document.getElementById(id))
         .filter(Boolean);
 
