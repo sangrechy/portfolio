@@ -255,7 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function closeProjectModal() {
         if (!projModal) return;
-        projModal.classList.add('hidden');
+        projModal.setAttribute('hidden', '');
         projModal.setAttribute('aria-hidden', 'true');
         if (projModalStage) {
             const vid = projModalStage.querySelector('video');
@@ -263,19 +263,20 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    document.querySelectorAll('.pf-card[data-proj-key]').forEach(card => {
+    document.querySelectorAll('[data-close-proj]').forEach(btn => {
+        btn.addEventListener('click', closeProjectModal);
+    });
+
+    document.querySelectorAll('.proj-card[data-proj-key]').forEach(card => {
         card.addEventListener('click', () => {
             const key = card.getAttribute('data-proj-key');
             const info = PROJECT_DATA[key];
             if (!info || !projModal) return;
 
             if (projModalStage) {
-                const mediaHtml = info.mediaType === 'video'
+                projModalStage.innerHTML = info.mediaType === 'video'
                     ? `<video src="${info.src}" poster="${info.poster || ''}" controls autoplay playsinline></video>`
                     : `<img src="${info.src}" alt="${info.title}">`;
-                projModalStage.innerHTML = `${mediaHtml}<button type="button" id="proj-modal-close-dyn" class="proj-modal-close" aria-label="Close">&times;</button>`;
-                const closeDyn = document.getElementById('proj-modal-close-dyn');
-                if (closeDyn) closeDyn.addEventListener('click', closeProjectModal);
             }
 
             if (projModalCat) projModalCat.textContent = info.cat;
@@ -287,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (projModalRepo) projModalRepo.href = info.repo;
             if (projModalVault) projModalVault.href = info.vault;
 
-            projModal.classList.remove('hidden');
+            projModal.removeAttribute('hidden');
             projModal.setAttribute('aria-hidden', 'false');
         });
     });
