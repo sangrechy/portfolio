@@ -609,8 +609,19 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 /* ==========================================================================
-   CERTIFICATES
+   EDUCATION & CERTIFICATES & GITHUB
    ========================================================================== */
+.edu-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px 0;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
 .cert-list {
     display: flex;
     flex-wrap: wrap;
@@ -619,13 +630,59 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .cert-badge-wrap {
-    padding: 16px;
-    border: 1px solid var(--border-subtle);
-    border-radius: 10px;
-    background: #FFFFFF;
+    padding: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: transparent;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+}
+
+.github-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.github-head .section-title {
+    margin-bottom: 6px;
+}
+
+.inline-link {
+    color: var(--accent-text);
+}
+
+.inline-link:hover {
+    text-decoration: underline;
+}
+
+.repo-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.repo-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-top: 1px solid var(--border-subtle);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88rem;
+    color: var(--text-primary);
+    transition: color 0.15s ease;
+}
+
+.repo-row:last-child {
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.repo-row:hover {
+    color: var(--accent-text);
 }
 
 /* ==========================================================================

@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const hangingRail = document.getElementById('hanging-rail');
     const hangingThumb = document.getElementById('hanging-thumb');
     const navItems = document.querySelectorAll('.primary-nav .nav-item[data-section]');
-    const sections = ['home', 'about', 'services', 'portfolio', 'certificates']
+    const sections = ['home', 'about', 'education', 'services', 'certificates', 'portfolio', 'github']
         .map(id => document.getElementById(id))
         .filter(Boolean);
 
@@ -80,6 +80,19 @@ document.addEventListener('DOMContentLoaded', () => {
         if (window.portfolioSprites.clinging) window.portfolioSprites.clinging.start();
         if (window.portfolioSprites.bye) window.portfolioSprites.bye.start();
     }
+
+    function setActiveNav(sectionId) {
+        navItems.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('data-section') === sectionId);
+        });
+    }
+
+    navItems.forEach(link => {
+        link.addEventListener('click', () => {
+            const target = link.getAttribute('data-section');
+            if (target) setActiveNav(target);
+        });
+    });
 
     function syncScrollCompanions() {
         const scrollTop = window.scrollY;
@@ -93,13 +106,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         let currentSectionId = 'home';
-        const triggerOffset = scrollTop + 200;
-        sections.forEach(sec => {
-            if (sec.offsetTop <= triggerOffset) currentSectionId = sec.id;
-        });
-        navItems.forEach(link => {
-            link.classList.toggle('active', link.getAttribute('data-section') === currentSectionId);
-        });
+        if (scrollTop + window.innerHeight >= document.documentElement.scrollHeight - 24 && sections.length) {
+            currentSectionId = sections[sections.length - 1].id;
+        } else {
+            const triggerOffset = scrollTop + Math.min(260, window.innerHeight * 0.35);
+            sections.forEach(sec => {
+                if (sec.offsetTop <= triggerOffset) currentSectionId = sec.id;
+            });
+        }
+        setActiveNav(currentSectionId);
     }
 
     syncScrollCompanions();
