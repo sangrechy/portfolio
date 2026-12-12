@@ -13,6 +13,8 @@ html {
     scroll-behavior: smooth;
     scroll-padding-top: 80px;
     background-color: var(--bg-canvas);
+    overflow-x: clip;
+    max-width: 100%;
 }
 
 body {
@@ -21,7 +23,8 @@ body {
     color: var(--text-primary);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -630,18 +633,72 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .cert-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 24px;
-    align-items: flex-start;
+    gap: 18px;
+    align-items: stretch;
 }
 
-.cert-badge-wrap {
-    padding: 0;
-    border-radius: 8px;
-    overflow: hidden;
-    background: transparent;
-    display: inline-flex;
+.cert-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 22px;
+    border-radius: 10px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+    max-width: 100%;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.cert-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+}
+
+.cert-badge-img {
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+    display: flex;
     align-items: center;
     justify-content: center;
+}
+
+.cert-badge-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.cert-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.cert-issuer {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+}
+
+.cert-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-white);
+    line-height: 1.3;
+}
+
+.cert-verify {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--accent-text);
+    margin-top: 2px;
+}
+
+.cert-card:hover .cert-verify {
+    text-decoration: underline;
 }
 
 .github-head {
@@ -668,18 +725,36 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .repo-list {
     display: flex;
     flex-direction: column;
+    width: 100%;
+    min-width: 0;
 }
 
 .repo-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     padding: 14px 0;
     border-top: 1px solid var(--border-subtle);
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.88rem;
     color: var(--text-primary);
     transition: color 0.15s ease;
+}
+
+.repo-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.repo-arrow {
+    flex-shrink: 0;
 }
 
 .repo-row:last-child {
@@ -907,6 +982,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 @media (max-width: 680px) {
+    .container {
+        padding: 0 18px;
+    }
+
     .primary-nav {
         display: none;
     }
@@ -914,6 +993,18 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     .skills-columns,
     .proj-row {
         grid-template-columns: 1fr;
+    }
+
+    .hero-copy,
+    .about-prose,
+    .proj-info,
+    .github-head > div {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .repo-row {
+        font-size: 0.8rem;
     }
 
     .hero-section {

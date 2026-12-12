@@ -12,6 +12,8 @@ html {
     scroll-behavior: smooth;
     scroll-padding-top: 80px;
     background-color: var(--bg-canvas);
+    overflow-x: clip;
+    max-width: 100%;
 }
 
 body {
@@ -20,7 +22,8 @@ body {
     color: var(--text-primary);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
