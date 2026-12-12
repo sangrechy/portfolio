@@ -70,6 +70,8 @@
             <div class="filter-pill-group">
                 <button type="button" class="filter-pill active" data-system="all">All Projects</button>
                 <button type="button" class="filter-pill" data-system="netvision">NetVision</button>
+                <button type="button" class="filter-pill" data-system="gmc-portal">GMC Portal</button>
+                <button type="button" class="filter-pill" data-system="dev-life">Dev Life</button>
                 <button type="button" class="filter-pill" data-system="vital-monitoring">Vital Monitor</button>
                 <button type="button" class="filter-pill" data-system="chargelink">ChargeLink</button>
                 <button type="button" class="filter-pill" data-system="flood-prediction">Flood Prediction</button>
@@ -89,7 +91,7 @@
                     </div>
                     <h2 class="vault-proj-title">NetVision — Real-Time Network Traffic &amp; Intelligence Dashboard</h2>
                     <p class="vault-proj-desc">
-                        A real-time network traffic analysis platform that captures live packet streams via TShark, discovers connected devices, inspects protocols, and resolves host domains using DNS and TLS SNI telemetry with instant Socket.IO dashboard streaming.
+                        A real-time network traffic analysis platform (v1 &amp; v2) that captures live packet streams via TShark, discovers connected devices, inspects protocols, and resolves host domains using DNS and TLS SNI telemetry with instant Socket.IO dashboard streaming.
                     </p>
                     <div class="vault-chip-row">
                         <span class="vault-chip">React</span>
@@ -108,28 +110,284 @@
             </div>
 
             <div class="plate-grid">
-                <article class="media-plate" data-kind="ui" data-media-type="image" data-src="res/project_images/nv.png" data-title="NetVision Live Traffic Console" data-desc="Real-time network traffic streaming interface displaying protocol distribution, active host discovery, and bandwidth telemetry.">
+                <article class="media-plate" data-kind="ui" data-media-type="image" data-src="res/project_images/nv.png" data-title="NetVision v1 — Live Traffic Console" data-desc="Version 1 real-time network traffic streaming interface displaying protocol distribution, active host discovery, and bandwidth telemetry.">
                     <div class="plate-stage">
-                        <img src="res/project_images/nv.png" alt="NetVision Live Dashboard" loading="lazy">
-                        <span class="plate-kind-tag">Dashboard</span>
+                        <img src="res/project_images/nv.png" alt="NetVision v1 Live Dashboard" loading="lazy">
+                        <span class="plate-kind-tag">v1 &middot; Dashboard</span>
                         <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
                     </div>
                     <div class="plate-meta">
-                        <div class="plate-title">Live Traffic &amp; Intelligence Console</div>
-                        <div class="plate-caption">Real-time packet visualization, TLS SNI host resolution, and protocol breakdown.</div>
+                        <div class="plate-title">v1 — Live Traffic &amp; Intelligence Console</div>
+                        <div class="plate-caption">Original v1 packet visualization, TLS SNI host resolution, and protocol breakdown.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="ui" data-media-type="image" data-src="res/project_images/nv/v2-dashboard-dark.png" data-title="NetVision v2 — Overview Dashboard (Dark)" data-desc="Version 2 redesigned dark-mode network intelligence dashboard with live throughput charts, protocol breakdown, and active session telemetry.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/nv/v2-dashboard-dark.png" alt="NetVision v2 Dark Dashboard" loading="lazy">
+                        <span class="plate-kind-tag">v2 &middot; Dark UI</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">v2 — Overview Dashboard (Dark)</div>
+                        <div class="plate-caption">Redesigned v2 dark theme with real-time throughput metrics and protocol analytics.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="ui" data-media-type="image" data-src="res/project_images/nv/v2-dashboard-light.png" data-title="NetVision v2 — Overview Dashboard (Light)" data-desc="Version 2 light-mode overview dashboard providing high-contrast network telemetry and bandwidth insights.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/nv/v2-dashboard-light.png" alt="NetVision v2 Light Dashboard" loading="lazy">
+                        <span class="plate-kind-tag">v2 &middot; Light UI</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">v2 — Overview Dashboard (Light)</div>
+                        <div class="plate-caption">Clean v2 light mode view for daylight monitoring and network diagnostics.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="ui" data-media-type="image" data-src="res/project_images/nv/v2-apps-devices.png" data-title="NetVision v2 — Connected Devices &amp; Apps" data-desc="Version 2 device discovery and application attribution view mapping hotspot clients to resolved domains and active services.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/nv/v2-apps-devices.png" alt="NetVision v2 Apps and Devices" loading="lazy">
+                        <span class="plate-kind-tag">v2 &middot; Devices</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">v2 — Connected Devices &amp; App Attribution</div>
+                        <div class="plate-caption">Discovered hotspot clients with per-device bandwidth and identified applications.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="ui" data-media-type="image" data-src="res/project_images/nv/v2-live-traffic.png" data-title="NetVision v2 — Live Traffic Stream" data-desc="Version 2 real-time packet and flow stream inspector showing live DNS queries, TLS SNI endpoints, and upload/download rates.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/nv/v2-live-traffic.png" alt="NetVision v2 Live Traffic" loading="lazy">
+                        <span class="plate-kind-tag">v2 &middot; Live Feed</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">v2 — Live Traffic Inspector</div>
+                        <div class="plate-caption">Real-time packet flow stream with domain resolution and protocol inspection.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="ui" data-media-type="image" data-src="res/project_images/nv/v2-debug-console.png" data-title="NetVision v2 — Debug &amp; Telemetry Console" data-desc="Version 2 built-in diagnostic console for inspecting TShark capture pipelines, WebSocket events, and system telemetry logs.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/nv/v2-debug-console.png" alt="NetVision v2 Debug Console" loading="lazy">
+                        <span class="plate-kind-tag">v2 &middot; Console</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">v2 — Debug &amp; Diagnostics Console</div>
+                        <div class="plate-caption">Live TShark capture status, event logs, and packet pipeline diagnostics.</div>
                     </div>
                 </article>
             </div>
         </section>
 
         <!-- =================================================================
-             SYS 02: VITAL MONITORING SYSTEM
+             SYS 02: GMC THIRUVALLUR — STUDENT COUNCIL PORTAL
+             ================================================================= -->
+        <section class="vault-project-block" id="gmc-portal" data-system-id="gmc-portal">
+            <div class="vault-proj-head">
+                <div>
+                    <div class="proj-kicker-row">
+                        <span class="proj-num">SYS — 02</span>
+                        <span class="proj-cat">Serverless Full Stack &amp; Security</span>
+                    </div>
+                    <h2 class="vault-proj-title">GMC Thiruvallur — Student Council Feedback &amp; Communication Portal</h2>
+                    <p class="vault-proj-desc">
+                        A production serverless campus portal engineered to run strictly within free-tier quotas across Cloudflare Pages, Cloudflare Workers, and Firebase Spark. Features anonymous feedback with automated PII detection, ephemeral live chat with 2-way Telegram relay, Groq/Gemini AI triage, timing-safe auth, sliding-window IP rate limiting, schema-enforced Firestore rules, and a Council Executive Console.
+                    </p>
+                    <div class="vault-chip-row">
+                        <span class="vault-chip">React</span>
+                        <span class="vault-chip">Cloudflare Workers</span>
+                        <span class="vault-chip">Cloudflare Pages</span>
+                        <span class="vault-chip">Firebase Firestore</span>
+                        <span class="vault-chip">Firestore Rules</span>
+                        <span class="vault-chip">Telegram Bot API</span>
+                        <span class="vault-chip">Groq / Gemini AI</span>
+                    </div>
+                </div>
+                <div class="vault-proj-links">
+                    <a href="https://github.com/sangrechy/project_gmc_tiruvallur_feedback_app" target="_blank" rel="noopener" class="vault-btn primary">Source Repository &nearr;</a>
+                </div>
+            </div>
+
+            <div class="plate-grid">
+                <article class="media-plate" data-kind="ui" data-media-type="image" data-src="res/project_images/gmc/home-light.png" data-title="GMC Portal — Desktop Home (Light Mode)" data-desc="Clean light-mode desktop portal for students of Government Medical College, Thiruvallur with quick access to feedback, announcements, polls, and live chat.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/gmc/home-light.png" alt="GMC Portal Light Mode" loading="lazy">
+                        <span class="plate-kind-tag">Desktop &middot; Light</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Student Portal — Light Mode</div>
+                        <div class="plate-caption">Desktop landing hub with campus updates, anonymous feedback, and council tools.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="ui" data-media-type="image" data-src="res/project_images/gmc/home-dark.png" data-title="GMC Portal — Desktop Home (Dark Mode)" data-desc="Adaptive dark-mode interface of the GMC Thiruvallur Student Council Portal designed for low-light accessibility.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/gmc/home-dark.png" alt="GMC Portal Dark Mode" loading="lazy">
+                        <span class="plate-kind-tag">Desktop &middot; Dark</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Student Portal — Dark Mode</div>
+                        <div class="plate-caption">High-contrast dark theme synced with system preferences.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="ui" data-media-type="image" data-src="res/project_images/gmc/admin-dashboard.png" data-title="GMC Portal — Council Executive Console" data-desc="Role-protected administrative dashboard for triaging student feedback with AI summaries, managing polls, announcements, and moderating live chat sessions.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/gmc/admin-dashboard.png" alt="Council Admin Dashboard" loading="lazy">
+                        <span class="plate-kind-tag">Admin Console</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Council Executive Admin Console</div>
+                        <div class="plate-caption">Feedback triage, AI classification insights, and council moderation controls.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="ui" data-media-type="image" data-src="res/project_images/gmc/mobile-home.png" data-title="GMC Portal — Mobile Home Hub" data-desc="Mobile-first responsive layout optimized for on-campus smartphone access.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/gmc/mobile-home.png" alt="GMC Portal Mobile Home" class="contain-fit" loading="lazy">
+                        <span class="plate-kind-tag">Mobile &middot; Home</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Mobile Home Hub</div>
+                        <div class="plate-caption">Touch-friendly campus portal home screen designed for phones.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="ui" data-media-type="image" data-src="res/project_images/gmc/mobile-feedback.png" data-title="GMC Portal — Anonymous Feedback Submission" data-desc="Anonymous grievance and feedback submission flow with tracking IDs and automatic PII privacy filtering.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/gmc/mobile-feedback.png" alt="GMC Portal Mobile Feedback" class="contain-fit" loading="lazy">
+                        <span class="plate-kind-tag">Mobile &middot; Feedback</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Anonymous Feedback &amp; PII Filter</div>
+                        <div class="plate-caption">Privacy-first submission form with automatic identifying-info detection.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="ui" data-media-type="image" data-src="res/project_images/gmc/mobile-chat.png" data-title="GMC Portal — Ephemeral Live Chat" data-desc="Real-time ephemeral student-to-council chat backed by Firestore and 2-way Telegram bot relay.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/gmc/mobile-chat.png" alt="GMC Portal Mobile Chat" class="contain-fit" loading="lazy">
+                        <span class="plate-kind-tag">Mobile &middot; Live Chat</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Ephemeral Live Chat</div>
+                        <div class="plate-caption">Anonymous real-time council messaging with 2-way Telegram relay.</div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SYS 03: DEV LIFE — ANDROID DEVELOPER HUB
+             ================================================================= -->
+        <section class="vault-project-block" id="dev-life" data-system-id="dev-life">
+            <div class="vault-proj-head">
+                <div>
+                    <div class="proj-kicker-row">
+                        <span class="proj-num">SYS — 03</span>
+                        <span class="proj-cat">Native Android &amp; Widgets</span>
+                    </div>
+                    <h2 class="vault-proj-title">Dev Life — LeetCode, GitHub &amp; Notes Android Developer Hub</h2>
+                    <p class="vault-proj-desc">
+                        A native Android developer hub and home-screen widget suite built with Kotlin and Jetpack Compose. Features live LeetCode 3/4 circular gauges, GitHub activity radar &amp; 52-week heatmaps, an offline LeetCode problem bank with per-problem notes, a GitHub-backed hierarchical Notes Vault (Markdown editor, native PDF/DOCX viewer), and height-locked glassmorphic widgets powered by RemoteViews and WorkManager.
+                    </p>
+                    <div class="vault-chip-row">
+                        <span class="vault-chip">Kotlin</span>
+                        <span class="vault-chip">Jetpack Compose</span>
+                        <span class="vault-chip">RemoteViews</span>
+                        <span class="vault-chip">WorkManager</span>
+                        <span class="vault-chip">OkHttp</span>
+                        <span class="vault-chip">GitHub API</span>
+                        <span class="vault-chip">LeetCode GraphQL</span>
+                    </div>
+                </div>
+                <div class="vault-proj-links">
+                    <a href="https://github.com/sangrechy/project_dev_life" target="_blank" rel="noopener" class="vault-btn primary">Source Repository &nearr;</a>
+                </div>
+            </div>
+
+            <div class="plate-grid">
+                <article class="media-plate" data-kind="ui" data-media-type="image" data-src="res/project_images/dl/01_home.png" data-title="Dev Life — Home Dashboard" data-desc="Live LeetCode 3/4 circular progress gauge, GitHub activity radar, 12-month submission heatmaps, and topic cloud.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/dl/01_home.png" alt="Dev Life Home Dashboard" class="contain-fit" loading="lazy">
+                        <span class="plate-kind-tag">Android &middot; Home</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Home Insights Dashboard</div>
+                        <div class="plate-caption">Live LeetCode &amp; GitHub gauges, activity radar, and 52-week heatmaps.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="ui" data-media-type="image" data-src="res/project_images/dl/02_problems.png" data-title="Dev Life — Offline Problem Bank" data-desc="Searchable offline LeetCode problem bank with difficulty filters, per-problem Markdown notes, and GitHub backup sync.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/dl/02_problems.png" alt="Dev Life Offline Problem Bank" class="contain-fit" loading="lazy">
+                        <span class="plate-kind-tag">Android &middot; Problems</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Offline Problem Bank</div>
+                        <div class="plate-caption">Cached LeetCode problem list with per-problem notes and GitHub sync.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="ui" data-media-type="image" data-src="res/project_images/dl/03_notes.png" data-title="Dev Life — GitHub-Backed Notes Vault" data-desc="Hierarchical file manager synced to a dedicated GitHub Notes repo with subject flashcards, dark Markdown editor, and native PDF/DOCX viewer.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/dl/03_notes.png" alt="Dev Life Notes Vault" class="contain-fit" loading="lazy">
+                        <span class="plate-kind-tag">Android &middot; Notes</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Notes Vault (res/)</div>
+                        <div class="plate-caption">Subject flashcards, Markdown editor with GitHub push, and PDF/DOCX previews.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="ui" data-media-type="image" data-src="res/project_images/dl/04_widgets.png" data-title="Dev Life — Glassmorphic Widget Gallery" data-desc="Height-locked x*2 and x*3 LeetCode &amp; GitHub home-screen widgets with Wallpaper Studio and WorkManager background refresh.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/dl/04_widgets.png" alt="Dev Life Widget Gallery" class="contain-fit" loading="lazy">
+                        <span class="plate-kind-tag">Android &middot; Widgets</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Widget Gallery &amp; Studio</div>
+                        <div class="plate-caption">Customizable RemoteViews home-screen widgets for LeetCode and GitHub stats.</div>
+                    </div>
+                </article>
+
+                <article class="media-plate" data-kind="ui" data-media-type="image" data-src="res/project_images/dl/05_settings.png" data-title="Dev Life — Settings &amp; Repository Separation" data-desc="Clean account, token, and separate repository configuration for LeetCode, GitHub stats, and Notes Vault.">
+                    <div class="plate-stage">
+                        <img src="res/project_images/dl/05_settings.png" alt="Dev Life Settings" class="contain-fit" loading="lazy">
+                        <span class="plate-kind-tag">Android &middot; Settings</span>
+                        <span class="plate-expand-hint" aria-hidden="true">&#x26F6;</span>
+                    </div>
+                    <div class="plate-meta">
+                        <div class="plate-title">Account &amp; Repository Settings</div>
+                        <div class="plate-caption">Isolated token and repository management for stats, problems, and notes.</div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SYS 04: VITAL MONITORING SYSTEM
              ================================================================= -->
         <section class="vault-project-block" id="vital-monitoring" data-system-id="vital-monitoring">
             <div class="vault-proj-head">
                 <div>
                     <div class="proj-kicker-row">
-                        <span class="proj-num">SYS — 02</span>
+                        <span class="proj-num">SYS — 04</span>
                         <span class="proj-cat">Embedded Biomedical &amp; TinyML</span>
                     </div>
                     <h2 class="vault-proj-title">Edge AI Wearable Health Monitor (Vital Monitoring System)</h2>
@@ -251,13 +509,13 @@
         </section>
 
         <!-- =================================================================
-             SYS 03: CHARGELINK
+             SYS 05: CHARGELINK
              ================================================================= -->
         <section class="vault-project-block" id="chargelink" data-system-id="chargelink">
             <div class="vault-proj-head">
                 <div>
                     <div class="proj-kicker-row">
-                        <span class="proj-num">SYS — 03</span>
+                        <span class="proj-num">SYS — 05</span>
                         <span class="proj-cat">Power Electronics &amp; BLE Mobile</span>
                     </div>
                     <h2 class="vault-proj-title">ChargeLink — Smart Bypass Charger &amp; Hardware Telemetry Station</h2>
@@ -391,13 +649,13 @@
         </section>
 
         <!-- =================================================================
-             SYS 04: FLOOD PREDICTION SYSTEM
+             SYS 06: FLOOD PREDICTION SYSTEM
              ================================================================= -->
         <section class="vault-project-block" id="flood-prediction" data-system-id="flood-prediction">
             <div class="vault-proj-head">
                 <div>
                     <div class="proj-kicker-row">
-                        <span class="proj-num">SYS — 04</span>
+                        <span class="proj-num">SYS — 06</span>
                         <span class="proj-cat">IoT Sensors &amp; Machine Learning</span>
                     </div>
                     <h2 class="vault-proj-title">Road-Mounted IoT Flood Monitoring &amp; Prediction System</h2>
@@ -461,13 +719,13 @@
         </section>
 
         <!-- =================================================================
-             SYS 05: PETLINK ROVER
+             SYS 07: PETLINK ROVER
              ================================================================= -->
         <section class="vault-project-block" id="petlink" data-system-id="petlink">
             <div class="vault-proj-head">
                 <div>
                     <div class="proj-kicker-row">
-                        <span class="proj-num">SYS — 05</span>
+                        <span class="proj-num">SYS — 07</span>
                         <span class="proj-cat">Robotics &amp; Computer Vision</span>
                     </div>
                     <h2 class="vault-proj-title">PetLink — AI Companion Robotic Rover</h2>

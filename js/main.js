@@ -193,12 +193,32 @@ document.addEventListener('DOMContentLoaded', () => {
         netvision: {
             cat: 'Network Security & Full Stack',
             title: 'NetVision — Real-Time Network Traffic & Intelligence Dashboard',
-            desc: 'A real-time network traffic analysis platform that captures live packet streams via TShark, discovers connected devices, inspects protocols, and resolves host domains using DNS and TLS SNI telemetry with instant Socket.IO dashboard streaming.',
+            desc: 'A real-time network traffic analysis platform (v1 & v2) that captures live packet streams via TShark, discovers connected devices, inspects protocols, and resolves host domains using DNS and TLS SNI telemetry with instant Socket.IO dashboard streaming.',
             mediaType: 'image',
             src: 'res/project_images/nv.png',
             chips: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'Socket.IO', 'TShark', 'Python'],
             repo: 'https://github.com/sangrechy/project_netvision',
             vault: 'projects.html#netvision'
+        },
+        'gmc-portal': {
+            cat: 'Serverless Full Stack & Security',
+            title: 'GMC Thiruvallur — Student Council Feedback & Communication Portal',
+            desc: 'A production serverless campus portal built for Government Medical College, Thiruvallur to run strictly within free-tier quotas across Cloudflare Pages, Cloudflare Workers, and Firebase Spark. Includes anonymous feedback with automated PII detection, ephemeral live chat with 2-way Telegram relay, Groq/Gemini AI triage, timing-safe auth, sliding-window IP rate limiting, schema-enforced Firestore rules, and a Council Executive Console.',
+            mediaType: 'image',
+            src: 'res/project_images/gmc/home-light.png',
+            chips: ['React', 'Cloudflare Workers', 'Cloudflare Pages', 'Firebase Firestore', 'Firestore Rules', 'Telegram Bot API', 'Groq / Gemini AI'],
+            repo: 'https://github.com/sangrechy/project_gmc_tiruvallur_feedback_app',
+            vault: 'projects.html#gmc-portal'
+        },
+        'dev-life': {
+            cat: 'Native Android & Widgets',
+            title: 'Dev Life — LeetCode, GitHub & Notes Android Developer Hub',
+            desc: 'A native Android developer hub and home-screen widget suite built with Kotlin and Jetpack Compose. Features live LeetCode 3/4 circular gauges, GitHub activity radar & 52-week heatmaps, an offline LeetCode problem bank with per-problem notes, a GitHub-backed hierarchical Notes Vault (Markdown editor, native PDF/DOCX viewer), and height-locked glassmorphic widgets powered by RemoteViews and WorkManager.',
+            mediaType: 'image',
+            src: 'res/project_images/dl/01_home.png',
+            chips: ['Kotlin', 'Jetpack Compose', 'RemoteViews', 'WorkManager', 'OkHttp', 'GitHub API', 'LeetCode GraphQL'],
+            repo: 'https://github.com/sangrechy/project_dev_life',
+            vault: 'projects.html#dev-life'
         },
         vital: {
             cat: 'Embedded Biomedical & TinyML',

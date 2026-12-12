@@ -561,6 +561,11 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     transition: transform 0.25s ease;
 }
 
+.proj-thumb img.contain-fit {
+    object-fit: contain;
+    background: #111113;
+}
+
 .proj-row:hover .proj-thumb img {
     transform: scale(1.03);
 }
